@@ -4,11 +4,15 @@ import javax.swing.*;
 import java.awt.*;
 import java.util.HashMap;
 import java.util.Map;
+import musee.Musees;
 
 public class StatMuseeApp extends JFrame {
+    private Musees musees;
 
-    public StatMuseeApp(String s) {
+    public StatMuseeApp(String s, Musees musees) {
+        this.musees=musees;
         // Titre de la fenêtre
+
         setTitle("Statistique des musées des Francais");
         setSize(1000, 920);
         setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
@@ -68,43 +72,57 @@ public class StatMuseeApp extends JFrame {
         JPanel panel = new JPanel();
         panel.setLayout(new GridLayout(5, 1));
         panel.setBorder(BorderFactory.createTitledBorder("Statistiques"));
-
-        // Données des régions et départements
-        Map<String, String[]> regionsDepartements = new HashMap<>();
-        
-        //ajout des région départemments
-
-
-
+    
         // Création des JComboBox
-        JComboBox<String> regionComboBox = new JComboBox<>(regionsDepartements.keySet().toArray(new String[0]));
-        JComboBox<String> departementComboBox = new JComboBox<>();
-
-        // Mise à jour des départements en fonction de la région sélectionnée
-        regionComboBox.addActionListener(e -> {
-            departementComboBox.removeAllItems();
-            String selectedRegion = (String) regionComboBox.getSelectedItem();
-            if (selectedRegion != null) {
-                for (String dept : regionsDepartements.get(selectedRegion)) {
-                    departementComboBox.addItem(dept);
+        JComboBox<String> regionOrDeptComboBox = new JComboBox<>(new String[]{"Région", "Département"});
+        JComboBox<String> selectionComboBox = new JComboBox<>();
+    
+        // Mise à jour du JComboBox en fonction de la sélection
+        regionOrDeptComboBox.addActionListener(e -> {
+            String selectedOption = (String) regionOrDeptComboBox.getSelectedItem();
+            selectionComboBox.removeAllItems();
+            
+            if ("Région".equals(selectedOption)) {
+                // Remplir la liste des régions
+                for (String region : this.musees.getRegions()) {
+                    selectionComboBox.addItem(region);
+                }
+            } else if ("Département".equals(selectedOption)) {
+                // Remplir la liste des départements
+                for (String departement : this.musees.getDepartements()) {
+                    selectionComboBox.addItem(departement);
                 }
             }
         });
-
-        // Initialisation des départements avec la première région par défaut
-        regionComboBox.setSelectedIndex(0);
-        for (String dept : regionsDepartements.get(regionComboBox.getSelectedItem())) {
-            departementComboBox.addItem(dept);
+    
+        // Ajouter une écoute d'action pour la sélection multiple (JComboBox ne permet pas la sélection multiple directement, donc il faut customiser)
+        selectionComboBox.setRenderer(new DefaultListCellRenderer() {
+            @Override
+            public Component getListCellRendererComponent(JList<?> list, Object value, int index, boolean isSelected, boolean cellHasFocus) {
+                Component comp = super.getListCellRendererComponent(list, value, index, isSelected, cellHasFocus);
+                if (value != null && value instanceof String) {
+                    // Mettre en surbrillance les éléments sélectionnés
+                    list.setSelectionMode(ListSelectionModel.MULTIPLE_INTERVAL_SELECTION);
+                }
+                return comp;
+            }
+        });
+    
+        // Initialisation de la liste en fonction du type de sélection
+        regionOrDeptComboBox.setSelectedIndex(0);  // Par défaut, afficher les régions
+        for (String region : this.musees.getRegions()) {
+            selectionComboBox.addItem(region);
         }
-
+    
         // Ajout des composants au panel
-        panel.add(new JLabel("Sélectionnez une région :"));
-        panel.add(regionComboBox);
-        panel.add(new JLabel("Sélectionnez un département :"));
-        panel.add(departementComboBox);
-
+        panel.add(new JLabel("Sélectionner Région ou Département:"));
+        panel.add(regionOrDeptComboBox);
+        panel.add(new JLabel("Sélectionnez une option :"));
+        panel.add(selectionComboBox);
+    
         return panel;
     }
+    
 
 
     private JPanel createResultPanel() {
