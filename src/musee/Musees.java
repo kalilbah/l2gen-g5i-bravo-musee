@@ -9,6 +9,8 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.stream.Collectors;
 
+import static java.util.stream.Collectors.toList;
+
 public class Musees {
 
     public List<Musee> musees;
@@ -32,22 +34,29 @@ public class Musees {
     }
     public void Musees(List<Musee> musees) {
         this.musees = musees;
+        init_regionsDepartement();
     }
     public void init_regionsDepartement(){
-        List<String> listeRegion = musees.stream().map(e-> e.getRegion()).distinct().collect(Collectors.toList());
+        List<String> listeRegion = musees.stream().map(e-> e.getRegion()).distinct().collect(toList());
         this.regionsByDepartement= new HashMap<String,List<String>>();
         for (String region : listeRegion){
             List<String> listeDepartements = musees.stream()
-                    .filter(e-> e.getRegion().equals(region)).map(e-> e.getDepartement()).distinct().collect(Collectors.toList());
+                    .filter(e-> e.getRegion().equals(region)).map(e-> e.getDepartement()).distinct().collect(toList());
             this.regionsByDepartement.put(region,listeDepartements);
         }
-        init_regionsDepartement();
+        //init_regionsDepartement();
     }
     public List<String> getDepartementsByRegions(String region){
         return this.regionsByDepartement.get(region);
     }
     public List<String> getRegions(){
-        return this.regionsByDepartement.keySet().stream().collect(Collectors.toList());
+        return this.regionsByDepartement.keySet().stream().collect(toList());
+    }
+    public List<String> getDepartements() {
+        List<String> listeDepartements = this.getRegions().stream()
+                .map(reg -> this.getDepartementsByRegions(reg)).flatMap(List::stream).distinct().collect(toList());
+        return listeDepartements;
+
     }
 
 
