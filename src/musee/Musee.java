@@ -1,269 +1,191 @@
 package musee;
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
+import com.fasterxml.jackson.annotation.JsonProperty;
+import utils.Coordonnees;
 
-import java.io.File;
-import java.nio.file.Path;
-import java.nio.file.Paths;
-import java.util.LinkedList;
+import java.util.List;
 
-
-import com.fasterxml.jackson.databind.ObjectMapper;
-
+@JsonIgnoreProperties(ignoreUnknown = true)
 public class Musee {
+
+    @JsonProperty("identifiant")
     private String identifiant;
-    private String nom_officiel;
+
+    @JsonProperty("nom_officiel")
+    private String nomOfficiel;
+
+    @JsonProperty("adresse")
     private String adresse;
+
+    @JsonProperty("lieu")
     private String lieu;
-    private Integer code_postal;
+
+    @JsonProperty("code_postal")
+    private String codePostal;
+
+    @JsonProperty("ville")
     private String ville;
+
+    @JsonProperty("region")
     private String region;
+
+    @JsonProperty("departement")
     private String departement;
+
+    @JsonProperty("url")
     private String url;
+
+    @JsonProperty("telephone")
     private String telephone;
+
+    @JsonProperty("categorie")
     private String categorie;
-    private LinkedList<String> domaine_thematique ;
+
+    @JsonProperty("domaine_thematique")
+    private List<String> domaineThematique;  // ⚡️ Changement en List<String>
+
+    @JsonProperty("histoire")
     private String histoire;
+
+    @JsonProperty("atout")
     private String atout;
+
+    @JsonProperty("themes")
     private String themes;
+
+    @JsonProperty("artiste")
     private String artiste;
-    private String personnage_phare;
+
+    @JsonProperty("personnage_phare")
+    private String personnagePhare;
+
+    @JsonProperty("interet")
     private String interet;
-    private String protection_batiment;
-    private String protection_espace;
+
+    @JsonProperty("protection_batiment")
+    private String protectionBatiment;
+
+    @JsonProperty("protection_espace")
+    private String protectionEspace;
+
+    @JsonProperty("refmer")
     private String refmer;
-    private String annee_creation;
-    private String date_de_mise_a_jour;
-    private LinkedList<Double> coordonnees;
 
-    public Musee(String identifiant, String nom_officiel, String adresse, String lieu, Integer code_postal, String ville, String region, String departement, String url, String telephone, String categorie, LinkedList<String> domaine_thematique, String histoire, String atout, String themes, String artiste, String personnage_phare, String interet, String protection_batiment, String protection_espace, String refmer, String annee_creation, String date_de_mise_a_jour, LinkedList<Double> coordonnees) {
-        this.identifiant = identifiant;
-        this.nom_officiel = nom_officiel;
-        this.adresse = adresse;
-        this.lieu = lieu;
-        this.code_postal = code_postal;
-        this.ville = ville;
-        this.region = region;
-        this.departement = departement;
-        this.url = url;
-        this.telephone = telephone;
-        this.categorie = categorie;
-        this.domaine_thematique = domaine_thematique;
-        this.histoire = histoire;
-        this.atout = atout;
-        this.themes = themes;
-        this.artiste = artiste;
-        this.personnage_phare = personnage_phare;
-        this.interet = interet;
-        this.protection_batiment = protection_batiment;
-        this.protection_espace = protection_espace;
-        this.refmer = refmer;
-        this.annee_creation = annee_creation;
-        this.date_de_mise_a_jour = date_de_mise_a_jour;
-        this.coordonnees = coordonnees;
-    }
+    @JsonProperty("annee_creation")
+    private String anneeCreation;
 
-    public String getIdentifiant() {
-        return identifiant;
-    }
+    @JsonProperty("date_de_mise_a_jour")
+    private String dateDeMiseAJour;
 
-    public void setIdentifiant(String identifiant) {
-        this.identifiant = identifiant;
-    }
+    @JsonProperty("coordonnees")
+    private Coordonnees coordonnees;  // ⚡️ Changement en double[] pour plus d'efficacité
 
-    public String getNom_officiel() {
-        return nom_officiel;
-    }
+    // ✅ Getters et Setters
+    public String getIdentifiant() { return identifiant; }
+    public void setIdentifiant(String identifiant) { this.identifiant = identifiant; }
 
-    public void setNom_officiel(String nom_officiel) {
-        this.nom_officiel = nom_officiel;
-    }
+    public String getNomOfficiel() { return nomOfficiel; }
+    public void setNomOfficiel(String nomOfficiel) { this.nomOfficiel = nomOfficiel; }
 
-    public String getAdresse() {
-        return adresse;
-    }
+    public String getAdresse() { return adresse; }
+    public void setAdresse(String adresse) { this.adresse = adresse; }
 
-    public void setAdresse(String adresse) {
-        this.adresse = adresse;
-    }
+    public String getLieu() { return lieu; }
+    public void setLieu(String lieu) { this.lieu = lieu; }
 
-    public String getLieu() {
-        return lieu;
-    }
+    public String getCodePostal() { return codePostal; }
+    public void setCodePostal(String codePostal) { this.codePostal = codePostal; }
 
-    public void setLieu(String lieu) {
-        this.lieu = lieu;
-    }
+    public String getVille() { return ville; }
+    public void setVille(String ville) { this.ville = ville; }
 
-    public Integer getCode_postal() {
-        return code_postal;
-    }
+    public String getRegion() { return region; }
+    public void setRegion(String region) { this.region = region; }
 
-    public void setCode_postal(Integer code_postal) {
-        this.code_postal = code_postal;
-    }
+    public String getDepartement() { return departement; }
+    public void setDepartement(String departement) { this.departement = departement; }
 
-    public String getVille() {
-        return ville;
-    }
+    public String getUrl() { return url; }
+    public void setUrl(String url) { this.url = url; }
 
-    public void setVille(String ville) {
-        this.ville = ville;
-    }
+    public String getTelephone() { return telephone; }
+    public void setTelephone(String telephone) { this.telephone = telephone; }
 
-    public String getRegion() {
-        return region;
-    }
+    public String getCategorie() { return categorie; }
+    public void setCategorie(String categorie) { this.categorie = categorie; }
 
-    public void setRegion(String region) {
-        this.region = region;
-    }
+    public List<String> getDomaineThematique() { return domaineThematique; }
+    public void setDomaineThematique(List<String> domaineThematique) { this.domaineThematique = domaineThematique; }
 
-    public String getDepartement() {
-        return departement;
-    }
+    public String getHistoire() { return histoire; }
+    public void setHistoire(String histoire) { this.histoire = histoire; }
 
-    public void setDepartement(String departement) {
-        this.departement = departement;
-    }
+    public String getAtout() { return atout; }
+    public void setAtout(String atout) { this.atout = atout; }
 
-    public String getUrl() {
-        return url;
-    }
+    public String getThemes() { return themes; }
+    public void setThemes(String themes) { this.themes = themes; }
 
-    public void setUrl(String url) {
-        this.url = url;
-    }
+    public String getArtiste() { return artiste; }
+    public void setArtiste(String artiste) { this.artiste = artiste; }
 
-    public String getTelephone() {
-        return telephone;
-    }
+    public String getPersonnagePhare() { return personnagePhare; }
+    public void setPersonnagePhare(String personnagePhare) { this.personnagePhare = personnagePhare; }
 
-    public void setTelephone(String telephone) {
-        this.telephone = telephone;
-    }
+    public String getInteret() { return interet; }
+    public void setInteret(String interet) { this.interet = interet; }
 
-    public String getCategorie() {
-        return categorie;
-    }
+    public String getProtectionBatiment() { return protectionBatiment; }
+    public void setProtectionBatiment(String protectionBatiment) { this.protectionBatiment = protectionBatiment; }
 
-    public void setCategorie(String categorie) {
-        this.categorie = categorie;
-    }
+    public String getProtectionEspace() { return protectionEspace; }
+    public void setProtectionEspace(String protectionEspace) { this.protectionEspace = protectionEspace; }
 
-    public LinkedList<String> getDomaine_thematique() {
-        return domaine_thematique;
-    }
+    public String getRefmer() { return refmer; }
+    public void setRefmer(String refmer) { this.refmer = refmer; }
 
-    public void setDomaine_thematique(LinkedList<String> domaine_thematique) {
-        this.domaine_thematique = domaine_thematique;
-    }
+    public String getAnneeCreation() { return anneeCreation; }
+    public void setAnneeCreation(String anneeCreation) { this.anneeCreation = anneeCreation; }
 
-    public String getHistoire() {
-        return histoire;
-    }
+    public String getDateDeMiseAJour() { return dateDeMiseAJour; }
+    public void setDateDeMiseAJour(String dateDeMiseAJour) { this.dateDeMiseAJour = dateDeMiseAJour; }
 
-    public void setHistoire(String histoire) {
-        this.histoire = histoire;
-    }
-
-    public String getAtout() {
-        return atout;
-    }
-
-    public void setAtout(String atout) {
-        this.atout = atout;
-    }
-
-    public String getThemes() {
-        return themes;
-    }
-
-    public void setThemes(String themes) {
-        this.themes = themes;
-    }
-
-    public String getArtiste() {
-        return artiste;
-    }
-
-    public void setArtiste(String artiste) {
-        this.artiste = artiste;
-    }
-
-    public String getPersonnage_phare() {
-        return personnage_phare;
-    }
-
-    public void setPersonnage_phare(String personnage_phare) {
-        this.personnage_phare = personnage_phare;
-    }
-
-    public String getInteret() {
-        return interet;
-    }
-
-    public void setInteret(String interet) {
-        this.interet = interet;
-    }
-
-    public String getProtection_batiment() {
-        return protection_batiment;
-    }
-
-    public void setProtection_batiment(String protection_batiment) {
-        this.protection_batiment = protection_batiment;
-    }
-
-    public String getProtection_espace() {
-        return protection_espace;
-    }
-
-    public void setProtection_espace(String protection_espace) {
-        this.protection_espace = protection_espace;
-    }
-
-    public String getRefmer() {
-        return refmer;
-    }
-
-    public void setRefmer(String refmer) {
-        this.refmer = refmer;
-    }
-
-    public String getAnnee_creation() {
-        return annee_creation;
-    }
-
-    public void setAnnee_creation(String annee_creation) {
-        this.annee_creation = annee_creation;
-    }
-
-    public String getDate_de_mise_a_jour() {
-        return date_de_mise_a_jour;
-    }
-
-    public void setDate_de_mise_a_jour(String date_de_mise_a_jour) {
-        this.date_de_mise_a_jour = date_de_mise_a_jour;
-    }
-
-    public LinkedList<Double> getCoordonnees() {
+    public Coordonnees getCoordonnees() {
         return coordonnees;
     }
 
-    public void setCoordonnees(LinkedList<Double> coordonnees) {
+    public void setCoordonnees(Coordonnees coordonnees) {
         this.coordonnees = coordonnees;
     }
 
-
-
-
-
-    public void init(){
-        //Path chemin = Paths.get("src/resources/chemin.musees-de-france-base-museofile.json");
-
+    @Override
+    public String toString() {
+        return "Musee{" +
+                "identifiant='" + identifiant + '\'' +
+                ", nomOfficiel='" + nomOfficiel + '\'' +
+                ", adresse='" + adresse + '\'' +
+                ", lieu='" + lieu + '\'' +
+                ", codePostal='" + codePostal + '\'' +
+                ", ville='" + ville + '\'' +
+                ", region='" + region + '\'' +
+                ", departement='" + departement + '\'' +
+                ", url='" + url + '\'' +
+                ", telephone='" + telephone + '\'' +
+                ", categorie='" + categorie + '\'' +
+                ", domaineThematique=" + domaineThematique +
+                ", histoire='" + histoire + '\'' +
+                ", atout='" + atout + '\'' +
+                ", themes='" + themes + '\'' +
+                ", artiste='" + artiste + '\'' +
+                ", personnagePhare='" + personnagePhare + '\'' +
+                ", interet='" + interet + '\'' +
+                ", protectionBatiment='" + protectionBatiment + '\'' +
+                ", protectionEspace='" + protectionEspace + '\'' +
+                ", refmer='" + refmer + '\'' +
+                ", anneeCreation='" + anneeCreation + '\'' +
+                ", dateDeMiseAJour='" + dateDeMiseAJour + '\'' +
+                ", coordonnees=" + coordonnees +
+                '}';
     }
-
-
-
-
-
 }
+
