@@ -70,58 +70,60 @@ public class StatMuseeApp extends JFrame {
 
     private JPanel createStatsPanel() {
         JPanel panel = new JPanel();
-        panel.setLayout(new GridLayout(5, 1));
+        panel.setLayout(new BorderLayout());
         panel.setBorder(BorderFactory.createTitledBorder("Statistiques"));
     
-        // Création des JComboBox
-        JComboBox<String> regionOrDeptComboBox = new JComboBox<>(new String[]{"Région", "Département"});
-        JComboBox<String> selectionComboBox = new JComboBox<>();
+        // JComboBox réduit en taille pour sélectionner le niveau de regroupement
+        JPanel comboBoxPanel = new JPanel(new FlowLayout(FlowLayout.LEFT));
+        JComboBox<String> regionOrDeptComboBox = new JComboBox<>(new String[]{"France", "Région", "Département"});
+        regionOrDeptComboBox.setPreferredSize(new Dimension(120, 25)); // Taille réduite
+        comboBoxPanel.add(new JLabel("Sélection:"));
+        comboBoxPanel.add(regionOrDeptComboBox);
+        
+        // Panel pour afficher les checkboxes séparément
+        JPanel checkBoxPanel = new JPanel();
+        checkBoxPanel.setLayout(new GridLayout(0, 1)); // Colonnes dynamiques
+        JScrollPane checkBoxScrollPane = new JScrollPane(checkBoxPanel);
+        checkBoxScrollPane.setPreferredSize(new Dimension(180, 120)); // Taille ajustée
     
-        // Mise à jour du JComboBox en fonction de la sélection
+        // Gestion du changement de sélection dans le JComboBox
         regionOrDeptComboBox.addActionListener(e -> {
             String selectedOption = (String) regionOrDeptComboBox.getSelectedItem();
-            selectionComboBox.removeAllItems();
-            
+            checkBoxPanel.removeAll();
+    
             if ("Région".equals(selectedOption)) {
-                // Remplir la liste des régions
                 for (String region : this.musees.getRegions()) {
-                    selectionComboBox.addItem(region);
+                    JCheckBox checkBox = new JCheckBox(region);
+                    checkBoxPanel.add(checkBox);
                 }
+                checkBoxScrollPane.setVisible(true);
             } else if ("Département".equals(selectedOption)) {
-                // Remplir la liste des départements
                 for (String departement : this.musees.getDepartements()) {
-                    selectionComboBox.addItem(departement);
+                    JCheckBox checkBox = new JCheckBox(departement);
+                    checkBoxPanel.add(checkBox);
                 }
+                checkBoxScrollPane.setVisible(true);
+            } else {
+                // Si "France" est sélectionné, masquer les checkboxes
+                checkBoxScrollPane.setVisible(false);
             }
+            panel.revalidate();
+            panel.repaint();
         });
     
-        // Ajouter une écoute d'action pour la sélection multiple (JComboBox ne permet pas la sélection multiple directement, donc il faut customiser)
-        selectionComboBox.setRenderer(new DefaultListCellRenderer() {
-            @Override
-            public Component getListCellRendererComponent(JList<?> list, Object value, int index, boolean isSelected, boolean cellHasFocus) {
-                Component comp = super.getListCellRendererComponent(list, value, index, isSelected, cellHasFocus);
-                if (value != null && value instanceof String) {
-                    // Mettre en surbrillance les éléments sélectionnés
-                    list.setSelectionMode(ListSelectionModel.MULTIPLE_INTERVAL_SELECTION);
-                }
-                return comp;
-            }
-        });
-    
-        // Initialisation de la liste en fonction du type de sélection
-        regionOrDeptComboBox.setSelectedIndex(0);  // Par défaut, afficher les régions
-        for (String region : this.musees.getRegions()) {
-            selectionComboBox.addItem(region);
-        }
+        // Sélection par défaut
+        regionOrDeptComboBox.setSelectedIndex(0);
+        checkBoxScrollPane.setVisible(false);
     
         // Ajout des composants au panel
-        panel.add(new JLabel("Sélectionner Région ou Département:"));
-        panel.add(regionOrDeptComboBox);
-        panel.add(new JLabel("Sélectionnez une option :"));
-        panel.add(selectionComboBox);
+        panel.add(comboBoxPanel, BorderLayout.NORTH);
+        panel.add(checkBoxScrollPane, BorderLayout.CENTER);
     
         return panel;
     }
+    
+    
+    
     
 
 
