@@ -73,7 +73,6 @@ public class StatMuseeApp extends JFrame {
         panel.setLayout(new BorderLayout());
         panel.setBorder(BorderFactory.createTitledBorder("Statistiques"));
     
-        // JComboBox réduit en taille pour sélectionner le niveau de regroupement
         JPanel comboBoxPanel = new JPanel(new FlowLayout(FlowLayout.LEFT));
         JComboBox<String> regionOrDeptComboBox = new JComboBox<>(new String[]{"France", "Région", "Département"});
         regionOrDeptComboBox.setPreferredSize(new Dimension(120, 25)); // Taille réduite
@@ -104,7 +103,6 @@ public class StatMuseeApp extends JFrame {
                 }
                 checkBoxScrollPane.setVisible(true);
             } else {
-                // Si "France" est sélectionné, masquer les checkboxes
                 checkBoxScrollPane.setVisible(false);
             }
             panel.revalidate();
