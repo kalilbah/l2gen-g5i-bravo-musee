@@ -108,6 +108,15 @@ public class StatMuseeApp extends JFrame {
             panel.revalidate();
             panel.repaint();
         });
+
+        JPanel buttonPanel = new JPanel(new FlowLayout(FlowLayout.CENTER));
+        JButton bouttonCamenbert = new JButton("Camembert");
+        JButton bouttonDiagBarre = new JButton("Diagramme en Barres");
+        JButton bouttonDiagCol = new JButton("Diagramme en Colonnes");
+        buttonPanel.add(bouttonCamenbert);
+        buttonPanel.add(bouttonDiagBarre);
+        buttonPanel.add(bouttonDiagCol);
+        buttonPanel.setPreferredSize(new Dimension(200, 150));
     
         // Sélection par défaut
         regionOrDeptComboBox.setSelectedIndex(0);
@@ -116,6 +125,7 @@ public class StatMuseeApp extends JFrame {
         // Ajout des composants au panel
         panel.add(comboBoxPanel, BorderLayout.NORTH);
         panel.add(checkBoxScrollPane, BorderLayout.CENTER);
+        panel.add(buttonPanel, BorderLayout.SOUTH);
     
         return panel;
     }
