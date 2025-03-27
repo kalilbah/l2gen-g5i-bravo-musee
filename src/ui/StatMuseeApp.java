@@ -142,8 +142,12 @@ public class StatMuseeApp extends JFrame {
     }
 
     private JPanel createReportPanel() {
-        JPanel panel = new JPanel(new BorderLayout());
-        return panel;
+        JPanel buttonPanel = new JPanel(new FlowLayout(FlowLayout.CENTER));
+        JButton bouttonResultat = new JButton("Générer diagramme");
+        JButton bouttonRapport = new JButton("Générer rapport");
+        buttonPanel.add(bouttonRapport,BorderLayout.NORTH);
+        buttonPanel.add(bouttonResultat,BorderLayout.SOUTH);
+        return buttonPanel;
 
     }
 
