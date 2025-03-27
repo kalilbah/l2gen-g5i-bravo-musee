@@ -14,7 +14,9 @@ import static java.util.stream.Collectors.toList;
 public class Musees {
 
     public List<Musee> musees;
-   private HashMap<String, List<String>> regionsByDepartement;
+    private HashMap<String, List<String>> regionsByDepartement;
+    private List<String> domainesThematiques; 
+
 
 
 
@@ -31,6 +33,7 @@ public class Musees {
         }
 
         init_regionsDepartement();
+        init_domaineThematiques();
     }
     public void Musees(List<Musee> musees) {
         this.musees = musees;
@@ -77,4 +80,25 @@ public class Musees {
                 "musees=" + musees +
                 '}';
     }
+    public void init_domaineThematiques() {
+        if (musees == null) {
+            this.domainesThematiques = new ArrayList<>(); // Évite les erreurs
+            return;
+        }
+    
+        this.domainesThematiques = musees.stream()
+                .map(Musee::getDomaineThematique) // Récupère les domaines thématiques
+                .filter(d -> d != null) // Supprime les valeurs nulles
+                .flatMap(List::stream) // Déroule les listes en éléments uniques
+                .distinct()
+                .collect(Collectors.toList());
+    }
+    
+    
+    public List<String> getDomainesThematiques() {
+        return (domainesThematiques != null) ? domainesThematiques : new ArrayList<>();
+    }
+    
+    
+    
 }

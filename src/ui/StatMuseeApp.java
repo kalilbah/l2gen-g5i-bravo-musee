@@ -5,6 +5,7 @@ import java.awt.*;
 import java.util.HashMap;
 import java.util.Map;
 import musee.Musees;
+import java.util.List.*;
 
 public class StatMuseeApp extends JFrame {
     private Musees musees;
@@ -39,7 +40,7 @@ public class StatMuseeApp extends JFrame {
 
     private JPanel createMenuPanel() {
         JPanel panel = new JPanel(new BorderLayout());
-        panel.setBackground(Color.LIGHT_GRAY);
+        
 
         JMenuBar menuBar = new JMenuBar();
 
@@ -56,17 +57,41 @@ public class StatMuseeApp extends JFrame {
 
     private JPanel createCriterPanel() {
         JPanel panel = new JPanel();
-        panel.setLayout(new GridLayout(5, 1));
+        panel.setLayout(new BoxLayout(panel, BoxLayout.Y_AXIS)); // Utilisation de BoxLayout vertical
         panel.setBorder(BorderFactory.createTitledBorder("Sélection des critères"));
-
-        panel.add(new JLabel("Domaine Thématique:"));
-        panel.add(new JComboBox<>(new String[] { "Art", "Histoire", "Science", "Autre" }));
-
-        panel.add(new JLabel("Catégorie:"));
-        panel.add(new JComboBox<>(new String[] { "Musée National", "Musée Régional", "Musée Privé" }));
-
+    
+        // Panel contenant les checkboxes avec BoxLayout
+        JPanel checkBoxPanel = new JPanel();
+        checkBoxPanel.setLayout(new BoxLayout(checkBoxPanel, BoxLayout.Y_AXIS)); // BoxLayout vertical pour les checkboxes
+    
+        // Ajout du titre pour les domaines thématiques
+        checkBoxPanel.add(new JLabel("Domaines Thématiques"));
+    
+        // Ajout des checkboxes pour chaque domaine thématique
+        for (String domaine : this.musees.getDomainesThematiques()) {
+            JCheckBox checkBox = new JCheckBox(domaine);
+            checkBoxPanel.add(checkBox);
+        }
+    
+        // ScrollPane pour les checkboxes
+        JScrollPane checkBoxScrollPane = new JScrollPane(checkBoxPanel);
+        checkBoxScrollPane.setPreferredSize(new Dimension(200, 120)); // Taille ajustée
+    
+        // Panel pour la catégorie des musées
+        JPanel categoryPanel = new JPanel();
+        categoryPanel.setLayout(new FlowLayout(FlowLayout.LEFT));
+        categoryPanel.add(new JLabel("Catégorie:"));
+        categoryPanel.add(new JComboBox<>(new String[] { "Musée National", "Musée Régional", "Musée Privé" }));
+    
+        // Ajout des différents panels
+        panel.add(categoryPanel);  // Ajout du panel de catégorie
+        panel.add(checkBoxScrollPane); // Ajout du panel contenant les checkboxes
+    
         return panel;
     }
+    
+    
+    
 
     private JPanel createStatsPanel() {
         JPanel panel = new JPanel();
@@ -126,6 +151,7 @@ public class StatMuseeApp extends JFrame {
         panel.add(comboBoxPanel, BorderLayout.NORTH);
         panel.add(checkBoxScrollPane, BorderLayout.CENTER);
         panel.add(buttonPanel, BorderLayout.SOUTH);
+        panel.setBackground(Color.LIGHT_GRAY);
     
         return panel;
     }
