@@ -5,26 +5,15 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 
 import java.io.File;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.stream.Collectors;
 
 import static java.util.stream.Collectors.toList;
+import musee.*;
 
-/**
- * Classe représentant une collection de musées et fournissant des méthodes
- * pour accéder à des informations régionales, thématiques, et structurelles sur
- * ces musées.
- * 
- * Les objets sont initialisés à partir d'un fichier JSON contenant une liste de
- * musées.
- * Des structures de données sont construites pour organiser ces musées par
- * région, département et domaine thématique.
- * 
- * Utilise la bibliothèque Jackson pour la désérialisation JSON.
- * 
- */
 public class Musees {
 
     /** Liste des musées chargés depuis le fichier JSON. */
@@ -158,11 +147,23 @@ public class Musees {
         }
 
         this.domainesThematiques = musees.stream()
-                .map(Musee::getDomaineThematique)
+                .map(Musee::getDomaineThematique)// Récupère les domaines thématiques
                 .filter(d -> d != null)
-                .flatMap(List::stream)
+                // Supprime les valeurs nulles
+                .flatMap(List::stream)// Déroule les listes en éléments uniques
+                //.collect(Collectors.toList());
+                //.stream().distinct()
+                //.map(m-> m.split("[\s-\s]"))
+                .flatMap(m->  Arrays.stream(m.split(" et | - ")))
+                //.flatMap(List::stream);
+
+
+                //.flatMap()
+               // .reduce()
+                //.flatMap(s-> (String) s.toString())
                 .distinct()
                 .collect(Collectors.toList());
+
     }
 
     /**

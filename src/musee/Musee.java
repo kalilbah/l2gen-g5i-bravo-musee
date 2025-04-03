@@ -1,124 +1,163 @@
 package musee;
-
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import utils.Coordonnees;
 
 import java.util.List;
 
-/**
- * Représente un musée avec ses différentes informations décrites dans un
- * fichier JSON.
- * 
- * Cette classe est utilisée pour convertir les objets JSON décrivant des
- * musées de France.
- * 
- * Elle contient des métadonnées telles que l'adresse, les coordonnées
- * géographiques,
- * la thématique, l'année de création, les protections patrimoniales, etc.
- * 
- * Elle est compatible avec la bibliothèque Jackson grâce aux annotations
- * {@code @JsonProperty}
- * et {@code @JsonIgnoreProperties}.
- * 
- */
 @JsonIgnoreProperties(ignoreUnknown = true)
 public class Musee {
 
-    /** Identifiant unique du musée. */
     @JsonProperty("identifiant")
     private String identifiant;
 
-    /** Nom officiel du musée. */
     @JsonProperty("nom_officiel")
     private String nomOfficiel;
 
-    /** Adresse postale du musée. */
     @JsonProperty("adresse")
     private String adresse;
 
-    /** Lieu-dit ou localité du musée. */
     @JsonProperty("lieu")
     private String lieu;
 
-    /** Code postal du musée. */
     @JsonProperty("code_postal")
     private String codePostal;
 
-    /** Ville où se situe le musée. */
     @JsonProperty("ville")
     private String ville;
 
-    /** Région administrative du musée. */
     @JsonProperty("region")
     private String region;
 
-    /** Département du musée. */
     @JsonProperty("departement")
     private String departement;
 
-    /** URL du site web du musée. */
     @JsonProperty("url")
     private String url;
 
-    /** Numéro de téléphone du musée. */
     @JsonProperty("telephone")
     private String telephone;
 
-    /** Catégorie du musée (ex : Musée de France). */
     @JsonProperty("categorie")
     private String categorie;
 
-    /** Liste des domaines thématiques abordés par le musée. */
     @JsonProperty("domaine_thematique")
-    private List<String> domaineThematique;
+    private List<String> domaineThematique;  // ⚡️ Changement en List<String>
 
-    /** Histoire du musée. */
     @JsonProperty("histoire")
     private String histoire;
 
-    /** Atouts majeurs du musée. */
     @JsonProperty("atout")
     private String atout;
 
-    /** Thèmes abordés par le musée. */
     @JsonProperty("themes")
     private String themes;
 
-    /** Artiste principal ou associé au musée. */
     @JsonProperty("artiste")
     private String artiste;
 
-    /** Personnage phare mis en valeur par le musée. */
     @JsonProperty("personnage_phare")
     private String personnagePhare;
 
-    /** Intérêt culturel ou touristique du musée. */
     @JsonProperty("interet")
     private String interet;
 
-    /** Type de protection architecturale du bâtiment. */
     @JsonProperty("protection_batiment")
     private String protectionBatiment;
 
-    /** Type de protection de l’espace naturel ou historique. */
     @JsonProperty("protection_espace")
     private String protectionEspace;
 
-    /** Référence MER (base patrimoine). */
     @JsonProperty("refmer")
     private String refmer;
 
-    /** Année de création du musée. */
     @JsonProperty("annee_creation")
     private String anneeCreation;
 
-    /** Date de dernière mise à jour des données. */
     @JsonProperty("date_de_mise_a_jour")
     private String dateDeMiseAJour;
 
-    /** Coordonnées géographiques du musée. */
     @JsonProperty("coordonnees")
+    private Coordonnees coordonnees;  // ⚡️ Changement en double[] pour plus d'efficacité
+
+    // ✅ Getters et Setters
+    public String getIdentifiant() { return identifiant; }
+    public void setIdentifiant(String identifiant) { this.identifiant = identifiant; }
+
+    public String getNomOfficiel() { return nomOfficiel; }
+    public void setNomOfficiel(String nomOfficiel) { this.nomOfficiel = nomOfficiel; }
+
+    public String getAdresse() { return adresse; }
+    public void setAdresse(String adresse) { this.adresse = adresse; }
+
+    public String getLieu() { return lieu; }
+    public void setLieu(String lieu) { this.lieu = lieu; }
+
+    public String getCodePostal() { return codePostal; }
+    public void setCodePostal(String codePostal) { this.codePostal = codePostal; }
+
+    public String getVille() { return ville; }
+    public void setVille(String ville) { this.ville = ville; }
+
+    public String getRegion() { return region; }
+    public void setRegion(String region) { this.region = region; }
+
+    public String getDepartement() { return departement; }
+    public void setDepartement(String departement) { this.departement = departement; }
+
+    public String getUrl() { return url; }
+    public void setUrl(String url) { this.url = url; }
+
+    public String getTelephone() { return telephone; }
+    public void setTelephone(String telephone) { this.telephone = telephone; }
+
+    public String getCategorie() { return categorie; }
+    public void setCategorie(String categorie) { this.categorie = categorie; }
+
+    public List<String> getDomaineThematique() { return domaineThematique; }
+    public void setDomaineThematique(List<String> domaineThematique) { this.domaineThematique = domaineThematique; }
+
+    public String getHistoire() { return histoire; }
+    public void setHistoire(String histoire) { this.histoire = histoire; }
+
+    public String getAtout() { return atout; }
+    public void setAtout(String atout) { this.atout = atout; }
+
+    public String getThemes() { return themes; }
+    public void setThemes(String themes) { this.themes = themes; }
+
+    public String getArtiste() { return artiste; }
+    public void setArtiste(String artiste) { this.artiste = artiste; }
+
+    public String getPersonnagePhare() { return personnagePhare; }
+    public void setPersonnagePhare(String personnagePhare) { this.personnagePhare = personnagePhare; }
+
+    public String getInteret() { return interet; }
+    public void setInteret(String interet) { this.interet = interet; }
+
+    public String getProtectionBatiment() { return protectionBatiment; }
+    public void setProtectionBatiment(String protectionBatiment) { this.protectionBatiment = protectionBatiment; }
+
+    public String getProtectionEspace() { return protectionEspace; }
+    public void setProtectionEspace(String protectionEspace) { this.protectionEspace = protectionEspace; }
+
+    public String getRefmer() { return refmer; }
+    public void setRefmer(String refmer) { this.refmer = refmer; }
+
+    public String getAnneeCreation() { return anneeCreation; }
+    public void setAnneeCreation(String anneeCreation) { this.anneeCreation = anneeCreation; }
+
+    public String getDateDeMiseAJour() { return dateDeMiseAJour; }
+    public void setDateDeMiseAJour(String dateDeMiseAJour) { this.dateDeMiseAJour = dateDeMiseAJour; }
+
+    public Coordonnees getCoordonnees() {
+        return coordonnees;
+    }
+
+    public void setCoordonnees(Coordonnees coordonnees) {
+        this.coordonnees = coordonnees;
+    }
+
     private Coordonnees coordonnees;
 
     /**
@@ -156,3 +195,4 @@ public class Musee {
                 '}';
     }
 }
+
