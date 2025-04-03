@@ -26,7 +26,12 @@ public class StatMuseeApp extends JFrame {
         add(createCriterPanel(), BorderLayout.WEST);
         add(createStatsPanel(), BorderLayout.EAST);
         add(createResultPanel(), BorderLayout.CENTER);
-        add(createReportPanel(), BorderLayout.SOUTH);
+
+        // Panneau reinitialisation
+        JPanel southPanel = new JPanel(new BorderLayout());
+        southPanel.add(createReportPanel(), BorderLayout.NORTH);
+        southPanel.add(createResetPanel(), BorderLayout.SOUTH);
+        add(southPanel, BorderLayout.SOUTH);
 
         setVisible(true);
     }
@@ -202,6 +207,29 @@ public class StatMuseeApp extends JFrame {
         buttonPanel.add(buttonResultat);
 
         return buttonPanel;
+    }
+
+    // Panneau pour reinitialiser les slections de l'utilisateur
+    private JPanel createResetPanel() {
+        JPanel resetPanel = new JPanel(new FlowLayout(FlowLayout.CENTER));
+        JButton buttonReset = new JButton("Réinitialiser");
+        buttonReset.addActionListener(e -> resetSelections());
+        resetPanel.add(buttonReset);
+        return resetPanel;
+    }
+
+    // Méthode pour réinitialiser les sélections de l'utilisateur
+    private void resetSelections() {
+        for (JCheckBox checkBox : domaineCheckBoxes) {
+            checkBox.setSelected(false);
+        }
+        regionOrDeptComboBox.setSelectedIndex(0);
+        checkBoxPanel.removeAll();
+        checkBoxScrollPane.setVisible(false);
+        checkBoxPanel.revalidate();
+        checkBoxPanel.repaint();
+        JOptionPane.showMessageDialog(this, "Sélections réinitialisées.", "Réinitialisation",
+                JOptionPane.INFORMATION_MESSAGE);
     }
 
 }
