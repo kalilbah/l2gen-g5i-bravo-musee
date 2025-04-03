@@ -7,6 +7,7 @@ import java.io.File;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 import java.util.stream.Collectors;
 
 import static java.util.stream.Collectors.toList;
@@ -15,13 +16,13 @@ public class Musees {
 
     public List<Musee> musees;
     private HashMap<String, List<String>> regionsByDepartement;
+    
     private List<String> domainesThematiques; 
-
-
+    protected Map<String, List<String>> map;
 
 
     public Musees(String pathName) {
-
+        this.map = new HashMap<>();
         try {
             //musees = new ArrayList<Musee>();
             ObjectMapper mapper = new ObjectMapper();
@@ -99,6 +100,7 @@ public class Musees {
         return (domainesThematiques != null) ? domainesThematiques : new ArrayList<>();
     }
     
-    
-    
+    public void filtre(){
+
+    }
 }
