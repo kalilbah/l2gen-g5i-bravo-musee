@@ -4,6 +4,8 @@ import javax.swing.*;
 import java.awt.*;
 import java.util.List;
 import java.util.ArrayList;
+import java.util.stream.Collectors;
+
 import musee.Musees;
 
 public class StatMuseeApp extends JFrame {
@@ -137,8 +139,8 @@ public class StatMuseeApp extends JFrame {
         checkBoxPanel.removeAll();
         String selectedOption = (String) regionOrDeptComboBox.getSelectedItem();
         List<String> items = switch (selectedOption) {
-            case "Région" -> musees.getRegions();
-            case "Département" -> musees.getDepartements();
+            case "Région" -> musees.getRegions().stream().sorted().collect(Collectors.toList());
+            case "Département" -> musees.getDepartements().stream().sorted().collect(Collectors.toList());
             default -> null;
         };
 
