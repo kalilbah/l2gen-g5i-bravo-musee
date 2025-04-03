@@ -1,3 +1,4 @@
+
 package musee;
 
 import com.fasterxml.jackson.core.type.TypeReference;
@@ -10,25 +11,46 @@ import java.util.stream.Collectors;
 import static java.util.stream.Collectors.toList;
 import musee.*;
 
-//import org.apache.commons.lang3.StringUtils;
+/**
+ * La classe {@code Musees} permet de gérer une collection de musées à partir
+ * d’un fichier JSON.
+ * 
+ */
+
+// import org.apache.commons.lang3.StringUtils;
 public class Musees {
 
-    /** Liste des musées chargés depuis le fichier JSON. */
+    /**
+     * Liste des musées chargés depuis le fichier JSON.
+     */
     public List<Musee> musees;
 
-    /** Structure de correspondance entre régions et départements. */
+    /**
+     * Structure de correspondance entre régions et départements.
+     * <p>
+     * La clé est le nom d'un département, et la valeur est la liste des régions
+     * associées.
+     * </p>
+     */
     private HashMap<String, List<String>> regionsByDepartement;
 
-    /** Liste des domaines thématiques présents dans les musées. */
+    /**
+     * Liste des domaines thématiques présents dans l’ensemble des musées.
+     */
     private List<String> domainesThematiques;
 
-    /** Structure de données générale pour extensions futures. */
+    /**
+     * Structure de données générale utilisée pour des extensions ou traitements
+     * supplémentaires.
+     */
     protected Map<String, List<String>> map;
 
     /**
      * Constructeur principal : charge les musées à partir du fichier JSON.
-     * 
+     *
      * @param pathName chemin d'accès au fichier JSON contenant la liste des musées
+     * @throws RuntimeException en cas d'erreur lors de la lecture ou du parsing du
+     *                          fichier JSON
      */
     public Musees(String pathName) {
         this.map = new HashMap<>();
@@ -47,7 +69,10 @@ public class Musees {
 
     /**
      * Constructeur secondaire prenant une liste de musées.
-     * 
+     * <p>
+     * Permet d'initialiser l'objet avec des données déjà chargées ou filtrées.
+     * </p>
+     *
      * @param musees liste de musées à utiliser pour initialisation
      */
     public void Musees(List<Musee> musees) {
@@ -174,8 +199,16 @@ public class Musees {
 
     /**
      * Méthode pour effectuer un filtrage.
+     * 
+     * Cette méthode initialise la map interne {@code map} en associant à chaque
+     * musée (via son nom officiel) une liste de chaînes contenant sa région, son
+     * département et l'ensemble de ses domaines thématiques.
+     * 
+     * Elle permet de créer une structure clé-valeur utile pour des traitements ou
+     * recherches ultérieures basés sur des critères régionaux, départementaux ou
+     * thématiques.
+     * 
      */
-
     public void filtre() {
         this.map = new HashMap<>();
         for (Musee m : this.musees) {
