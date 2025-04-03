@@ -14,8 +14,8 @@ public class StatMuseeApp extends JFrame {
 
     public StatMuseeApp(String s, Musees musees) {
         this.musees = musees;
-
-        setTitle("Statistique des musées de France");
+        
+        setTitle("Statistique des musées des Français");
         setSize(1000, 920);
         setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         setLayout(new BorderLayout());
@@ -55,22 +55,23 @@ public class StatMuseeApp extends JFrame {
         JPanel checkBoxPanel = new JPanel();
         checkBoxPanel.setLayout(new BoxLayout(checkBoxPanel, BoxLayout.Y_AXIS));
         checkBoxPanel.add(new JLabel("Domaines Thématiques"));
-
+        
         List<JCheckBox> checkBoxes = new ArrayList<>();
+
 
         for (String domaine : this.musees.getDomainesThematiques()) {
             JCheckBox checkBox = new JCheckBox(domaine);
             checkBoxes.add(checkBox);
             checkBoxPanel.add(checkBox);
-
+        
             checkBox.addItemListener(e -> {
-                long selectedCount = checkBoxes.stream().filter(JCheckBox::isSelected).count();
-                if (selectedCount > 5) {
-                    checkBox.setSelected(false);
-                    JOptionPane.showMessageDialog(null, "Vous ne pouvez sélectionner que 5 domaines maximum.",
-                            "Limite atteinte", JOptionPane.WARNING_MESSAGE);
-                }
-            });
+            long selectedCount = checkBoxes.stream().filter(JCheckBox::isSelected).count();
+            if (selectedCount > 5) {
+                checkBox.setSelected(false);
+                JOptionPane.showMessageDialog(null, "Vous ne pouvez sélectionner que 5 domaines maximum.", 
+                                              "Limite atteinte", JOptionPane.WARNING_MESSAGE);
+            }
+        });
         }
 
         JScrollPane checkBoxScrollPane = new JScrollPane(checkBoxPanel);
@@ -79,7 +80,7 @@ public class StatMuseeApp extends JFrame {
         // Sélection de la catégorie
         JPanel categoryPanel = new JPanel(new FlowLayout(FlowLayout.LEFT));
         categoryPanel.add(new JLabel("Catégorie:"));
-        categoryPanel.add(new JComboBox<>(new String[] { "Musée National", "Musée Régional", "Musée Privé" }));
+        categoryPanel.add(new JComboBox<>(new String[]{"Musée National", "Musée Régional", "Musée Privé"}));
 
         // Ajout des composants
         panel.add(categoryPanel);
@@ -95,7 +96,7 @@ public class StatMuseeApp extends JFrame {
 
         // Sélecteur de niveau (France / Région / Département)
         JPanel comboBoxPanel = new JPanel(new FlowLayout(FlowLayout.LEFT));
-        regionOrDeptComboBox = new JComboBox<>(new String[] { "France", "Région", "Département" });
+        regionOrDeptComboBox = new JComboBox<>(new String[]{"France", "Région", "Département"});
         regionOrDeptComboBox.setPreferredSize(new Dimension(120, 25));
         regionOrDeptComboBox.addActionListener(e -> updateCheckBoxPanel());
 
@@ -190,4 +191,5 @@ public class StatMuseeApp extends JFrame {
         return buttonPanel;
     }
 
+   
 }
