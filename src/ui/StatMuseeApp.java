@@ -2,179 +2,181 @@ package ui;
 
 import javax.swing.*;
 import java.awt.*;
-import java.util.HashMap;
-import java.util.Map;
+import java.util.List;
+import java.util.ArrayList;
 import musee.Musees;
-import java.util.List.*;
 
 public class StatMuseeApp extends JFrame {
     private Musees musees;
+    private JPanel checkBoxPanel;
+    private JScrollPane checkBoxScrollPane;
+    private JComboBox<String> regionOrDeptComboBox;
 
     public StatMuseeApp(String s, Musees musees) {
-        this.musees=musees;
-        // Titre de la fenêtre
-
-        setTitle("Statistique des musées des Francais");
+        this.musees = musees;
+        
+        setTitle("Statistique des musées des Français");
         setSize(1000, 920);
         setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         setLayout(new BorderLayout());
 
-        setLayout(new BorderLayout());
-        // Création des panneaux
-        JPanel menuPanel = createMenuPanel(); // Barre de menu
-        JPanel criterPanel = createCriterPanel(); // Sélection des critères
-        JPanel statsPanel = createStatsPanel(); // Sélection des statistiques
-        JPanel resultPanel = createResultPanel(); // Affichage des résultats
-        JPanel reportPanel = createReportPanel(); // Génération du rapport
-
-        // Ajout des panneaux au JFrame
-        add(menuPanel, BorderLayout.NORTH);
-        add(criterPanel, BorderLayout.WEST);
-        add(statsPanel, BorderLayout.EAST);
-        add(resultPanel, BorderLayout.CENTER);
-        add(reportPanel, BorderLayout.SOUTH);
+        // Création et ajout des panneaux
+        add(createMenuPanel(), BorderLayout.NORTH);
+        add(createCriterPanel(), BorderLayout.WEST);
+        add(createStatsPanel(), BorderLayout.EAST);
+        add(createResultPanel(), BorderLayout.CENTER);
+        add(createReportPanel(), BorderLayout.SOUTH);
 
         setVisible(true);
-
     }
 
+    // 🔹 Barre de menu
     private JPanel createMenuPanel() {
         JPanel panel = new JPanel(new BorderLayout());
-        
-
         JMenuBar menuBar = new JMenuBar();
-
         JMenu menu = new JMenu("File");
         JMenuItem exitItem = new JMenuItem("Quitter");
         exitItem.addActionListener(e -> System.exit(0));
 
         menu.add(exitItem);
         menuBar.add(menu);
+        panel.add(menuBar, BorderLayout.NORTH);
 
-        panel.add(menuBar);
         return panel;
     }
 
+    // 🔹 Sélection des critères (domaines et catégories)
     private JPanel createCriterPanel() {
         JPanel panel = new JPanel();
-        panel.setLayout(new BoxLayout(panel, BoxLayout.Y_AXIS)); // Utilisation de BoxLayout vertical
+        panel.setLayout(new BoxLayout(panel, BoxLayout.Y_AXIS));
         panel.setBorder(BorderFactory.createTitledBorder("Sélection des critères"));
-    
-        // Panel contenant les checkboxes avec BoxLayout
+
+        // Liste des domaines thématiques
         JPanel checkBoxPanel = new JPanel();
-        checkBoxPanel.setLayout(new BoxLayout(checkBoxPanel, BoxLayout.Y_AXIS)); // BoxLayout vertical pour les checkboxes
-    
-        // Ajout du titre pour les domaines thématiques
+        checkBoxPanel.setLayout(new BoxLayout(checkBoxPanel, BoxLayout.Y_AXIS));
         checkBoxPanel.add(new JLabel("Domaines Thématiques"));
-    
-        // Ajout des checkboxes pour chaque domaine thématique
+
         for (String domaine : this.musees.getDomainesThematiques()) {
             JCheckBox checkBox = new JCheckBox(domaine);
             checkBoxPanel.add(checkBox);
         }
-    
-        // ScrollPane pour les checkboxes
+
         JScrollPane checkBoxScrollPane = new JScrollPane(checkBoxPanel);
-        checkBoxScrollPane.setPreferredSize(new Dimension(200, 120)); // Taille ajustée
-    
-        // Panel pour la catégorie des musées
-        JPanel categoryPanel = new JPanel();
-        categoryPanel.setLayout(new FlowLayout(FlowLayout.LEFT));
+        checkBoxScrollPane.setPreferredSize(new Dimension(200, 120));
+
+        // Sélection de la catégorie
+        JPanel categoryPanel = new JPanel(new FlowLayout(FlowLayout.LEFT));
         categoryPanel.add(new JLabel("Catégorie:"));
-        categoryPanel.add(new JComboBox<>(new String[] { "Musée National", "Musée Régional", "Musée Privé" }));
-    
-        // Ajout des différents panels
-        panel.add(categoryPanel);  // Ajout du panel de catégorie
-        panel.add(checkBoxScrollPane); // Ajout du panel contenant les checkboxes
-    
+        categoryPanel.add(new JComboBox<>(new String[]{"Musée National", "Musée Régional", "Musée Privé"}));
+
+        // Ajout des composants
+        panel.add(categoryPanel);
+        panel.add(checkBoxScrollPane);
+
         return panel;
     }
-    
-    
-    
 
+    // 🔹 Sélection des statistiques (Région/Département + diagrammes)
     private JPanel createStatsPanel() {
-        JPanel panel = new JPanel();
-        panel.setLayout(new BorderLayout());
+        JPanel panel = new JPanel(new BorderLayout());
         panel.setBorder(BorderFactory.createTitledBorder("Statistiques"));
-    
+
+        // Sélecteur de niveau (France / Région / Département)
         JPanel comboBoxPanel = new JPanel(new FlowLayout(FlowLayout.LEFT));
-        JComboBox<String> regionOrDeptComboBox = new JComboBox<>(new String[]{"France", "Région", "Département"});
-        regionOrDeptComboBox.setPreferredSize(new Dimension(120, 25)); // Taille réduite
+        regionOrDeptComboBox = new JComboBox<>(new String[]{"France", "Région", "Département"});
+        regionOrDeptComboBox.setPreferredSize(new Dimension(120, 25));
+        regionOrDeptComboBox.addActionListener(e -> updateCheckBoxPanel());
+
         comboBoxPanel.add(new JLabel("Sélection:"));
         comboBoxPanel.add(regionOrDeptComboBox);
-        
-        // Panel pour afficher les checkboxes séparément
-        JPanel checkBoxPanel = new JPanel();
-        checkBoxPanel.setLayout(new GridLayout(0, 1)); // Colonnes dynamiques
-        JScrollPane checkBoxScrollPane = new JScrollPane(checkBoxPanel);
-        checkBoxScrollPane.setPreferredSize(new Dimension(180, 120)); // Taille ajustée
-    
-        // Gestion du changement de sélection dans le JComboBox
-        regionOrDeptComboBox.addActionListener(e -> {
-            String selectedOption = (String) regionOrDeptComboBox.getSelectedItem();
-            checkBoxPanel.removeAll();
-    
-            if ("Région".equals(selectedOption)) {
-                for (String region : this.musees.getRegions()) {
-                    JCheckBox checkBox = new JCheckBox(region);
-                    checkBoxPanel.add(checkBox);
-                }
-                checkBoxScrollPane.setVisible(true);
-            } else if ("Département".equals(selectedOption)) {
-                for (String departement : this.musees.getDepartements()) {
-                    JCheckBox checkBox = new JCheckBox(departement);
-                    checkBoxPanel.add(checkBox);
-                }
-                checkBoxScrollPane.setVisible(true);
-            } else {
-                checkBoxScrollPane.setVisible(false);
-            }
-            panel.revalidate();
-            panel.repaint();
-        });
 
-        JPanel buttonPanel = new JPanel(new FlowLayout(FlowLayout.CENTER));
-        JButton bouttonCamenbert = new JButton("Camembert");
-        JButton bouttonDiagBarre = new JButton("Diagramme en Barres");
-        JButton bouttonDiagCol = new JButton("Diagramme en Colonnes");
-        buttonPanel.add(bouttonCamenbert);
-        buttonPanel.add(bouttonDiagBarre);
-        buttonPanel.add(bouttonDiagCol);
-        buttonPanel.setPreferredSize(new Dimension(200, 150));
-    
-        // Sélection par défaut
-        regionOrDeptComboBox.setSelectedIndex(0);
+        // Panel contenant les checkboxes
+        checkBoxPanel = new JPanel(new GridLayout(0, 1));
+        checkBoxScrollPane = new JScrollPane(checkBoxPanel);
+        checkBoxScrollPane.setPreferredSize(new Dimension(180, 120));
         checkBoxScrollPane.setVisible(false);
-    
-        // Ajout des composants au panel
+
+        // Boutons pour les diagrammes
+        JPanel buttonPanel = new JPanel(new FlowLayout(FlowLayout.CENTER));
+        JButton buttonCamembert = new JButton("Camembert");
+        JButton buttonDiagBarre = new JButton("Diagramme en Barres");
+        JButton buttonDiagCol = new JButton("Diagramme en Colonnes");
+
+        buttonCamembert.addActionListener(e -> showSelectedItems("Camembert"));
+        buttonDiagBarre.addActionListener(e -> showSelectedItems("Diagramme en Barres"));
+        buttonDiagCol.addActionListener(e -> showSelectedItems("Diagramme en Colonnes"));
+
+        buttonPanel.add(buttonCamembert);
+        buttonPanel.add(buttonDiagBarre);
+        buttonPanel.add(buttonDiagCol);
+        buttonPanel.setPreferredSize(new Dimension(200, 150));
+
+        // Ajout des composants
         panel.add(comboBoxPanel, BorderLayout.NORTH);
         panel.add(checkBoxScrollPane, BorderLayout.CENTER);
         panel.add(buttonPanel, BorderLayout.SOUTH);
-        panel.setBackground(Color.LIGHT_GRAY);
-    
+
         return panel;
     }
-    
-    
-    
-    
 
+    // 🔹 Met à jour les checkboxes en fonction de la sélection (Région/Département)
+    private void updateCheckBoxPanel() {
+        checkBoxPanel.removeAll();
+        String selectedOption = (String) regionOrDeptComboBox.getSelectedItem();
+        List<String> items = switch (selectedOption) {
+            case "Région" -> musees.getRegions();
+            case "Département" -> musees.getDepartements();
+            default -> null;
+        };
 
+        if (items != null) {
+            for (String item : items) {
+                JCheckBox checkBox = new JCheckBox(item);
+                checkBoxPanel.add(checkBox);
+            }
+            checkBoxScrollPane.setVisible(true);
+        } else {
+            checkBoxScrollPane.setVisible(false);
+        }
+
+        checkBoxPanel.revalidate();
+        checkBoxPanel.repaint();
+    }
+
+    // 🔹 Récupère les éléments sélectionnés et affiche un message
+    private void showSelectedItems(String diagramType) {
+        List<String> selectedItems = getSelectedItems();
+        System.out.println("Diagramme sélectionné : " + diagramType);
+        System.out.println("Éléments sélectionnés : " + selectedItems);
+    }
+
+    // 🔹 Récupère les cases cochées
+    private List<String> getSelectedItems() {
+        List<String> selectedItems = new ArrayList<>();
+        for (Component comp : checkBoxPanel.getComponents()) {
+            if (comp instanceof JCheckBox checkBox && checkBox.isSelected()) {
+                selectedItems.add(checkBox.getText());
+            }
+        }
+        return selectedItems;
+    }
+
+    // 🔹 Panneau des résultats (vide pour l'instant)
     private JPanel createResultPanel() {
-        JPanel panel = new JPanel(new BorderLayout());
-        return panel;
-
+        return new JPanel(new BorderLayout());
     }
 
+    // 🔹 Panneau pour la génération du rapport
     private JPanel createReportPanel() {
         JPanel buttonPanel = new JPanel(new FlowLayout(FlowLayout.CENTER));
-        JButton bouttonResultat = new JButton("Générer diagramme");
-        JButton bouttonRapport = new JButton("Générer rapport");
-        buttonPanel.add(bouttonRapport,BorderLayout.NORTH);
-        buttonPanel.add(bouttonResultat,BorderLayout.SOUTH);
-        return buttonPanel;
+        JButton buttonResultat = new JButton("Générer diagramme");
+        JButton buttonRapport = new JButton("Générer rapport");
 
+        buttonPanel.add(buttonRapport);
+        buttonPanel.add(buttonResultat);
+
+        return buttonPanel;
     }
 
+   
 }
