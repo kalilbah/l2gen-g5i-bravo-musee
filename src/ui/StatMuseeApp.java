@@ -60,7 +60,9 @@ public class StatMuseeApp extends JFrame {
         domaineCheckBoxes.clear(); // Vider la liste avant d'ajouter de nouveaux éléments
 
         for (String domaine : this.musees.getDomainesThematiques()) {
-            JCheckBox checkBox = new JCheckBox(domaine);
+            String capitalizedDomaine = domaine.substring(0, 1).toUpperCase() +
+                    domaine.substring(1).toLowerCase();
+            JCheckBox checkBox = new JCheckBox(capitalizedDomaine);
             domaineCheckBoxes.add(checkBox); // Stocker les cases dans la liste globale
             checkBoxPanel.add(checkBox);
 
@@ -73,7 +75,6 @@ public class StatMuseeApp extends JFrame {
                 }
             });
         }
-
 
         JScrollPane checkBoxScrollPane = new JScrollPane(checkBoxPanel);
         checkBoxScrollPane.setPreferredSize(new Dimension(200, 120));
@@ -90,6 +91,7 @@ public class StatMuseeApp extends JFrame {
 
         return panel;
     }
+
     private List<String> getSelectedDomaines() {
         List<String> selectedDomaines = new ArrayList<>();
         for (JCheckBox checkBox : domaineCheckBoxes) {
