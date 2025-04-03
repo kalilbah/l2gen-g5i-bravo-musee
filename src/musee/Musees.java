@@ -5,7 +5,6 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 
 import java.io.File;
 import java.util.ArrayList;
-import java.util.Arrays;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -89,23 +88,11 @@ public class Musees {
         }
     
         this.domainesThematiques = musees.stream()
-                .map(Musee::getDomaineThematique)// Récupère les domaines thématiques
-                .filter(d -> d != null)
-                // Supprime les valeurs nulles
-                .flatMap(List::stream)// Déroule les listes en éléments uniques
-                //.collect(Collectors.toList());
-                //.stream().distinct()
-                //.map(m-> m.split("[\s-\s]"))
-                .flatMap(m->  Arrays.stream(m.split(" et | - ")))
-                //.flatMap(List::stream);
-
-
-                //.flatMap()
-               // .reduce()
-                //.flatMap(s-> (String) s.toString())
+                .map(Musee::getDomaineThematique) // Récupère les domaines thématiques
+                .filter(d -> d != null) // Supprime les valeurs nulles
+                .flatMap(List::stream) // Déroule les listes en éléments uniques
                 .distinct()
                 .collect(Collectors.toList());
-
     }
     
     
@@ -114,6 +101,19 @@ public class Musees {
     }
     
     public void filtre(){
+        this.map = new HashMap<>();
+        for (Musee m : this.musees) {
+            String nom = m.getNomOfficiel();
+            String region = m.getRegion();
+            String departement = m.getDepartement();
+            List<String> domaine = m.getDomaineThematique();
 
+            List<String> autresAttributs = new ArrayList<>();
+            autresAttributs.add(region);
+            autresAttributs.add(departement);
+            autresAttributs.addAll(domaine);
+
+            this.map.put(nom, autresAttributs);
+        }
     }
 }
