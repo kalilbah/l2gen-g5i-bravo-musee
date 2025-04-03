@@ -157,14 +157,6 @@ public class Musee {
     public void setCoordonnees(Coordonnees coordonnees) {
         this.coordonnees = coordonnees;
     }
-
-    private Coordonnees coordonnees;
-
-    /**
-     * Représentation textuelle de l'objet Musee.
-     * 
-     * @return une chaîne décrivant toutes les propriétés du musée.
-     */
     @Override
     public String toString() {
         return "Musee{" +

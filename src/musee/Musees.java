@@ -12,26 +12,17 @@ import musee.*;
 //import org.apache.commons.lang3.StringUtils;
 public class Musees {
 
-    /** Liste des musées chargés depuis le fichier JSON. */
     public List<Musee> musees;
-
-    /** Structure de correspondance entre régions et départements. */
     private HashMap<String, List<String>> regionsByDepartement;
 
-    /** Liste des domaines thématiques présents dans les musées. */
     private List<String> domainesThematiques;
-
-    /** Structure de données générale pour extensions futures. */
     protected Map<String, List<String>> map;
 
-    /**
-     * Constructeur principal : charge les musées à partir du fichier JSON.
-     * 
-     * @param pathName chemin d'accès au fichier JSON contenant la liste des musées
-     */
+
     public Musees(String pathName) {
         this.map = new HashMap<>();
         try {
+            //musees = new ArrayList<Musee>();
             ObjectMapper mapper = new ObjectMapper();
             File jsonFile = new File(pathName);
             musees = mapper.readValue(jsonFile, new TypeReference<List<Musee>>() {
@@ -43,102 +34,54 @@ public class Musees {
         init_regionsDepartement();
         init_domaineThematiques();
     }
-
-    /**
-     * Constructeur secondaire prenant une liste de musées.
-     * 
-     * @param musees liste de musées à utiliser pour initialisation
-     */
     public void Musees(List<Musee> musees) {
         this.musees = musees;
         init_regionsDepartement();
     }
-
-    /**
-     * Initialise la structure {@code regionsByDepartement}
-     * qui associe à chaque région la liste des départements qui y sont présents.
-     */
-    public void init_regionsDepartement() {
-        List<String> listeRegion = musees.stream().map(e -> e.getRegion()).distinct().collect(toList());
-        this.regionsByDepartement = new HashMap<>();
-        for (String region : listeRegion) {
+    public void init_regionsDepartement(){
+        List<String> listeRegion = musees.stream().map(e-> e.getRegion()).distinct().collect(toList());
+        this.regionsByDepartement= new HashMap<String,List<String>>();
+        for (String region : listeRegion){
             List<String> listeDepartements = musees.stream()
-                    .filter(e -> e.getRegion().equals(region))
-                    .map(e -> e.getDepartement()).distinct().collect(toList());
-            this.regionsByDepartement.put(region, listeDepartements);
+                    .filter(e-> e.getRegion().equals(region)).map(e-> e.getDepartement()).distinct().collect(toList());
+            this.regionsByDepartement.put(region,listeDepartements);
         }
+        //init_regionsDepartement();
     }
-
-    /**
-     * Retourne la liste des départements associés à une région donnée.
-     * 
-     * @param region le nom de la région
-     * @return liste des départements de cette région
-     */
-    public List<String> getDepartementsByRegions(String region) {
+    public List<String> getDepartementsByRegions(String region){
         return this.regionsByDepartement.get(region);
     }
-
-    /**
-     * Retourne la liste des régions disponibles dans les données.
-     * 
-     * @return liste des régions
-     */
-    public List<String> getRegions() {
+    public List<String> getRegions(){
         return this.regionsByDepartement.keySet().stream().collect(toList());
     }
-
-    /**
-     * Retourne la liste unique de tous les départements présents dans toutes les
-     * régions.
-     * 
-     * @return liste des départements
-     */
     public List<String> getDepartements() {
         List<String> listeDepartements = this.getRegions().stream()
-                .map(reg -> this.getDepartementsByRegions(reg))
-                .flatMap(List::stream).distinct().collect(toList());
+                .map(reg -> this.getDepartementsByRegions(reg)).flatMap(List::stream).distinct().collect(toList());
         return listeDepartements;
+
     }
 
-    /**
-     * Retourne la liste des musées chargés.
-     * 
-     * @return liste d'objets {@link Musee}
-     */
+
     public List<Musee> getMusees() {
         return musees;
     }
-
-    /**
-     * Renvoie un nouvel objet {@code Musees} basé sur un identifiant donné.
-     * 
-     * @param id identifiant du musée
-     * @return un objet {@code Musees} avec le musée correspondant
-     */
     public Musees getMuseesById(String id) {
         Musee musee = new Musee();
-        return new Musees(""); // À compléter
+        // List<Musee> musees =musees.stream().filter(e -> e.getIdentifiant().equals(id)).toList();
+        //return new Musees().initByList()
+        return new Musees("");
+
     }
 
-    /**
-     * Retourne une représentation textuelle de l'objet {@code Musees}.
-     * 
-     * @return description sous forme de chaîne de caractères
-     */
     @Override
     public String toString() {
         return "Musees{" +
                 "musees=" + musees +
                 '}';
     }
-
-    /**
-     * Initialise la liste des domaines thématiques à partir des musées chargés.
-     */
     public void init_domaineThematiques() {
         if (musees == null) {
-            this.domainesThematiques = new ArrayList<>();
+            this.domainesThematiques = new ArrayList<>(); // Évite les erreurs
             return;
         }
 
@@ -156,28 +99,18 @@ public class Musees {
 
 
                 //.flatMap()
-               // .reduce()
+                // .reduce()
                 //.flatMap(s-> (String) s.toString())
                 .distinct()
                 .collect(Collectors.toList());
 
     }
 
-    /**
-     * Retourne la liste des domaines thématiques extraits des musées.
-     * 
-     * @return liste des domaines thématiques
-     */
+
     public List<String> getDomainesThematiques() {
         return (domainesThematiques != null) ? domainesThematiques : new ArrayList<>();
     }
 
-    /**
-     * Méthode pour effectuer un filtrage.
-     */
-    public void filtre() {
-        // A implementer
-    
     public void filtre(){
         this.map = new HashMap<>();
         for (Musee m : this.musees) {
