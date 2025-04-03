@@ -11,6 +11,7 @@ public class StatMuseeApp extends JFrame {
     private JPanel checkBoxPanel;
     private JScrollPane checkBoxScrollPane;
     private JComboBox<String> regionOrDeptComboBox;
+    private List<JCheckBox> domaineCheckBoxes = new ArrayList<>();
 
     public StatMuseeApp(String s, Musees musees) {
         this.musees = musees;
@@ -56,15 +57,15 @@ public class StatMuseeApp extends JFrame {
         checkBoxPanel.setLayout(new BoxLayout(checkBoxPanel, BoxLayout.Y_AXIS));
         checkBoxPanel.add(new JLabel("Domaines Thématiques"));
 
-        List<JCheckBox> checkBoxes = new ArrayList<>();
+        domaineCheckBoxes.clear(); // Vider la liste avant d'ajouter de nouveaux éléments
 
         for (String domaine : this.musees.getDomainesThematiques()) {
             JCheckBox checkBox = new JCheckBox(domaine);
-            checkBoxes.add(checkBox);
+            domaineCheckBoxes.add(checkBox); // Stocker les cases dans la liste globale
             checkBoxPanel.add(checkBox);
 
             checkBox.addItemListener(e -> {
-                long selectedCount = checkBoxes.stream().filter(JCheckBox::isSelected).count();
+                long selectedCount = domaineCheckBoxes.stream().filter(JCheckBox::isSelected).count();
                 if (selectedCount > 5) {
                     checkBox.setSelected(false);
                     JOptionPane.showMessageDialog(null, "Vous ne pouvez sélectionner que 5 domaines maximum.",
@@ -72,6 +73,7 @@ public class StatMuseeApp extends JFrame {
                 }
             });
         }
+
 
         JScrollPane checkBoxScrollPane = new JScrollPane(checkBoxPanel);
         checkBoxScrollPane.setPreferredSize(new Dimension(200, 120));
@@ -87,6 +89,15 @@ public class StatMuseeApp extends JFrame {
         panel.add(checkBoxScrollPane);
 
         return panel;
+    }
+    private List<String> getSelectedDomaines() {
+        List<String> selectedDomaines = new ArrayList<>();
+        for (JCheckBox checkBox : domaineCheckBoxes) {
+            if (checkBox.isSelected()) {
+                selectedDomaines.add(checkBox.getText());
+            }
+        }
+        return selectedDomaines;
     }
 
     // 🔹 Sélection des statistiques (Région/Département + diagrammes)
