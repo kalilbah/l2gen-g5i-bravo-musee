@@ -225,4 +225,11 @@ public class Musees {
             this.map.put(nom, autresAttributs);
         }
     }
+
+    public Integer filtreTestExample(){
+        return getMusees().stream()
+                .filter(muse -> muse.getDepartement()=="quelquechose  " || muse.getDepartement()=="jsp") // les conditions
+                .collect(Collectors.toList()).size();// compter le nombre d'occurence
+
+    }
 }
