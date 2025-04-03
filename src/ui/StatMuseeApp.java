@@ -55,10 +55,23 @@ public class StatMuseeApp extends JFrame {
         JPanel checkBoxPanel = new JPanel();
         checkBoxPanel.setLayout(new BoxLayout(checkBoxPanel, BoxLayout.Y_AXIS));
         checkBoxPanel.add(new JLabel("Domaines Thématiques"));
+        
+        List<JCheckBox> checkBoxes = new ArrayList<>();
+
 
         for (String domaine : this.musees.getDomainesThematiques()) {
             JCheckBox checkBox = new JCheckBox(domaine);
+            checkBoxes.add(checkBox);
             checkBoxPanel.add(checkBox);
+        
+            checkBox.addItemListener(e -> {
+            long selectedCount = checkBoxes.stream().filter(JCheckBox::isSelected).count();
+            if (selectedCount > 5) {
+                checkBox.setSelected(false);
+                JOptionPane.showMessageDialog(null, "Vous ne pouvez sélectionner que 5 domaines maximum.", 
+                                              "Limite atteinte", JOptionPane.WARNING_MESSAGE);
+            }
+        });
         }
 
         JScrollPane checkBoxScrollPane = new JScrollPane(checkBoxPanel);
