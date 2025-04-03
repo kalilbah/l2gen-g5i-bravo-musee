@@ -5,6 +5,7 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 
 import java.io.File;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.HashMap;
 import java.util.List;
 import java.util.stream.Collectors;
@@ -87,11 +88,23 @@ public class Musees {
         }
     
         this.domainesThematiques = musees.stream()
-                .map(Musee::getDomaineThematique) // Récupère les domaines thématiques
-                .filter(d -> d != null) // Supprime les valeurs nulles
-                .flatMap(List::stream) // Déroule les listes en éléments uniques
+                .map(Musee::getDomaineThematique)// Récupère les domaines thématiques
+                .filter(d -> d != null)
+                // Supprime les valeurs nulles
+                .flatMap(List::stream)// Déroule les listes en éléments uniques
+                //.collect(Collectors.toList());
+                //.stream().distinct()
+                //.map(m-> m.split("[\s-\s]"))
+                .flatMap(m->  Arrays.stream(m.split(" et | - ")))
+                //.flatMap(List::stream);
+
+
+                //.flatMap()
+               // .reduce()
+                //.flatMap(s-> (String) s.toString())
                 .distinct()
                 .collect(Collectors.toList());
+
     }
     
     
