@@ -115,6 +115,19 @@ public class Musees {
     }
     
     public void filtre(){
+        this.map = new HashMap<>();
+        for (Musee m : this.musees) {
+            String nom = m.getNomOfficiel();
+            String region = m.getRegion();
+            String departement = m.getDepartement();
+            List<String> domaine = m.getDomaineThematique();
 
+            List<String> autresAttributs = new ArrayList<>();
+            autresAttributs.add(region);
+            autresAttributs.add(departement);
+            autresAttributs.addAll(domaine);
+
+            this.map.put(nom, autresAttributs);
+        }
     }
 }
