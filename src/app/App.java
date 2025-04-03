@@ -18,7 +18,6 @@ import ui.StatMuseeApp;
  * ainsi que sur les classes {@code Musees} pour la gestion des données et
  * {@code StatMuseeApp} pour l'affichage graphique.
  * 
- * @author (votre nom ici)
  */
 public class App {
 
