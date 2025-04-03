@@ -175,8 +175,6 @@ public class Musees {
     /**
      * Méthode pour effectuer un filtrage.
      */
-    public void filtre() {
-    // A implementer
 
     public void filtre() {
         this.map = new HashMap<>();
