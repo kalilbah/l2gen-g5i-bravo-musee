@@ -4,16 +4,12 @@ import com.fasterxml.jackson.core.type.TypeReference;
 import com.fasterxml.jackson.databind.ObjectMapper;
 
 import java.io.File;
-import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
+import java.util.*;
 import java.util.stream.Collectors;
 
 import static java.util.stream.Collectors.toList;
 import musee.*;
-
+//import org.apache.commons.lang3.StringUtils;
 public class Musees {
 
     public List<Musee> musees;
@@ -97,7 +93,8 @@ public class Musees {
                 //.collect(Collectors.toList());
                 //.stream().distinct()
                 //.map(m-> m.split("[\s-\s]"))
-                .flatMap(m->  Arrays.stream(m.split(" et | - ")))
+                .flatMap(m->  Arrays.stream(m.toLowerCase().split(" et | - |, ")))
+
                 //.flatMap(List::stream);
 
 
