@@ -12,19 +12,41 @@ import java.util.stream.Collectors;
 
 import static java.util.stream.Collectors.toList;
 
+/**
+ * Classe représentant une collection de musées et fournissant des méthodes
+ * pour accéder à des informations régionales, thématiques, et structurelles sur
+ * ces musées.
+ * 
+ * Les objets sont initialisés à partir d'un fichier JSON contenant une liste de
+ * musées.
+ * Des structures de données sont construites pour organiser ces musées par
+ * région, département et domaine thématique.
+ * 
+ * Utilise la bibliothèque Jackson pour la désérialisation JSON.
+ * 
+ */
 public class Musees {
 
+    /** Liste des musées chargés depuis le fichier JSON. */
     public List<Musee> musees;
+
+    /** Structure de correspondance entre régions et départements. */
     private HashMap<String, List<String>> regionsByDepartement;
-    
-    private List<String> domainesThematiques; 
+
+    /** Liste des domaines thématiques présents dans les musées. */
+    private List<String> domainesThematiques;
+
+    /** Structure de données générale pour extensions futures. */
     protected Map<String, List<String>> map;
 
-
+    /**
+     * Constructeur principal : charge les musées à partir du fichier JSON.
+     * 
+     * @param pathName chemin d'accès au fichier JSON contenant la liste des musées
+     */
     public Musees(String pathName) {
         this.map = new HashMap<>();
         try {
-            //musees = new ArrayList<Musee>();
             ObjectMapper mapper = new ObjectMapper();
             File jsonFile = new File(pathName);
             musees = mapper.readValue(jsonFile, new TypeReference<List<Musee>>() {
@@ -36,71 +58,126 @@ public class Musees {
         init_regionsDepartement();
         init_domaineThematiques();
     }
+
+    /**
+     * Constructeur secondaire prenant une liste de musées.
+     * 
+     * @param musees liste de musées à utiliser pour initialisation
+     */
     public void Musees(List<Musee> musees) {
         this.musees = musees;
         init_regionsDepartement();
     }
-    public void init_regionsDepartement(){
-        List<String> listeRegion = musees.stream().map(e-> e.getRegion()).distinct().collect(toList());
-        this.regionsByDepartement= new HashMap<String,List<String>>();
-        for (String region : listeRegion){
+
+    /**
+     * Initialise la structure {@code regionsByDepartement}
+     * qui associe à chaque région la liste des départements qui y sont présents.
+     */
+    public void init_regionsDepartement() {
+        List<String> listeRegion = musees.stream().map(e -> e.getRegion()).distinct().collect(toList());
+        this.regionsByDepartement = new HashMap<>();
+        for (String region : listeRegion) {
             List<String> listeDepartements = musees.stream()
-                    .filter(e-> e.getRegion().equals(region)).map(e-> e.getDepartement()).distinct().collect(toList());
-            this.regionsByDepartement.put(region,listeDepartements);
+                    .filter(e -> e.getRegion().equals(region))
+                    .map(e -> e.getDepartement()).distinct().collect(toList());
+            this.regionsByDepartement.put(region, listeDepartements);
         }
-        //init_regionsDepartement();
     }
-    public List<String> getDepartementsByRegions(String region){
+
+    /**
+     * Retourne la liste des départements associés à une région donnée.
+     * 
+     * @param region le nom de la région
+     * @return liste des départements de cette région
+     */
+    public List<String> getDepartementsByRegions(String region) {
         return this.regionsByDepartement.get(region);
     }
-    public List<String> getRegions(){
+
+    /**
+     * Retourne la liste des régions disponibles dans les données.
+     * 
+     * @return liste des régions
+     */
+    public List<String> getRegions() {
         return this.regionsByDepartement.keySet().stream().collect(toList());
     }
+
+    /**
+     * Retourne la liste unique de tous les départements présents dans toutes les
+     * régions.
+     * 
+     * @return liste des départements
+     */
     public List<String> getDepartements() {
         List<String> listeDepartements = this.getRegions().stream()
-                .map(reg -> this.getDepartementsByRegions(reg)).flatMap(List::stream).distinct().collect(toList());
+                .map(reg -> this.getDepartementsByRegions(reg))
+                .flatMap(List::stream).distinct().collect(toList());
         return listeDepartements;
-
     }
 
-
+    /**
+     * Retourne la liste des musées chargés.
+     * 
+     * @return liste d'objets {@link Musee}
+     */
     public List<Musee> getMusees() {
         return musees;
     }
+
+    /**
+     * Renvoie un nouvel objet {@code Musees} basé sur un identifiant donné.
+     * 
+     * @param id identifiant du musée
+     * @return un objet {@code Musees} avec le musée correspondant
+     */
     public Musees getMuseesById(String id) {
         Musee musee = new Musee();
-       // List<Musee> musees =musees.stream().filter(e -> e.getIdentifiant().equals(id)).toList();
-        //return new Musees().initByList()
-        return new Musees("");
-
+        return new Musees(""); // À compléter
     }
 
+    /**
+     * Retourne une représentation textuelle de l'objet {@code Musees}.
+     * 
+     * @return description sous forme de chaîne de caractères
+     */
     @Override
     public String toString() {
         return "Musees{" +
                 "musees=" + musees +
                 '}';
     }
+
+    /**
+     * Initialise la liste des domaines thématiques à partir des musées chargés.
+     */
     public void init_domaineThematiques() {
         if (musees == null) {
-            this.domainesThematiques = new ArrayList<>(); // Évite les erreurs
+            this.domainesThematiques = new ArrayList<>();
             return;
         }
-    
+
         this.domainesThematiques = musees.stream()
-                .map(Musee::getDomaineThematique) // Récupère les domaines thématiques
-                .filter(d -> d != null) // Supprime les valeurs nulles
-                .flatMap(List::stream) // Déroule les listes en éléments uniques
+                .map(Musee::getDomaineThematique)
+                .filter(d -> d != null)
+                .flatMap(List::stream)
                 .distinct()
                 .collect(Collectors.toList());
     }
-    
-    
+
+    /**
+     * Retourne la liste des domaines thématiques extraits des musées.
+     * 
+     * @return liste des domaines thématiques
+     */
     public List<String> getDomainesThematiques() {
         return (domainesThematiques != null) ? domainesThematiques : new ArrayList<>();
     }
-    
-    public void filtre(){
 
+    /**
+     * Méthode pour effectuer un filtrage.
+     */
+    public void filtre() {
+        // A implementer
     }
 }

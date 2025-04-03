@@ -121,9 +121,6 @@ public class Musee {
     @JsonProperty("coordonnees")
     private Coordonnees coordonnees;
 
-    // Getters et Setters avec leurs descriptions sont implicites via IDE/Javadoc
-    // standard.
-
     /**
      * Représentation textuelle de l'objet Musee.
      * 

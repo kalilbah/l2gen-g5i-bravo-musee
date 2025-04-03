@@ -27,10 +27,10 @@ public class App {
      * @param args les arguments de la ligne de commande (non utilisés ici)
      */
     public static void main(String[] args) {
-        // Chargement des données des musées à partir du fichier JSON
+        // Charge des données des musées à partir du fichier JSON
         Musees musees = new Musees("src/ressources/json/musees-de-france-base-museofile.json");
 
-        // Lancement de l'interface graphique sur le thread de l'interface Swing
+        // Lance l'interface graphique sur le thread de l'interface Swing
         SwingUtilities.invokeLater(() -> new StatMuseeApp("Statistiques Musées", musees));
     }
 }
