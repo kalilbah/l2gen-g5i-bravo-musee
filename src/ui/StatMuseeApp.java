@@ -15,6 +15,7 @@ public class StatMuseeApp extends JFrame {
 
     public StatMuseeApp(String s, Musees musees) {
         this.musees = musees;
+        this.checkBoxPanel = new JPanel();
 
         setTitle("Statistique des musées de France");
         setSize(1000, 920);
@@ -58,7 +59,6 @@ public class StatMuseeApp extends JFrame {
         panel.setBorder(BorderFactory.createTitledBorder("Sélection des critères"));
 
         // Liste des domaines thématiques
-        JPanel checkBoxPanel = new JPanel();
         checkBoxPanel.setLayout(new BoxLayout(checkBoxPanel, BoxLayout.Y_AXIS));
         checkBoxPanel.add(new JLabel("Domaines Thématiques"));
 
@@ -179,11 +179,23 @@ public class StatMuseeApp extends JFrame {
         List<String> selectedItems = getSelectedItems();
         System.out.println("Diagramme sélectionné : " + diagramType);
         System.out.println("Éléments sélectionnés : " + selectedItems);
+        System.out.println("Domaines sélectionnés : " + getSelectedDomaines());
+        JOptionPane.showMessageDialog(this, "Diagramme : " + diagramType +
+                "\nÉléments sélectionnés : " + selectedItems +
+                "\nDomaines sélectionnés : " + getSelectedDomaines(),
+                "Sélection", JOptionPane.INFORMATION_MESSAGE);
     }
 
     // 🔹 Récupère les cases cochées
     private List<String> getSelectedItems() {
         List<String> selectedItems = new ArrayList<>();
+
+        for (JCheckBox checkBox : domaineCheckBoxes) {
+            if (checkBox.isSelected()) {
+                selectedItems.add(checkBox.getText());
+            }
+        }
+
         for (Component comp : checkBoxPanel.getComponents()) {
             if (comp instanceof JCheckBox checkBox && checkBox.isSelected()) {
                 selectedItems.add(checkBox.getText());
