@@ -2,9 +2,14 @@ package musee;
 
 import org.junit.Test;
 
-public class MuseesTest {
+public class ensembleMuseesTest {
     @Test
     public void testMusees() {
+
+    }
+
+    @Test
+    public void testFiltre() {
 
     }
 

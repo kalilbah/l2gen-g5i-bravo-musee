@@ -225,5 +225,13 @@ public class ensembleMusees {
                 .collect(Collectors.toList()).size();// compter le nombre d'occurence
 
     }
+<<<<<<< HEAD:src/musee/Musees.java
+
+    public Object getIdentifiant() {
+        // TODO Auto-generated method stub
+        throw new UnsupportedOperationException("Unimplemented method 'getIdentifiant'");
+    }
+=======
     */
+>>>>>>> d6291b7ae22ed38e7f45b876a5015e86f13fa8f9:src/musee/ensembleMusees.java
 }
