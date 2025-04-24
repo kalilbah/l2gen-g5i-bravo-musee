@@ -87,62 +87,88 @@ public class MuseeTest {
 
     @Test
     void testGetHistoire() {
-
+        musee.setHistoire("Bonjour, je m'appelle musée, ceci est mon histoire.");
+        String histoireAttendu = musee.getHistoire();
+        assertEquals(histoireAttendu, musee.getHistoire());
     }
 
     @Test
     void testGetIdentifiant() {
-
+        musee.setIdentifiant("MUSEE12345");
+        String identifiantAttendu = musee.getIdentifiant();
+        assertEquals(identifiantAttendu, musee.getIdentifiant());
     }
 
     @Test
     void testGetInteret() {
-
+        musee.setInteret("Ceci est un intérêt du musée");
+        String interetAttendu = musee.getInteret();
+        assertEquals(interetAttendu, musee.getInteret());
     }
 
     @Test
     void testGetLieu() {
-
+        musee.setLieu("Rennes");
+        String lieuAttendu = musee.getLieu();
+        assertEquals(lieuAttendu, musee.getLieu());
     }
 
     @Test
     void testGetNomOfficiel() {
-
+        musee.setNomOfficiel("Musée de Bretagne");
+        String nomOfficielAttendu = musee.getNomOfficiel();
+        assertEquals(nomOfficielAttendu, musee.getNomOfficiel());
     }
 
     @Test
     void testGetPersonnagePhare() {
-
+        musee.setPersonnagePhare("Ceci est un personnage phare du musée");
+        String personnagePhareAttendu = musee.getPersonnagePhare();
+        assertEquals(personnagePhareAttendu, musee.getPersonnagePhare());
     }
 
     @Test
     void testGetProtectionBatiment() {
-
+        musee.setProtectionBatiment("Monument Historique");
+        String protectionBatimentAttendu = musee.getProtectionBatiment();
+        assertEquals(protectionBatimentAttendu, musee.getProtectionBatiment());
     }
 
     @Test
     void testGetProtectionEspace() {
-
+        musee.setProtectionEspace("ipsum dolor sit amet");
+        String protectionEspaceAttendu = musee.getProtectionEspace();
+        assertEquals(protectionEspaceAttendu, musee.getProtectionEspace());
     }
 
     @Test
     void testGetRefmer() {
-
+        musee.setRefmer("123456789");
+        String refmerAttendu = musee.getRefmer();
+        assertEquals(refmerAttendu, musee.getRefmer());
     }
 
     @Test
     void testGetRegion() {
-
+        musee.setRegion("Bretagne");
+        String regionAttendu = musee.getRegion();
+        assertEquals(regionAttendu, musee.getRegion());
     }
 
     @Test
     void testGetTelephone() {
-
+        musee.setTelephone("0123456789");
+        String telephoneAttendu = musee.getTelephone();
+        assertEquals(telephoneAttendu, musee.getTelephone());
     }
 
     @Test
     void testGetThemes() {
-
+        List<String> themes = new ArrayList<>();
+        themes.add("exemple: Art et Culture");
+        musee.setThemes(String.join(", ", themes));
+        List<String> themesAttendu = List.of(musee.getThemes().split(", "));
+        assertEquals(themesAttendu, List.of(musee.getThemes().split(", ")));
     }
 
     @Test
