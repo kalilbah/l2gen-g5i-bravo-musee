@@ -181,39 +181,33 @@ public class StatMuseeApp extends JFrame {
     }
 
     private void showSelectedItems(String diagramType) {
-        List<String> domaines = getSelectedDomaines();
-        List<String> zones = getSelectedItems();
-
+        List<String> domaines = getSelectedDomaines();  // Domaines sélectionnés
+        List<String> zones = getSelectedItems();  // Zones sélectionnées (régions/départements)
+        
         if (domaines.isEmpty() || zones.isEmpty()) {
             JOptionPane.showMessageDialog(this, "Veuillez sélectionner au moins un domaine et une zone géographique.",
                     "Erreur de sélection", JOptionPane.WARNING_MESSAGE);
             return;
         }
-
-        // ➤ Données factices pour la démo
-        Map<String, double[]> donnees = new HashMap<>();
-        for (String zone : zones) {
-            double[] valeurs = new double[domaines.size()];
-            for (int i = 0; i < valeurs.length; i++) {
-                valeurs[i] = Math.random() * 100;  // à remplacer avec tes vraies stats
-            }
-            donnees.put(zone, valeurs);
-        }
-
+        
+        // ➤ Envoi des données à la méthode générant le diagramme
         IDataVisualiseur diagramme = generateurDiagramme.construireDiagramme(
                 diagramType,
                 "Statistiques des musées",
                 domaines,
-                donnees
+                zones,
+                musees // Assurer que l'instance musees est bien transmise
         );
-
+        
         // ➤ Affichage dans le panneau de résultats
         JPanel resultPanel = createSvgPanel(diagramme);
-        getContentPane().remove(3);  // remove old result panel
+        getContentPane().remove(3);  // Remove old result panel
         add(resultPanel, BorderLayout.CENTER);
         revalidate();
         repaint();
     }
+    
+    
     private JPanel createSvgPanel(IDataVisualiseur diagramme) {
         JPanel svgPanel = new JPanel();
         
