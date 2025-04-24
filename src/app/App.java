@@ -3,7 +3,8 @@ package app;
 import javax.swing.SwingUtilities;
 import fr.univrennes.istic.l2gen.geometrie.*;
 import fr.univrennes.istic.l2gen.visustats.DiagBarres;
-import musee.Musees;
+import musee.ensembleMusees;
+import musee.ensembleMusees;
 import ui.StatMuseeApp;
 
 /**
@@ -29,7 +30,7 @@ public class App {
      */
     public static void main(String[] args) {
         // Charge des données des musées à partir du fichier JSON
-        Musees musees = new Musees("src/ressources/json/musees-de-france-base-museofile.json");
+        ensembleMusees musees = new ensembleMusees("src/ressources/json/musees-de-france-base-museofile.json");
 
         // Lance l'interface graphique sur le thread de l'interface Swing
         SwingUtilities.invokeLater(() -> new StatMuseeApp("Statistiques Musées", musees));

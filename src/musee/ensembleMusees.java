@@ -18,7 +18,7 @@ import musee.*;
  */
 
 // import org.apache.commons.lang3.StringUtils;
-public class Musees {
+public class ensembleMusees {
 
     /**
      * Liste des musées chargés depuis le fichier JSON.
@@ -52,7 +52,7 @@ public class Musees {
      * @throws RuntimeException en cas d'erreur lors de la lecture ou du parsing du
      *                          fichier JSON
      */
-    public Musees(String pathName) {
+    public ensembleMusees(String pathName) {
         this.map = new HashMap<>();
         try {
             ObjectMapper mapper = new ObjectMapper();
@@ -142,9 +142,9 @@ public class Musees {
      * @param id identifiant du musée
      * @return un objet {@code Musees} avec le musée correspondant
      */
-    public Musees getMuseesById(String id) {
+    public Musee getMuseesById(String id) {
         Musee musee = new Musee();
-        return new Musees(""); // À compléter
+        return new Musee(); // À compléter
     }
 
     /**
@@ -167,26 +167,19 @@ public class Musees {
             this.domainesThematiques = new ArrayList<>();
             return;
         }
-
+    
         this.domainesThematiques = musees.stream()
-                .map(Musee::getDomaineThematique)// Récupère les domaines thématiques
-                .filter(d -> d != null)
-                // Supprime les valeurs nulles
-                .flatMap(List::stream)// Déroule les listes en éléments uniques
-                // .collect(Collectors.toList());
-                // .stream().distinct()
-                // .map(m-> m.split("[\s-\s]"))
-                .flatMap(m -> Arrays.stream(m.toLowerCase().split(" et | - |, ")))
-
-                // .flatMap(List::stream);
-
-                // .flatMap()
-                // .reduce()
-                // .flatMap(s-> (String) s.toString())
-                .distinct()
+                .map(musee -> {
+                    // Vérifie que le domaine thématique n'est pas null
+                    List<String> domaine = musee.getDomaineThematique();
+                    return domaine != null ? domaine : new ArrayList<String>();
+                })
+                .flatMap(List::stream)  // Déroule les listes en éléments uniques
+                .flatMap(m -> Arrays.stream(m.toLowerCase().split(" et | - |, ")))  // Sépare les domaines
+                .distinct()  // Élimine les doublons
                 .collect(Collectors.toList());
-
     }
+    
 
     /**
      * Retourne la liste des domaines thématiques extraits des musées.
@@ -225,16 +218,20 @@ public class Musees {
             this.map.put(nom, autresAttributs);
         }
     }
-
+    /**
     public Integer filtreTestExample(){
         return getMusees().stream()
                 .filter(muse -> muse.getDepartement()=="quelquechose  " || muse.getDepartement()=="jsp") // les conditions
                 .collect(Collectors.toList()).size();// compter le nombre d'occurence
 
     }
+<<<<<<< HEAD:src/musee/Musees.java
 
     public Object getIdentifiant() {
         // TODO Auto-generated method stub
         throw new UnsupportedOperationException("Unimplemented method 'getIdentifiant'");
     }
+=======
+    */
+>>>>>>> d6291b7ae22ed38e7f45b876a5015e86f13fa8f9:src/musee/ensembleMusees.java
 }

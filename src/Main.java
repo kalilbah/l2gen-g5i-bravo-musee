@@ -3,7 +3,8 @@ import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
 //import com.fasterxml.jackson.*;
 import musee.Musee;
-import musee.Musees;
+import musee.ensembleMusees;
+import musee.ensembleMusees;
 
 import java.awt.*;
 import java.io.File;
@@ -16,7 +17,7 @@ import java.util.stream.Collectors;
 public class Main {
     public static void main(String[] args) {
 
-        Musees musees = new Musees("src/ressources/json/musees-de-france-base-museofile.json");
+        ensembleMusees musees = new ensembleMusees("src/ressources/json/musees-de-france-base-museofile.json");
         //System.out.println(musees.getMuseesById("M0047");
        // List<Musee> test = musees.musees.stream().filter(e -> e.getIdentifiant().equals("M0047")).collect(Collectors.toList());
         //22222220000000000000000000000000000000000000000000000000000000000000000000000000000000003.
