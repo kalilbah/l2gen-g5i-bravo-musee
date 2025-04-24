@@ -9,6 +9,16 @@ public class MuseesTest {
     }
 
     @Test
+    public void testFiltre() {
+
+    }
+
+    @Test
+    public void testFiltreTestExample() {
+
+    }
+
+    @Test
     public void testGetDepartements() {
 
     }
@@ -20,6 +30,11 @@ public class MuseesTest {
 
     @Test
     public void testGetDomainesThematiques() {
+
+    }
+
+    @Test
+    public void testGetIdentifiant() {
 
     }
 

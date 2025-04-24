@@ -195,7 +195,7 @@ public class StatMuseeApp extends JFrame {
         for (String zone : zones) {
             double[] valeurs = new double[domaines.size()];
             for (int i = 0; i < valeurs.length; i++) {
-                valeurs[i] = Math.random() * 100;  // à remplacer avec tes vraies stats
+                valeurs[i] = Math.random() * 100; // à remplacer avec tes vraies stats
             }
             donnees.put(zone, valeurs);
         }
@@ -204,30 +204,28 @@ public class StatMuseeApp extends JFrame {
                 diagramType,
                 "Statistiques des musées",
                 domaines,
-                donnees
-        );
+                donnees);
 
         // ➤ Affichage dans le panneau de résultats
         JPanel resultPanel = createSvgPanel(diagramme);
-        getContentPane().remove(3);  // remove old result panel
+        getContentPane().remove(3); // remove old result panel
         add(resultPanel, BorderLayout.CENTER);
         revalidate();
         repaint();
     }
+
     private JPanel createSvgPanel(IDataVisualiseur diagramme) {
         JPanel svgPanel = new JPanel();
-        
+
         // Ici, on suppose que diagramme générera le SVG sous forme de chaîne
-        String svgContent = diagramme.enSVG(); 
-        
+        String svgContent = diagramme.enSVG();
+
         // Crée un JLabel avec l'SVG et l'ajoute à un panneau
         JLabel label = new JLabel("<html>" + svgContent + "</html>");
         svgPanel.add(label);
-    
+
         return svgPanel;
     }
-    
-
 
     // 🔹 Récupère les cases cochées
     private List<String> getSelectedItems() {

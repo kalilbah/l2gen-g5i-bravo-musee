@@ -232,4 +232,9 @@ public class Musees {
                 .collect(Collectors.toList()).size();// compter le nombre d'occurence
 
     }
+
+    public Object getIdentifiant() {
+        // TODO Auto-generated method stub
+        throw new UnsupportedOperationException("Unimplemented method 'getIdentifiant'");
+    }
 }
