@@ -1,250 +1,282 @@
 package musee;
 
-import org.junit.Test;
+import static org.junit.Assert.assertEquals;
+
+import java.util.ArrayList;
+import java.util.List;
+import org.junit.jupiter.api.Test;
+
+import utils.Coordonnees;
 
 public class MuseeTest {
+
+    Musee musee = new Musee();
+
     @Test
-    public void testGetAdresse() {
+    void testGetAdresse() {
+        musee.setAdresse("123 Rue des Musées");
+        String adresseAttendu = musee.getAdresse();
+        assertEquals(adresseAttendu, musee.getAdresse());
+    }
+
+    @Test
+    void testGetAnneeCreation() {
+        musee.setAnneeCreation(String.valueOf(2000));
+        String anneeCreationAttendu = musee.getAnneeCreation();
+        assertEquals(anneeCreationAttendu, musee.getAnneeCreation());
+    }
+
+    @Test
+    void testGetArtiste() {
+        musee.setArtiste("Leonardo da Vinci");
+        String artisteAttendu = musee.getArtiste();
+        assertEquals(artisteAttendu, musee.getArtiste());
+    }
+
+    @Test
+    void testGetAtout() {
+        musee.setAtout("Ceci est un atout du musée");
+        String atoutAttendu = musee.getAtout();
+        assertEquals(atoutAttendu, musee.getAtout());
+    }
+
+    @Test
+    void testGetCategorie() {
+        musee.setCategorie("exemple: Art et Culture");
+        String categorieAttendu = musee.getCategorie();
+        assertEquals(categorieAttendu, musee.getCategorie());
+    }
+
+    @Test
+    void testGetCodePostal() {
+        musee.setCodePostal("12345");
+        String codePostalAttendu = musee.getCodePostal();
+        assertEquals(codePostalAttendu, musee.getCodePostal());
+    }
+
+    @Test
+    void testGetCoordonnees() {
+        Coordonnees coordonnees = new Coordonnees();
+        musee.setCoordonnees(coordonnees);
+        Coordonnees coordonneesAttendu = musee.getCoordonnees();
+        assertEquals(coordonneesAttendu, musee.getCoordonnees());
+    }
+
+    @Test
+    void testGetDateDeMiseAJour() {
+        musee.setDateDeMiseAJour("2023-10-01");
+        String dateDeMiseAJourAttendu = musee.getDateDeMiseAJour();
+        assertEquals(dateDeMiseAJourAttendu, musee.getDateDeMiseAJour());
+    }
+
+    @Test
+    void testGetDepartement() {
+        musee.setDepartement("Ille-et-Vilaine");
+        String departementAttendu = musee.getDepartement();
+        assertEquals(departementAttendu, musee.getDepartement());
+    }
+
+    @Test
+    void testGetDomaineThematique() {
+        List<String> domaineThematique = new ArrayList<>();
+        domaineThematique.add("exemple: Histoire Naturelle");
+        musee.setDomaineThematique(domaineThematique);
+        List<String> domaineThematiqueAttendu = musee.getDomaineThematique();
+        assertEquals(domaineThematiqueAttendu, musee.getDomaineThematique());
+    }
+
+    @Test
+    void testGetHistoire() {
 
     }
 
     @Test
-    public void testGetAnneeCreation() {
+    void testGetIdentifiant() {
 
     }
 
     @Test
-    public void testGetArtiste() {
+    void testGetInteret() {
 
     }
 
     @Test
-    public void testGetAtout() {
+    void testGetLieu() {
 
     }
 
     @Test
-    public void testGetCategorie() {
+    void testGetNomOfficiel() {
 
     }
 
     @Test
-    public void testGetCodePostal() {
+    void testGetPersonnagePhare() {
 
     }
 
     @Test
-    public void testGetCoordonnees() {
+    void testGetProtectionBatiment() {
 
     }
 
     @Test
-    public void testGetDateDeMiseAJour() {
+    void testGetProtectionEspace() {
 
     }
 
     @Test
-    public void testGetDepartement() {
+    void testGetRefmer() {
 
     }
 
     @Test
-    public void testGetDomaineThematique() {
+    void testGetRegion() {
 
     }
 
     @Test
-    public void testGetHistoire() {
+    void testGetTelephone() {
 
     }
 
     @Test
-    public void testGetIdentifiant() {
+    void testGetThemes() {
 
     }
 
     @Test
-    public void testGetInteret() {
+    void testGetUrl() {
 
     }
 
     @Test
-    public void testGetLieu() {
+    void testGetVille() {
 
     }
 
     @Test
-    public void testGetNomOfficiel() {
+    void testSetAdresse() {
 
     }
 
     @Test
-    public void testGetPersonnagePhare() {
+    void testSetAnneeCreation() {
 
     }
 
     @Test
-    public void testGetProtectionBatiment() {
+    void testSetArtiste() {
 
     }
 
     @Test
-    public void testGetProtectionEspace() {
+    void testSetAtout() {
 
     }
 
     @Test
-    public void testGetRefmer() {
+    void testSetCategorie() {
 
     }
 
     @Test
-    public void testGetRegion() {
+    void testSetCodePostal() {
 
     }
 
     @Test
-    public void testGetTelephone() {
+    void testSetCoordonnees() {
 
     }
 
     @Test
-    public void testGetThemes() {
+    void testSetDateDeMiseAJour() {
 
     }
 
     @Test
-    public void testGetUrl() {
+    void testSetDepartement() {
 
     }
 
     @Test
-    public void testGetVille() {
+    void testSetDomaineThematique() {
 
     }
 
     @Test
-    public void testSetAdresse() {
+    void testSetHistoire() {
 
     }
 
     @Test
-    public void testSetAnneeCreation() {
+    void testSetIdentifiant() {
 
     }
 
     @Test
-    public void testSetArtiste() {
+    void testSetInteret() {
 
     }
 
     @Test
-    public void testSetAtout() {
+    void testSetLieu() {
 
     }
 
     @Test
-    public void testSetCategorie() {
+    void testSetNomOfficiel() {
 
     }
 
     @Test
-    public void testSetCodePostal() {
+    void testSetPersonnagePhare() {
 
     }
 
     @Test
-    public void testSetCoordonnees() {
+    void testSetProtectionBatiment() {
 
     }
 
     @Test
-    public void testSetDateDeMiseAJour() {
+    void testSetProtectionEspace() {
 
     }
 
     @Test
-    public void testSetDepartement() {
+    void testSetRefmer() {
 
     }
 
     @Test
-    public void testSetDomaineThematique() {
+    void testSetRegion() {
 
     }
 
     @Test
-    public void testSetHistoire() {
+    void testSetTelephone() {
 
     }
 
     @Test
-    public void testSetIdentifiant() {
+    void testSetThemes() {
 
     }
 
     @Test
-    public void testSetInteret() {
+    void testSetUrl() {
 
     }
 
     @Test
-    public void testSetLieu() {
+    void testSetVille() {
 
     }
 
     @Test
-    public void testSetNomOfficiel() {
-
-    }
-
-    @Test
-    public void testSetPersonnagePhare() {
-
-    }
-
-    @Test
-    public void testSetProtectionBatiment() {
-
-    }
-
-    @Test
-    public void testSetProtectionEspace() {
-
-    }
-
-    @Test
-    public void testSetRefmer() {
-
-    }
-
-    @Test
-    public void testSetRegion() {
-
-    }
-
-    @Test
-    public void testSetTelephone() {
-
-    }
-
-    @Test
-    public void testSetThemes() {
-
-    }
-
-    @Test
-    public void testSetUrl() {
-
-    }
-
-    @Test
-    public void testSetVille() {
-
-    }
-
-    @Test
-    public void testToString() {
+    void testToString() {
 
     }
 }
