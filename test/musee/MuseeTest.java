@@ -1,8 +1,10 @@
 package musee;
 
 import static org.junit.Assert.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.List;
 import org.junit.jupiter.api.Test;
 
@@ -173,12 +175,16 @@ public class MuseeTest {
 
     @Test
     void testGetUrl() {
-
+        musee.setUrl("https://www.musee.fr");
+        String urlAttendu = musee.getUrl();
+        assertEquals(urlAttendu, musee.getUrl());
     }
 
     @Test
     void testGetVille() {
-
+        musee.setVille("Rennes");
+        String villeAttendu = musee.getVille();
+        assertEquals(villeAttendu, musee.getVille());
     }
 
     @Test
@@ -303,6 +309,57 @@ public class MuseeTest {
 
     @Test
     void testToString() {
+        Musee musee = new Musee();
+        musee.setIdentifiant("123");
+        musee.setNomOfficiel("Musée du Rennes");
+        musee.setAdresse("Rue de Musée");
+        musee.setLieu("Rennes");
+        musee.setCodePostal("12345");
+        musee.setVille("Rennes");
+        musee.setRegion("Île-de-France");
+        musee.setDepartement("Rennes");
+        musee.setUrl("https://www.musee.fr");
+        musee.setTelephone("01 40 20 50 50");
+        musee.setCategorie("Musée National");
+        musee.setDomaineThematique(Arrays.asList("Art", "Histoire"));
+        musee.setHistoire("Fondé en 1793");
+        musee.setAtout("Collection d'art exceptionnelle");
+        musee.setThemes("Art classique");
+        musee.setArtiste("Leonard de Vinci");
+        musee.setPersonnagePhare("Napoléon");
+        musee.setInteret("Patrimoine mondial");
+        musee.setProtectionBatiment("Monument historique");
+        musee.setProtectionEspace("Site classé");
+        musee.setRefmer("REF123");
+        musee.setAnneeCreation("1793");
+        musee.setDateDeMiseAJour("2025-04-24");
 
+        // Act: Appeler la méthode toString()
+        String result = musee.toString();
+
+        // Assert: Vérifier que la chaîne retournée contient les valeurs attendues
+        assertTrue(result.contains("identifiant='123'"));
+        assertTrue(result.contains("nomOfficiel='Musée du Rennes'"));
+        assertTrue(result.contains("adresse='Rue de Musée'"));
+        assertTrue(result.contains("lieu='Rennes'"));
+        assertTrue(result.contains("codePostal='12345'"));
+        assertTrue(result.contains("ville='Rennes'"));
+        assertTrue(result.contains("region='Île-de-France'"));
+        assertTrue(result.contains("departement='Rennes'"));
+        assertTrue(result.contains("url='https://www.musee.fr'"));
+        assertTrue(result.contains("telephone='01 40 20 50 50'"));
+        assertTrue(result.contains("categorie='Musée National'"));
+        assertTrue(result.contains("domaineThematique=[Art, Histoire]"));
+        assertTrue(result.contains("histoire='Fondé en 1793'"));
+        assertTrue(result.contains("atout='Collection d'art exceptionnelle'"));
+        assertTrue(result.contains("themes='Art classique'"));
+        assertTrue(result.contains("artiste='Leonard de Vinci'"));
+        assertTrue(result.contains("personnagePhare='Napoléon'"));
+        assertTrue(result.contains("interet='Patrimoine mondial'"));
+        assertTrue(result.contains("protectionBatiment='Monument historique'"));
+        assertTrue(result.contains("protectionEspace='Site classé'"));
+        assertTrue(result.contains("refmer='REF123'"));
+        assertTrue(result.contains("anneeCreation='1793'"));
+        assertTrue(result.contains("dateDeMiseAJour='2025-04-24'"));
     }
 }
