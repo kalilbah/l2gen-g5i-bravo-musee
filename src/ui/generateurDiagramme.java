@@ -33,13 +33,13 @@ public class generateurDiagramme {
     // Sélection du type de diagramme
     switch (type.toLowerCase()) {
         case "camembert":
-            diagramme = new DiagCamemberts(titre, 1);
+            diagramme = new DiagCamemberts(titre, 20);
             break;
         case "colonnes":
-            diagramme = new DiagColonnes(titre, 1);
+            diagramme = new DiagColonnes(titre, 20);
             break;
         case "barres":
-            diagramme = new DiagBarres(titre, 1);
+            diagramme = new DiagBarres(titre, 20);
             break;
         default:
             throw new IllegalArgumentException("Type de diagramme inconnu : " + type);
@@ -70,6 +70,7 @@ public class generateurDiagramme {
     if (legendes != null && !legendes.isEmpty()) {
         diagramme.legender(legendes.toArray(new String[0]));
     }
+    
 
     // Application des options
     if (options != null && options.length > 0) {
@@ -78,6 +79,7 @@ public class generateurDiagramme {
 
     // Organisation visuelle
     diagramme.agencer();
+
 
     return diagramme;
 }

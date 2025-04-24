@@ -13,7 +13,7 @@ public class Rapport {
      * @throws IOException si une erreur d'écriture survient
      */
 
-     public static void rapportAge(Musees musees, String fichierSortie) throws IOException {
+     public static void rapportAge(ensembleMusees musees, String fichierSortie) throws IOException {
         FileWriter writer = new FileWriter(fichierSortie);
     
         writer.write("<!DOCTYPE html>\n<html lang='fr'>\n<head>\n");

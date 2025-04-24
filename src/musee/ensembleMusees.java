@@ -229,5 +229,5 @@ public class ensembleMusees {
     public Object getIdentifiant() {
         // TODO Auto-generated method stub
         throw new UnsupportedOperationException("Unimplemented method 'getIdentifiant'");
-    }
+    }*/
 }
