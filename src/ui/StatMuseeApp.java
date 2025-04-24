@@ -10,16 +10,17 @@ import java.util.Map;
 import java.util.ArrayList;
 import java.util.HashMap;
 
-import musee.Musees;
+import musee.Musee;
+import musee.ensembleMusees;
 
 public class StatMuseeApp extends JFrame {
-    private Musees musees;
+    private ensembleMusees musees;
     private JPanel checkBoxPanel;
     private JScrollPane checkBoxScrollPane;
     private JComboBox<String> regionOrDeptComboBox;
     private List<JCheckBox> domaineCheckBoxes = new ArrayList<>();
 
-    public StatMuseeApp(String s, Musees musees) {
+    public StatMuseeApp(String s, ensembleMusees musees) {
         this.musees = musees;
         this.checkBoxPanel = new JPanel();
 
@@ -210,18 +211,16 @@ public class StatMuseeApp extends JFrame {
     
     private JPanel createSvgPanel(IDataVisualiseur diagramme) {
         JPanel svgPanel = new JPanel();
-        
+
         // Ici, on suppose que diagramme générera le SVG sous forme de chaîne
-        String svgContent = diagramme.enSVG(); 
-        
+        String svgContent = diagramme.enSVG();
+
         // Crée un JLabel avec l'SVG et l'ajoute à un panneau
         JLabel label = new JLabel("<html>" + svgContent + "</html>");
         svgPanel.add(label);
-    
+
         return svgPanel;
     }
-    
-
 
     // 🔹 Récupère les cases cochées
     private List<String> getSelectedItems() {

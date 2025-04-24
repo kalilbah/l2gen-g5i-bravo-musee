@@ -8,14 +8,15 @@ import fr.univrennes.istic.l2gen.visustats.IDataVisualiseur;
 import fr.univrennes.istic.l2gen.visustats.DiagCamemberts;
 import fr.univrennes.istic.l2gen.visustats.DiagColonnes;
 import fr.univrennes.istic.l2gen.visustats.DiagBarres;
+
+import musee.ensembleMusees;
 import musee.Musee;
-import musee.Musees;
 import java.util.stream.Collectors;
 
 public class generateurDiagramme {
-    private Musees musees;
+    private ensembleMusees musees;
 
-    public generateurDiagramme(Musees musees) {
+    public generateurDiagramme(ensembleMusees musees) {
         this.musees = musees;
     }
 
@@ -24,7 +25,7 @@ public class generateurDiagramme {
     String titre,
     List<String> legendes,
     List<String> zones,  // Zones sélectionnées (régions/départements)
-    Musees musees, // Passer l'instance de Musees
+    ensembleMusees musees, // Passer l'instance de Musees
     String... options
 ) {
     IDataVisualiseur diagramme;
@@ -84,12 +85,9 @@ public class generateurDiagramme {
 
     // Méthode pour calculer le nombre de musées dans une zone pour un domaine donné
     private int calculerNombreMusees(String zone, String domaine) {
-        // Utilisation de l'instance `musees` pour récupérer la liste des musées
-        int count = 0;
-
         // On filtre les musées par région (zone) et domaine thématique
         List<Musee> museesFiltres = musees.getMusees().stream()
-            .filter(m -> m.getRegion().equals(zone) && m.getDomaineThematique().contains(domaine))
+            .filter(m -> m.getRegion().equals(zone) && m.getDomaineThematique()!= null&& m.getDomaineThematique().contains(domaine))
             .collect(Collectors.toList());
 
         return museesFiltres.size();

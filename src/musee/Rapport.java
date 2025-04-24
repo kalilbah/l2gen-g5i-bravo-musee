@@ -32,6 +32,42 @@ public class Rapport {
                 writer.write("<li><b>" + nom + "</b> : année de création inconnue</li>\n");
             }
         }
+
+        writer.write("<h2>Statistiques sur l'âge des musées</h2>\n<ul>\n");
+         // Calcul des statistiques par tranche d'âge
+         int moinsDe10 = 0;
+         int entre10Et20 = 0;
+         int entre20Et50 = 0;
+         int plusDe50 = 0;
+         int inconnu = 0;
+ 
+         for (Musee m : musees.getMusees()) {
+             String annee = m.getAnneeCreation();
+ 
+             if (annee != null) {
+                 int anneeCreation = Integer.parseInt(annee);
+                 int age = 2025 - anneeCreation;
+ 
+                 if (age < 10) {
+                     moinsDe10++;
+                 } else if (age >= 10 && age < 20) {
+                     entre10Et20++;
+                 } else if (age >= 20 && age < 50) {
+                     entre20Et50++;
+                 } else if (age >= 50) {
+                     plusDe50++;
+                 }
+             } else {
+                 inconnu++;
+             }
+         }
+ 
+         // Affichage des statistiques
+         writer.write("<p>Musées avec moins de 10 ans : " + moinsDe10 + "</p>\n");
+         writer.write("<p>Musées entre 10 et 20 ans : " + entre10Et20 + "</p>\n");
+         writer.write("<p>Musées entre 20 et 50 ans : " + entre20Et50 + "</p>\n");
+         writer.write("<p>Musées avec plus de 50 ans : " + plusDe50 + "</p>\n");
+         writer.write("<p>Musées avec année de création inconnue : " + inconnu + "</p>\n");
     
         writer.write("</ul>\n</body>\n</html>");
         writer.close();
