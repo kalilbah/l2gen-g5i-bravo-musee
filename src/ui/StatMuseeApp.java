@@ -10,16 +10,17 @@ import java.util.Map;
 import java.util.ArrayList;
 import java.util.HashMap;
 
-import musee.Musees;
+import musee.Musee;
+import musee.ensembleMusees;
 
 public class StatMuseeApp extends JFrame {
-    private Musees musees;
+    private ensembleMusees musees;
     private JPanel checkBoxPanel;
     private JScrollPane checkBoxScrollPane;
     private JComboBox<String> regionOrDeptComboBox;
     private List<JCheckBox> domaineCheckBoxes = new ArrayList<>();
 
-    public StatMuseeApp(String s, Musees musees) {
+    public StatMuseeApp(String s, ensembleMusees musees) {
         this.musees = musees;
         this.checkBoxPanel = new JPanel();
 
