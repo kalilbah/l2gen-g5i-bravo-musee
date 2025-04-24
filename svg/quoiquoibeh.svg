@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg">
+<path d="M410.0 200.0 l0,-100.0 A 100.0 100.0 0 1 1 410.0 100.0 Z" fill="none" stroke="black"/>
+
+
+<path d="M630.0 200.0 l0,-100.0 A 100.0 100.0 0 0 1 0.0 0.0 Z" fill="none" stroke="black"/>
+
+
+<text x="400.0" y="2850.0" font-size="15.0" text-anchor="middle" fill="none" stroke="black">Amérique</text>
+<text x="410.0" y="320.0" font-size="15.0" text-anchor="middle" fill="none" stroke="black">Hauts-de-France</text>
+<text x="630.0" y="320.0" font-size="15.0" text-anchor="middle" fill="none" stroke="black">Amérique</text>
+<text x="520.0" y="70.0" font-size="30.0" text-anchor="middle" fill="none" stroke="black">Statistiques des musées</text>
+
+</svg>

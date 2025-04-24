@@ -2,6 +2,7 @@ package ui;
 
 import javax.swing.*;
 
+import fr.univrennes.istic.l2gen.geometrie.App;
 import fr.univrennes.istic.l2gen.visustats.IDataVisualiseur;
 
 import java.awt.*;
@@ -214,6 +215,7 @@ public class StatMuseeApp extends JFrame {
         
         // Ici, on suppose que diagramme générera le SVG sous forme de chaîne
         String svgContent = diagramme.enSVG(); 
+        App.svgView(svgContent, "quoiquoibeh");
         
         // Crée un JLabel avec l'SVG et l'ajoute à un panneau
         JLabel label = new JLabel("<html>" + svgContent + "</html>");
