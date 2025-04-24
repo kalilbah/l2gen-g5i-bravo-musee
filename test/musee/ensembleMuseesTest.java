@@ -2,7 +2,7 @@ package musee;
 
 import org.junit.Test;
 
-public class MuseesTest {
+public class ensembleMuseesTest {
     @Test
     public void testMusees() {
 
@@ -10,11 +10,6 @@ public class MuseesTest {
 
     @Test
     public void testFiltre() {
-
-    }
-
-    @Test
-    public void testFiltreTestExample() {
 
     }
 
@@ -30,11 +25,6 @@ public class MuseesTest {
 
     @Test
     public void testGetDomainesThematiques() {
-
-    }
-
-    @Test
-    public void testGetIdentifiant() {
 
     }
 
