@@ -1,9 +1,15 @@
 package ui;
 
 import javax.swing.*;
+
+import fr.univrennes.istic.l2gen.visustats.IDataVisualiseur;
+
 import java.awt.*;
 import java.util.List;
+import java.util.Map;
 import java.util.ArrayList;
+import java.util.HashMap;
+
 import musee.Musees;
 
 public class StatMuseeApp extends JFrame {
@@ -174,17 +180,48 @@ public class StatMuseeApp extends JFrame {
         checkBoxPanel.repaint();
     }
 
-    // 🔹 Récupère les éléments sélectionnés et affiche un message
     private void showSelectedItems(String diagramType) {
-        List<String> selectedItems = getSelectedItems();
-        System.out.println("Diagramme sélectionné : " + diagramType);
-        System.out.println("Éléments sélectionnés : " + selectedItems);
-        System.out.println("Domaines sélectionnés : " + getSelectedDomaines());
-        JOptionPane.showMessageDialog(this, "Diagramme : " + diagramType +
-                "\nÉléments sélectionnés : " + selectedItems +
-                "\nDomaines sélectionnés : " + getSelectedDomaines(),
-                "Sélection", JOptionPane.INFORMATION_MESSAGE);
+        List<String> domaines = getSelectedDomaines();  // Domaines sélectionnés
+        List<String> zones = getSelectedItems();  // Zones sélectionnées (régions/départements)
+        
+        if (domaines.isEmpty() || zones.isEmpty()) {
+            JOptionPane.showMessageDialog(this, "Veuillez sélectionner au moins un domaine et une zone géographique.",
+                    "Erreur de sélection", JOptionPane.WARNING_MESSAGE);
+            return;
+        }
+        
+        // ➤ Envoi des données à la méthode générant le diagramme
+        IDataVisualiseur diagramme = generateurDiagramme.construireDiagramme(
+                diagramType,
+                "Statistiques des musées",
+                domaines,
+                zones,
+                musees // Assurer que l'instance musees est bien transmise
+        );
+        
+        // ➤ Affichage dans le panneau de résultats
+        JPanel resultPanel = createSvgPanel(diagramme);
+        getContentPane().remove(3);  // Remove old result panel
+        add(resultPanel, BorderLayout.CENTER);
+        revalidate();
+        repaint();
     }
+    
+    
+    private JPanel createSvgPanel(IDataVisualiseur diagramme) {
+        JPanel svgPanel = new JPanel();
+        
+        // Ici, on suppose que diagramme générera le SVG sous forme de chaîne
+        String svgContent = diagramme.enSVG(); 
+        
+        // Crée un JLabel avec l'SVG et l'ajoute à un panneau
+        JLabel label = new JLabel("<html>" + svgContent + "</html>");
+        svgPanel.add(label);
+    
+        return svgPanel;
+    }
+    
+
 
     // 🔹 Récupère les cases cochées
     private List<String> getSelectedItems() {
