@@ -1,12 +1,17 @@
 package ui;
 
+import java.util.HashMap;
 import java.util.List;
-import java.util.stream.Collectors;
+import java.util.Map;
+import fr.univrennes.istic.l2gen.geometrie.*;
 import fr.univrennes.istic.l2gen.visustats.IDataVisualiseur;
 import fr.univrennes.istic.l2gen.visustats.DiagCamemberts;
 import fr.univrennes.istic.l2gen.visustats.DiagColonnes;
 import fr.univrennes.istic.l2gen.visustats.DiagBarres;
+
 import musee.ensembleMusees;
+import musee.Musee;
+import java.util.stream.Collectors;
 
 public class generateurDiagramme {
     private ensembleMusees musees;
@@ -24,6 +29,24 @@ public class generateurDiagramme {
         String... options
     ) {
         IDataVisualiseur diagramme;
+
+        System.out.println("type : "+type);
+        System.out.println("titre : "+titre);
+        System.out.print("legende :");
+        for (String s :legendes){
+            System.out.print(s+", ");
+        }
+        System.out.println();
+        System.out.print("zone :");
+        for (String s :zones){
+            System.out.print(s+", ");
+        }
+        System.out.println(); 
+        System.out.print("option :");
+        for (String s :options){
+            System.out.print(s+", ");
+        }
+        System.out.println();
 
         // Sélection du type de diagramme
         switch (type.toLowerCase()) {
@@ -53,7 +76,10 @@ public class generateurDiagramme {
             }
             valeurs[i] = total;
         }
-
+        System.out.println(" valeurs");
+        for(double t : valeurs){
+            System.out.println(t);
+        }
         // Ajout d'une seule série au diagramme
         diagramme.ajouterDonnees("Total", valeurs);
 
@@ -82,4 +108,6 @@ public class generateurDiagramme {
             .collect(Collectors.toList())
             .size();
     }
+
+    
 }

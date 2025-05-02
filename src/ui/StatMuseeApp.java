@@ -132,8 +132,8 @@ public class StatMuseeApp extends JFrame {
         JButton buttonDiagCol = new JButton("Diagramme en Colonnes");
 
         buttonCamembert.addActionListener(e -> showSelectedItems("Camembert"));
-        buttonDiagBarre.addActionListener(e -> showSelectedItems("Diagramme en Barres"));
-        buttonDiagCol.addActionListener(e -> showSelectedItems("Diagramme en Colonnes"));
+        buttonDiagBarre.addActionListener(e -> showSelectedItems("Barres"));
+        buttonDiagCol.addActionListener(e -> showSelectedItems("Colonnes"));
 
         buttonPanel.add(buttonCamembert);
         buttonPanel.add(buttonDiagBarre);
