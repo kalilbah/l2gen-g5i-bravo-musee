@@ -227,6 +227,7 @@ public class StatMuseeApp extends JFrame {
                 selectedItems.add(checkBox.getText());
             }
         }
+        selectedItems.removeAll(getSelectedDomaines());
         return selectedItems;
     }
 

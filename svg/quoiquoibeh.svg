@@ -1,11 +1,12 @@
 <svg xmlns="http://www.w3.org/2000/svg">
-<text x="820.0" y="100.0" font-size="30.0" text-anchor="middle" fill="black" stroke="black">Statistiques des musées</text><text x="690.0" y="450.0" font-size="10.0" text-anchor="middle" fill="black" stroke="black">0,0</text><text x="690.0" y="375.0" font-size="10.0" text-anchor="middle" fill="black" stroke="black">2,0</text><text x="690.0" y="300.0" font-size="10.0" text-anchor="middle" fill="black" stroke="black">4,0</text><text x="690.0" y="225.0" font-size="10.0" text-anchor="middle" fill="black" stroke="black">6,0</text><text x="690.0" y="150.0" font-size="10.0" text-anchor="middle" fill="black" stroke="black">8,0</text><polyline points="715.0,450.0 715.0,125.0 " fill="none" stroke="black" /><text x="750.0" y="475.0" font-size="12.0" text-anchor="middle" fill="black" stroke="black">Total</text><g>
-<rect x="720.0" y="150.0" width="20.0" height="300.0" fill="none" stroke="black" />
-<rect x="740.0" y="300.0" width="20.0" height="150.0" fill="none" stroke="black" />
-</g>
-<rect x="590.0" y="590.0" width="20.0" height="20.0" fill="none" stroke="black" />
-<text x="600.0" y="635.0" font-size="12.5" text-anchor="middle" fill="none" stroke="black">Littérature</text>
-<rect x="690.0" y="590.0" width="20.0" height="20.0" fill="none" stroke="black" />
-<text x="700.0" y="635.0" font-size="12.5" text-anchor="middle" fill="none" stroke="black">Sciences fondamentales</text>
+<path d="M410.0 200.0 l0,-100.0 A 100.0 100.0 0 1 1 312.0 220.0 Z" fill="none" stroke="black"/>
+
+<path d="M410.0 200.0 l0,-100.0 A 100.0 100.0 0 0 1 508.0 220.0 Z" fill="none" stroke="black" transform="rotate(258.2608695652174 410.0 200.0)"/>
+
+
+<text x="400.0" y="400.0" font-size="15.0" text-anchor="middle" fill="none" stroke="black">Histoire</text>
+<text x="500.0" y="400.0" font-size="15.0" text-anchor="middle" fill="none" stroke="black">Technique et industrie</text>
+<text x="410.0" y="320.0" font-size="15.0" text-anchor="middle" fill="none" stroke="black">Total</text>
+<text x="410.0" y="70.0" font-size="30.0" text-anchor="middle" fill="none" stroke="black">Statistiques des musées</text>
 
 </svg>
