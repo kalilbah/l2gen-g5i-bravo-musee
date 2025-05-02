@@ -175,7 +175,7 @@ public class ensembleMusees {
                     return domaine != null ? domaine : new ArrayList<String>();
                 })
                 .flatMap(List::stream)  // Déroule les listes en éléments uniques
-                .flatMap(m -> Arrays.stream(m.toLowerCase().split(" et | - |, ")))  // Sépare les domaines
+                .flatMap(m -> Arrays.stream(m.toLowerCase().split(",")))  // Sépare les domaines
                 .distinct()  // Élimine les doublons
                 .collect(Collectors.toList());
     }
