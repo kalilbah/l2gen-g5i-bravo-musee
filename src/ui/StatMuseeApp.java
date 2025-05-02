@@ -172,30 +172,39 @@ public class StatMuseeApp extends JFrame {
     }
 
     private void showSelectedItems(String diagramType) {
-        List<String> domaines = getSelectedDomaines();  // Domaines sélectionnés
-        List<String> zones = getSelectedItems();  // Zones sélectionnées (régions/départements)
-        
-        if (domaines.isEmpty() || zones.isEmpty()) {
-            JOptionPane.showMessageDialog(this, "Veuillez sélectionner au moins un domaine et une zone géographique.",
-                    "Erreur de sélection", JOptionPane.WARNING_MESSAGE);
-            return;
+
+        try {
+            List<String> domaines = getSelectedDomaines(); // Domaines sélectionnés
+            List<String> zones = getSelectedItems(); // Zones sélectionnées (régions/départements)
+
+            if (domaines.isEmpty() || zones.isEmpty()) {
+                JOptionPane.showMessageDialog(this,
+                        "Veuillez sélectionner au moins un domaine et une zone géographique.",
+                        "Erreur de sélection", JOptionPane.WARNING_MESSAGE);
+                return;
+            }
+
+            // ➤ Envoi des données à la méthode générant le diagramme
+            IDataVisualiseur diagramme = generateurDiagramme.construireDiagramme(
+                    diagramType,
+                    "Repartition du nombre des musées correspondant au domaine séléctionner par rapport a le Zone géographique choisi",
+                    domaines,
+                    zones,
+                    musees // Assurer que l'instance musees est bien transmise
+            );
+
+            // ➤ Affichage dans le panneau de résultats
+            JPanel resultPanel = createSvgPanel(diagramme);
+            getContentPane().remove(3); // Remove old result panel
+            add(resultPanel, BorderLayout.CENTER);
+            revalidate();
+            repaint();
+        } catch (Exception e) {
+            JOptionPane.showMessageDialog(this,
+                    "Une erreur est survenue lors de la génération du diagramme : " + e.getMessage(),
+                    "Erreur", JOptionPane.ERROR_MESSAGE);
+            e.printStackTrace();
         }
-        
-        // ➤ Envoi des données à la méthode générant le diagramme
-        IDataVisualiseur diagramme = generateurDiagramme.construireDiagramme(
-                diagramType,
-                "Repartition du nombre des musées correspondant au domaine séléctionner par rapport a le Zone géographique choisi",
-                domaines,
-                zones,
-                musees // Assurer que l'instance musees est bien transmise
-        );
-        
-        // ➤ Affichage dans le panneau de résultats
-        JPanel resultPanel = createSvgPanel(diagramme);
-        getContentPane().remove(3);  // Remove old result panel
-        add(resultPanel, BorderLayout.CENTER);
-        revalidate();
-        repaint();
     }
     
     private JPanel createSvgPanel(IDataVisualiseur diagramme) {
@@ -221,6 +230,8 @@ public class StatMuseeApp extends JFrame {
                 selectedItems.add(checkBox.getText());
             }
         }
+
+        selectedItems.addAll(getSelectedDomaines());
 
         for (Component comp : checkBoxPanel.getComponents()) {
             if (comp instanceof JCheckBox checkBox && checkBox.isSelected()) {
