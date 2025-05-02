@@ -21,77 +21,70 @@ public class generateurDiagramme {
     }
 
     public static IDataVisualiseur construireDiagramme(
-    String type,
-    String titre,
-    List<String> legendes,
-    List<String> zones,  // Zones sélectionnées (régions/départements)
-    ensembleMusees musees, // Passer l'instance de Musees
-    String... options
-) {
-    IDataVisualiseur diagramme;
+        String type,
+        String titre,
+        List<String> legendes,
+        List<String> zones,  // Zones sélectionnées (régions/départements)
+        ensembleMusees musees, // Instance de musées
+        String... options
+    ) {
+        IDataVisualiseur diagramme;
 
-    // Sélection du type de diagramme
-    switch (type.toLowerCase()) {
-        case "camembert":
-            diagramme = new DiagCamemberts(titre, 20);
-            break;
-        case "colonnes":
-            diagramme = new DiagColonnes(titre, 20);
-            break;
-        case "barres":
-            diagramme = new DiagBarres(titre, 20);
-            break;
-        default:
-            throw new IllegalArgumentException("Type de diagramme inconnu : " + type);
-    }
+        // Sélection du type de diagramme
+        switch (type.toLowerCase()) {
+            case "camembert":
+                diagramme = new DiagCamemberts(titre, 20);
+                break;
+            case "colonnes":
+                diagramme = new DiagColonnes(titre, 20);
+                break;
+            case "barres":
+                diagramme = new DiagBarres(titre, 20);
+                break;
+            default:
+                throw new IllegalArgumentException("Type de diagramme inconnu : " + type);
+        }
 
-    // Créer une instance de generateurDiagramme
-    generateurDiagramme generateur = new generateurDiagramme(musees);
+        // Création de l'instance du générateur
+        generateurDiagramme generateur = new generateurDiagramme(musees);
 
-    // Calcul du nombre de musées pour chaque zone et domaine
-    Map<String, double[]> donnees = new HashMap<>();
-    for (String zone : zones) {
+        // Regroupement des données par domaine sur toutes les zones sélectionnées
         double[] valeurs = new double[legendes.size()];
         for (int i = 0; i < legendes.size(); i++) {
             String domaine = legendes.get(i);
-            
-            // Utiliser l'instance pour appeler la méthode non statique
-            int count = generateur.calculerNombreMusees(zone, domaine);
-            valeurs[i] = count;
+            int total = 0;
+            for (String zone : zones) {
+                total += generateur.calculerNombreMusees(zone, domaine);
+            }
+            valeurs[i] = total;
         }
-        donnees.put(zone, valeurs);
+
+        // Ajout d'une seule série au diagramme
+        diagramme.ajouterDonnees("Total", valeurs);
+
+        // Ajout des légendes
+        if (legendes != null && !legendes.isEmpty()) {
+            diagramme.legender(legendes.toArray(new String[0]));
+        }
+
+        // Application des options
+        if (options != null && options.length > 0) {
+            diagramme.setOptions(options);
+        }
+
+        // Organisation visuelle
+        diagramme.agencer();
+
+        return diagramme;
     }
-
-    // Ajout des données et légendes au diagramme
-    for (Map.Entry<String, double[]> entry : donnees.entrySet()) {
-        diagramme.ajouterDonnees(entry.getKey(), entry.getValue());
-    }
-
-    if (legendes != null && !legendes.isEmpty()) {
-        diagramme.legender(legendes.toArray(new String[0]));
-    }
-    
-
-    // Application des options
-    if (options != null && options.length > 0) {
-        diagramme.setOptions(options);
-    }
-
-    // Organisation visuelle
-    diagramme.agencer();
-
-
-    return diagramme;
-}
-
 
     // Méthode pour calculer le nombre de musées dans une zone pour un domaine donné
     private int calculerNombreMusees(String zone, String domaine) {
-        // On filtre les musées par région (zone) et domaine thématique
-        List<Musee> museesFiltres = musees.getMusees().stream()
-            .filter(m -> m.getRegion().equals(zone) && m.getDomaineThematique()!= null&& m.getDomaineThematique().contains(domaine))
-            .collect(Collectors.toList());
-
-        return museesFiltres.size();
+        return musees.getMusees().stream()
+            .filter(m -> m.getRegion().equals(zone)
+                && m.getDomaineThematique() != null
+                && m.getDomaineThematique().contains(domaine))
+            .collect(Collectors.toList())
+            .size();
     }
 }
