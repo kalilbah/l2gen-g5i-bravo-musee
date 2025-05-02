@@ -1,15 +1,12 @@
 package ui;
 
 import javax.swing.*;
-
 import fr.univrennes.istic.l2gen.geometrie.App;
 import fr.univrennes.istic.l2gen.visustats.IDataVisualiseur;
 
 import java.awt.*;
 import java.util.List;
-import java.util.Map;
 import java.util.ArrayList;
-import java.util.HashMap;
 
 import musee.Musee;
 import musee.ensembleMusees;
@@ -93,13 +90,6 @@ public class StatMuseeApp extends JFrame {
         checkBoxScrollPane.setPreferredSize(new Dimension(200, 120));
 
         // Sélection de la catégorie
-        // JPanel categoryPanel = new JPanel(new FlowLayout(FlowLayout.LEFT));
-        // categoryPanel.add(new JLabel("Catégorie:"));
-        // categoryPanel.add(new JComboBox<>(new String[] { "Musée National", "Musée
-        // Régional", "Musée Privé" }));
-
-        // // Ajout des composants
-        // panel.add(categoryPanel);
         panel.add(checkBoxScrollPane);
 
         return panel;
@@ -150,7 +140,6 @@ public class StatMuseeApp extends JFrame {
         buttonPanel.add(buttonDiagCol);
         buttonPanel.setPreferredSize(new Dimension(200, 150));
 
-        // Ajout des composants
         panel.add(comboBoxPanel, BorderLayout.NORTH);
         panel.add(checkBoxScrollPane, BorderLayout.CENTER);
         panel.add(buttonPanel, BorderLayout.SOUTH);
@@ -208,7 +197,6 @@ public class StatMuseeApp extends JFrame {
         revalidate();
         repaint();
     }
-    
     
     private JPanel createSvgPanel(IDataVisualiseur diagramme) {
         JPanel svgPanel = new JPanel();
@@ -281,5 +269,4 @@ public class StatMuseeApp extends JFrame {
         JOptionPane.showMessageDialog(this, "Sélections réinitialisées.", "Réinitialisation",
                 JOptionPane.INFORMATION_MESSAGE);
     }
-
 }

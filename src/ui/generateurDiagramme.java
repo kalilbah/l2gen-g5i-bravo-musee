@@ -1,17 +1,12 @@
 package ui;
 
-import java.util.HashMap;
 import java.util.List;
-import java.util.Map;
-import fr.univrennes.istic.l2gen.geometrie.*;
+import java.util.stream.Collectors;
 import fr.univrennes.istic.l2gen.visustats.IDataVisualiseur;
 import fr.univrennes.istic.l2gen.visustats.DiagCamemberts;
 import fr.univrennes.istic.l2gen.visustats.DiagColonnes;
 import fr.univrennes.istic.l2gen.visustats.DiagBarres;
-
 import musee.ensembleMusees;
-import musee.Musee;
-import java.util.stream.Collectors;
 
 public class generateurDiagramme {
     private ensembleMusees musees;

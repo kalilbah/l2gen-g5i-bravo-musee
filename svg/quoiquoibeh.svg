@@ -1,11 +1,11 @@
 <svg xmlns="http://www.w3.org/2000/svg">
-<path d="M410.0 200.0 l0,-100.0 A 100.0 100.0 0 1 1 311.0 214.0 Z" fill="none" stroke="black"/>
+<path d="M410.0 200.0 l0,-100.0 A 100.0 100.0 0 1 1 410.0 100.0 Z" fill="none" stroke="black"/>
 
-<path d="M410.0 200.0 l0,-100.0 A 100.0 100.0 0 0 1 509.0 214.0 Z" fill="none" stroke="black" transform="rotate(261.8181818181818 410.0 200.0)"/>
+<path d="M410.0 200.0 l0,-100.0 A 100.0 100.0 0 0 1 410.0 100.0 Z" fill="none" stroke="black" transform="rotate(360.0 410.0 200.0)"/>
 
 
-<text x="400.0" y="2850.0" font-size="15.0" text-anchor="middle" fill="none" stroke="black">Photographie</text>
-<text x="500.0" y="2850.0" font-size="15.0" text-anchor="middle" fill="none" stroke="black">Amérique</text>
+<text x="400.0" y="2850.0" font-size="15.0" text-anchor="middle" fill="none" stroke="black">Afrique</text>
+<text x="500.0" y="2850.0" font-size="15.0" text-anchor="middle" fill="none" stroke="black">Arts de l'islam</text>
 <text x="410.0" y="320.0" font-size="15.0" text-anchor="middle" fill="none" stroke="black">Total</text>
 <text x="410.0" y="70.0" font-size="30.0" text-anchor="middle" fill="none" stroke="black">Statistiques des musées</text>
 
