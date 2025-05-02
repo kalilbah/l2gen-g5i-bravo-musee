@@ -75,7 +75,7 @@ public class ensembleMusees {
      *
      * @param musees liste de musées à utiliser pour initialisation
      */
-    public void Musees(List<Musee> musees) {
+    public ensembleMusees(List<Musee> musees) {
         this.musees = musees;
         init_regionsDepartement();
     }
