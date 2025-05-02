@@ -22,7 +22,7 @@ public class StatMuseeApp extends JFrame {
         this.musees = musees;
         this.checkBoxPanel = new JPanel();
 
-        setTitle("Statistique des musées de France");
+        setTitle("Repartition du nombre des musées correspondant au domaine séléctionner par rapport a le Zone géographique choisi");
         setSize(1000, 920);
         setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         setLayout(new BorderLayout());
@@ -127,7 +127,7 @@ public class StatMuseeApp extends JFrame {
 
         // Boutons pour les diagrammes
         JPanel buttonPanel = new JPanel(new FlowLayout(FlowLayout.CENTER));
-        JButton buttonCamembert = new JButton("Camembert");
+        JButton buttonCamembert = new JButton("Diagramme Camembert");
         JButton buttonDiagBarre = new JButton("Diagramme en Barres");
         JButton buttonDiagCol = new JButton("Diagramme en Colonnes");
 
@@ -184,7 +184,7 @@ public class StatMuseeApp extends JFrame {
         // ➤ Envoi des données à la méthode générant le diagramme
         IDataVisualiseur diagramme = generateurDiagramme.construireDiagramme(
                 diagramType,
-                "Statistiques des musées",
+                "Repartition du nombre des musées correspondant au domaine séléctionner par rapport a le Zone géographique choisi",
                 domaines,
                 zones,
                 musees // Assurer que l'instance musees est bien transmise

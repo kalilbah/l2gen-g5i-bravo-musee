@@ -2,6 +2,7 @@ package ui;
 
 import java.util.HashMap;
 import java.util.List;
+import java.util.ArrayList;
 import java.util.Map;
 import fr.univrennes.istic.l2gen.geometrie.*;
 import fr.univrennes.istic.l2gen.visustats.IDataVisualiseur;
@@ -10,7 +11,6 @@ import fr.univrennes.istic.l2gen.visustats.DiagColonnes;
 import fr.univrennes.istic.l2gen.visustats.DiagBarres;
 
 import musee.ensembleMusees;
-import musee.Musee;
 import java.util.stream.Collectors;
 
 public class generateurDiagramme {
@@ -80,8 +80,13 @@ public class generateurDiagramme {
         for(double t : valeurs){
             System.out.println(t);
         }
+        double somme = 0;
+        for (double i : valeurs){
+            somme+=i;
+        }
+        String s = String.valueOf(somme);
         // Ajout d'une seule série au diagramme
-        diagramme.ajouterDonnees("Total", valeurs);
+        diagramme.ajouterDonnees("sur "+s, valeurs);
 
         // Ajout des légendes
         if (legendes != null && !legendes.isEmpty()) {
@@ -92,7 +97,17 @@ public class generateurDiagramme {
         if (options != null && options.length > 0) {
             diagramme.setOptions(options);
         }
-
+        List<String> listeDeCouleur = new ArrayList<>();
+        listeDeCouleur.add("red");
+        listeDeCouleur.add("blue");
+        listeDeCouleur.add("green");
+        listeDeCouleur.add("yellow");
+        listeDeCouleur.add("pink");
+        String[] couleurAUtiliser = new String[legendes.size()];
+        for (int i = 0;i<legendes.size();i++){
+            couleurAUtiliser[i]=listeDeCouleur.get(i);
+        }
+        diagramme.colorier(couleurAUtiliser);
         // Organisation visuelle
         diagramme.agencer();
 
