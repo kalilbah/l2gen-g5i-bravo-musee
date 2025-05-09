@@ -2,6 +2,8 @@ package musee;
 
 import java.io.FileWriter;
 import java.io.IOException;
+import java.nio.file.Files;
+import java.nio.file.Paths;
 
 public class Rapport {
     
@@ -41,7 +43,18 @@ public class Rapport {
 
         }
 
+        String svgPath = "svg/diagramme.svg";
+        if (Files.exists(Paths.get(svgPath))) {
+            String svgContent = Files.readString(Paths.get(svgPath));
+            writer.write("<h2>Diagramme SVG</h2>\n");
+            writer.write(svgContent);
+        } else {
+            writer.write("<p><i>Diagramme non trouvé (" + svgPath + ")</i></p>\n");
+        }
+
         writer.write("<h2>Statistiques sur l'âge des musées</h2>\n<ul>\n");
+
+        
          // Calcul des statistiques par tranche d'âge
          int moinsDe10 = 0;
          int entre10Et20 = 0;
