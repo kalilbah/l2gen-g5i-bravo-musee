@@ -11,18 +11,66 @@ import java.util.ArrayList;
 import musee.Musee;
 import musee.ensembleMusees;
 
+/**
+ * Classe principale de l'interface graphique pour la visualisation de
+ * statistiques
+ * sur les musées à partir d’un ensemble de données {@code ensembleMusees}.
+ *
+ * Cette interface permet à l'utilisateur de :
+ * Sélectionner des régions ou départements
+ * Choisir des domaines thématiques à analyser
+ * Générer des représentations graphiques (diagrammes)
+ *
+ */
 public class StatMuseeApp extends JFrame {
+
+    /**
+     * Contient l'ensemble des musées chargés depuis un fichier JSON.
+     */
     private ensembleMusees musees;
+
+    /**
+     * Panneau destiné à accueillir dynamiquement les cases à cocher des domaines
+     * thématiques.
+     */
     private JPanel checkBoxPanel;
+
+    /**
+     * Conteneur défilant qui englobe {@code checkBoxPanel} pour gérer l'affichage
+     * vertical.
+     */
     private JScrollPane checkBoxScrollPane;
+
+    /**
+     * Menu déroulant permettant à l'utilisateur de choisir entre les régions ou
+     * départements.
+     */
     private JComboBox<String> regionOrDeptComboBox;
+
+    /**
+     * Liste des cases à cocher associées aux différents domaines thématiques
+     * disponibles.
+     */
     private List<JCheckBox> domaineCheckBoxes = new ArrayList<>();
 
+    /**
+     * Constructeur principal de l'interface graphique {@code StatMuseeApp}.
+     * Il initialise la fenêtre, configure les composants Swing, et organise les
+     * panneaux
+     * permettant la sélection de critères, l’affichage de statistiques et la
+     * génération de rapports.
+     *
+     * @param s      Chaîne de caractères pouvant servir à une éventuelle
+     *               configuration ou titre (non utilisée ici)
+     * @param musees L'ensemble des musées à partir duquel les statistiques seront
+     *               construites
+     */
     public StatMuseeApp(String s, ensembleMusees musees) {
         this.musees = musees;
         this.checkBoxPanel = new JPanel();
 
-        setTitle("Repartition du nombre des musées correspondant au domaine séléctionner par rapport a le Zone géographique choisi");
+        setTitle(
+                "Repartition du nombre des musées correspondant au domaine séléctionner par rapport a le Zone géographique choisi");
         setSize(1000, 920);
         setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         setLayout(new BorderLayout());
@@ -42,7 +90,12 @@ public class StatMuseeApp extends JFrame {
         setVisible(true);
     }
 
-    // 🔹 Barre de menu
+    /**
+     * Crée le panneau de menu supérieur contenant une barre de menus simple.
+     * Actuellement, le menu propose uniquement l’option de quitter l’application.
+     *
+     * @return un {@code JPanel} avec une barre de menus Swing
+     */
     private JPanel createMenuPanel() {
         JPanel panel = new JPanel(new BorderLayout());
         JMenuBar menuBar = new JMenuBar();
@@ -57,7 +110,13 @@ public class StatMuseeApp extends JFrame {
         return panel;
     }
 
-    // 🔹 Sélection des critères (domaines et catégories)
+    /**
+     * Crée le panneau latéral gauche permettant de sélectionner les critères,
+     * notamment les domaines thématiques des musées à analyser.
+     * Un maximum de 5 domaines peut être sélectionné.
+     *
+     * @return un {@code JPanel} contenant les options de filtrage par domaine
+     */
     private JPanel createCriterPanel() {
         JPanel panel = new JPanel();
         panel.setLayout(new BoxLayout(panel, BoxLayout.Y_AXIS));
@@ -95,6 +154,12 @@ public class StatMuseeApp extends JFrame {
         return panel;
     }
 
+    /**
+     * Récupère les domaines thématiques sélectionnés par l’utilisateur
+     * à partir des cases cochées dans l’interface.
+     *
+     * @return une liste des noms de domaines sélectionnés
+     */
     private List<String> getSelectedDomaines() {
         List<String> selectedDomaines = new ArrayList<>();
         for (JCheckBox checkBox : domaineCheckBoxes) {
@@ -105,11 +170,24 @@ public class StatMuseeApp extends JFrame {
         return selectedDomaines;
     }
 
-    // 🔹 Sélection des statistiques (Région/Département + diagrammes)
+    /**
+     * Crée le panneau latéral droit de l’interface destiné à la configuration
+     * des statistiques à afficher (région/département, type de diagramme, etc.).
+     *
+     * @return un {@code JPanel} encadré avec les options statistiques
+     */
     private JPanel createStatsPanel() {
         JPanel panel = new JPanel(new BorderLayout());
         panel.setBorder(BorderFactory.createTitledBorder("Statistiques"));
 
+        /**
+         * Initialise le panneau de sélection des statistiques, incluant :
+         * Un sélecteur de niveau (France, Région, Département)
+         * Un panneau dynamique de checkboxes correspondant aux zones
+         * Des boutons permettant de générer les différents types de diagrammes
+         *
+         * @return un {@code JPanel} complet pour la configuration statistique
+         */
         // Sélecteur de niveau (France / Région / Département)
         JPanel comboBoxPanel = new JPanel(new FlowLayout(FlowLayout.LEFT));
         regionOrDeptComboBox = new JComboBox<>(new String[] { "France", "Région", "Département" });
@@ -147,7 +225,12 @@ public class StatMuseeApp extends JFrame {
         return panel;
     }
 
-    // 🔹 Met à jour les checkboxes en fonction de la sélection (Région/Département)
+    /**
+     * Met à jour dynamiquement le panneau de cases à cocher selon le niveau
+     * sélectionné
+     * (France, Région ou Département). Affiche ou masque le panneau déroulant
+     * associé.
+     */
     private void updateCheckBoxPanel() {
         checkBoxPanel.removeAll();
         String selectedOption = (String) regionOrDeptComboBox.getSelectedItem();
@@ -171,6 +254,16 @@ public class StatMuseeApp extends JFrame {
         checkBoxPanel.repaint();
     }
 
+    /**
+     * Méthode déclenchée lors d’un clic sur l’un des boutons de génération de
+     * diagramme.
+     * Elle récupère les domaines et zones sélectionnés, valide les choix, puis
+     * prépare
+     * l'affichage du diagramme correspondant.
+     *
+     * @param diagramType le type de diagramme à afficher ("Camembert", "Barres", ou
+     *                    "Colonnes")
+     */
     private void showSelectedItems(String diagramType) {
 
         try {
@@ -183,8 +276,18 @@ public class StatMuseeApp extends JFrame {
                         "Erreur de sélection", JOptionPane.WARNING_MESSAGE);
                 return;
             }
-
-            // ➤ Envoi des données à la méthode générant le diagramme
+            /**
+             * Envoie les données sélectionnées à la méthode {@code construireDiagramme}
+             * pour générer un
+             * diagramme du type demandé, puis met à jour dynamiquement le panneau de
+             * résultats pour l'afficher.
+             *
+             * Si une erreur survient lors de la génération, elle est capturée et un message
+             * d'erreur est affiché à l'utilisateur.
+             *
+             * @param diagramType le type de diagramme à générer : "Camembert", "Barres" ou
+             *                    "Colonnes"
+             */
             IDataVisualiseur diagramme = generateurDiagramme.construireDiagramme(
                     diagramType,
                     "Repartition du nombre des musées correspondant au domaine séléctionner par rapport a le Zone géographique choisi",
@@ -193,7 +296,7 @@ public class StatMuseeApp extends JFrame {
                     musees // Assurer que l'instance musees est bien transmise
             );
 
-            // ➤ Affichage dans le panneau de résultats
+            // Affichage dans le panneau de résultats
             JPanel resultPanel = createSvgPanel(diagramme);
             getContentPane().remove(3); // Remove old result panel
             add(resultPanel, BorderLayout.CENTER);
@@ -206,14 +309,23 @@ public class StatMuseeApp extends JFrame {
             e.printStackTrace();
         }
     }
-    
+
+    /**
+     * Crée un panneau Swing contenant le diagramme généré, affiché en HTML
+     * à partir du contenu SVG retourné par l'objet {@code IDataVisualiseur}.
+     *
+     * @param diagramme instance d'un visualiseur de données (camembert, colonnes,
+     *                  barres...)
+     * @return un {@code JPanel} affichant visuellement le SVG dans l'interface
+     *         graphique
+     */
     private JPanel createSvgPanel(IDataVisualiseur diagramme) {
         JPanel svgPanel = new JPanel();
 
         // Ici, on suppose que diagramme générera le SVG sous forme de chaîne
-        String svgContent = diagramme.enSVG(); 
+        String svgContent = diagramme.enSVG();
         App.svgView(svgContent, "quoiquoibeh");
-        
+
         // Crée un JLabel avec l'SVG et l'ajoute à un panneau
         JLabel label = new JLabel("<html>" + svgContent + "</html>");
         svgPanel.add(label);
@@ -221,7 +333,18 @@ public class StatMuseeApp extends JFrame {
         return svgPanel;
     }
 
-    // 🔹 Récupère les cases cochées
+    /**
+     * Récupère la liste des éléments cochés parmi les checkboxes affichées dans
+     * l’interface.
+     * Cela inclut les domaines thématiques (déjà gérés ailleurs) et les zones
+     * géographiques
+     * (régions ou départements) sélectionnées par l’utilisateur.
+     *
+     * Les domaines déjà sélectionnés sont retirés pour ne conserver que les zones.
+     *
+     * @return une liste de chaînes représentant les zones sélectionnées (hors
+     *         domaines)
+     */
     private List<String> getSelectedItems() {
         List<String> selectedItems = new ArrayList<>();
 
@@ -242,11 +365,25 @@ public class StatMuseeApp extends JFrame {
         return selectedItems;
     }
 
-    // 🔹 Panneau des résultats (vide pour l'instant)
+    /**
+     * Crée un panneau vide destiné à accueillir ultérieurement les résultats
+     * (diagrammes SVG).
+     *
+     * @return un {@code JPanel} initialisé avec un {@code BorderLayout}
+     */
+    // Panneau des résultats (vide pour l'instant)
     private JPanel createResultPanel() {
         return new JPanel(new BorderLayout());
     }
 
+    /**
+     * Crée le panneau de génération de rapport.
+     * Ce panneau contient deux boutons :
+     * Un bouton pour générer un diagramme
+     * Un bouton pour générer un rapport
+     *
+     * @return un {@code JPanel} avec les actions liées aux résultats
+     */
     // 🔹 Panneau pour la génération du rapport
     private JPanel createReportPanel() {
         JPanel buttonPanel = new JPanel(new FlowLayout(FlowLayout.CENTER));
@@ -259,6 +396,12 @@ public class StatMuseeApp extends JFrame {
         return buttonPanel;
     }
 
+    /**
+     * Crée le panneau contenant un bouton permettant de réinitialiser
+     * toutes les sélections faites par l’utilisateur (domaines et zones).
+     *
+     * @return un {@code JPanel} avec un bouton de réinitialisation
+     */
     // Panneau pour reinitialiser les slections de l'utilisateur
     private JPanel createResetPanel() {
         JPanel resetPanel = new JPanel(new FlowLayout(FlowLayout.CENTER));
@@ -268,6 +411,14 @@ public class StatMuseeApp extends JFrame {
         return resetPanel;
     }
 
+    /**
+     * Réinitialise toutes les sélections de l’interface utilisateur :
+     * Décoche toutes les cases à cocher de domaines
+     * Réinitialise le combo box au niveau "France"
+     * Vide le panneau de zones géographiques
+     *
+     * Affiche ensuite une boîte de dialogue pour confirmer l’action.
+     */
     // Méthode pour réinitialiser les sélections de l'utilisateur
     private void resetSelections() {
         for (JCheckBox checkBox : domaineCheckBoxes) {
