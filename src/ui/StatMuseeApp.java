@@ -1,10 +1,18 @@
 package ui;
 
 import javax.swing.*;
+
+import org.apache.batik.transcoder.TranscoderInput;
+import org.apache.batik.transcoder.TranscoderOutput;
+import org.apache.batik.transcoder.image.PNGTranscoder;
+
 import fr.univrennes.istic.l2gen.geometrie.App;
 import fr.univrennes.istic.l2gen.visustats.IDataVisualiseur;
 
 import java.awt.*;
+import java.awt.image.BufferedImage;
+import java.io.ByteArrayInputStream;
+import java.io.ByteArrayOutputStream;
 import java.util.List;
 import java.util.ArrayList;
 
@@ -53,6 +61,7 @@ public class StatMuseeApp extends JFrame {
      * disponibles.
      */
     private List<JCheckBox> domaineCheckBoxes = new ArrayList<>();
+    private JPanel resultPanel;
 
     /**
      * Constructeur principal de l'interface graphique {@code StatMuseeApp}.
@@ -69,6 +78,9 @@ public class StatMuseeApp extends JFrame {
     public StatMuseeApp(String s, ensembleMusees musees) {
         this.musees = musees;
         this.checkBoxPanel = new JPanel();
+
+        resultPanel = createCriterPanel();
+        add(resultPanel, BorderLayout.CENTER);
 
         setTitle(
                 "Repartition du nombre des musées correspondant au domaine séléctionner par rapport a le Zone géographique choisi");
@@ -277,18 +289,7 @@ public class StatMuseeApp extends JFrame {
                         "Erreur de sélection", JOptionPane.WARNING_MESSAGE);
                 return;
             }
-            /**
-             * Envoie les données sélectionnées à la méthode {@code construireDiagramme}
-             * pour générer un
-             * diagramme du type demandé, puis met à jour dynamiquement le panneau de
-             * résultats pour l'afficher.
-             *
-             * Si une erreur survient lors de la génération, elle est capturée et un message
-             * d'erreur est affiché à l'utilisateur.
-             *
-             * @param diagramType le type de diagramme à générer : "Camembert", "Barres" ou
-             *                    "Colonnes"
-             */
+            // Génération du diagramme
             IDataVisualiseur diagramme = generateurDiagramme.construireDiagramme(
                     diagramType,
                     "Repartition du nombre des musées correspondant au domaine séléctionner par rapport a le Zone géographique choisi",
@@ -298,8 +299,9 @@ public class StatMuseeApp extends JFrame {
             );
 
             // Affichage dans le panneau de résultats
-            JPanel resultPanel = createSvgPanel(diagramme);
-            getContentPane().remove(3); // Remove old result panel
+            resultPanel = createSvgPanel(diagramme);
+            // Remplacer le panneau de résultats
+            getContentPane().remove(resultPanel); // Supprimer l'ancien panneau de résultats
             add(resultPanel, BorderLayout.CENTER);
             revalidate();
             repaint();
@@ -320,16 +322,44 @@ public class StatMuseeApp extends JFrame {
      * @return un {@code JPanel} affichant visuellement le SVG dans l'interface
      *         graphique
      */
+    // private JPanel createSvgPanel(IDataVisualiseur diagramme) {
+    //     JPanel svgPanel = new JPanel();
+
+    //     // Ici, on suppose que diagramme générera le SVG sous forme de chaîne
+    //     String svgContent = diagramme.enSVG();
+    //     App.svgView(svgContent, "quoiquoibeh");
+
+    //     // Crée un JLabel avec l'SVG et l'ajoute à un panneau
+    //     JLabel label = new JLabel("<html>" + svgContent + "</html>");
+    //     svgPanel.add(label);
+
+    //     return svgPanel;
+    // }
+
     private JPanel createSvgPanel(IDataVisualiseur diagramme) {
-        JPanel svgPanel = new JPanel();
+        JPanel svgPanel = new JPanel(new BorderLayout());
 
         // Ici, on suppose que diagramme générera le SVG sous forme de chaîne
         String svgContent = diagramme.enSVG();
-        App.svgView(svgContent, "quoiquoibeh");
 
-        // Crée un JLabel avec l'SVG et l'ajoute à un panneau
-        JLabel label = new JLabel("<html>" + svgContent + "</html>");
-        svgPanel.add(label);
+        // Convertir le contenu SVG en image
+        BufferedImage diagramImage = convertSvgToImage(svgContent);
+
+        if (diagramImage != null) {
+            // Créer un JLabel avec l'image et l'ajouter au panneau
+            JLabel imageLabel = new JLabel(new ImageIcon(diagramImage));
+            svgPanel.add(imageLabel, BorderLayout.CENTER);
+        } else {
+            // Afficher un message d'erreur si la conversion échoue
+            JLabel errorLabel = new JLabel("Erreur lors de la conversion du diagramme en image.");
+            svgPanel.add(errorLabel, BorderLayout.CENTER);
+        }
+
+        // App.svgView(svgContent, "quoiquoibeh");
+
+        // // Crée un JLabel avec l'SVG et l'ajoute à un panneau
+        // JLabel label = new JLabel("<html>" + svgContent + "</html>");
+        // svgPanel.add(label);
 
         return svgPanel;
     }
@@ -470,5 +500,22 @@ public class StatMuseeApp extends JFrame {
         ex.printStackTrace();
     }
 }
+
+
+public static BufferedImage convertSvgToImage(String contenuSvg) {
+        try {
+            ByteArrayInputStream svgInputStream = new ByteArrayInputStream(contenuSvg.getBytes());
+            PNGTranscoder transcoder = new PNGTranscoder();
+            TranscoderInput input = new TranscoderInput(svgInputStream);
+            ByteArrayOutputStream outputStream = new ByteArrayOutputStream();
+            TranscoderOutput output = new TranscoderOutput(outputStream);
+            transcoder.transcode(input, output);
+            ByteArrayInputStream imageInputStream = new ByteArrayInputStream(outputStream.toByteArray());
+            return javax.imageio.ImageIO.read(imageInputStream);
+        } catch (Exception e) {
+            e.printStackTrace();
+            return null;
+        }
+    }
 
 }

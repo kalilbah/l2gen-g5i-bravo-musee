@@ -2,6 +2,8 @@ package ui;
 
 import java.util.HashMap;
 import java.util.List;
+import java.io.ByteArrayInputStream;
+import java.io.ByteArrayOutputStream;
 import java.util.ArrayList;
 import java.util.Map;
 import fr.univrennes.istic.l2gen.geometrie.*;
@@ -12,6 +14,10 @@ import fr.univrennes.istic.l2gen.visustats.DiagBarres;
 
 import musee.ensembleMusees;
 import java.util.stream.Collectors;
+import java.awt.image.BufferedImage;
+import org.apache.batik.transcoder.TranscoderInput;
+import org.apache.batik.transcoder.TranscoderOutput;
+import org.apache.batik.transcoder.image.PNGTranscoder;
 
 /**
  * La classe {@code generateurDiagramme} permet de construire différents types
