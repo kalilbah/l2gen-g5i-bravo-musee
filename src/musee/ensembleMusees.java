@@ -218,6 +218,14 @@ public class ensembleMusees {
             this.map.put(nom, autresAttributs);
         }
     }
+
+    public List<Musee> getMuseesParDomaines(List<String> domainesSelectionnes) {
+        return musees.stream()
+            .filter(m -> domainesSelectionnes.contains(m.getDomaineThematique()))
+            .collect(Collectors.toList());
+    }
+    
+
     /**
     public Integer filtreTestExample(){
         return getMusees().stream()
