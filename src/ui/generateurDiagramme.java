@@ -20,31 +20,42 @@ public class generateurDiagramme {
         this.musees = musees;
     }
 
+    /**
+     * Génère un diagramme en fonction du type sélectionné
+     * 
+     * @param type     type du diagramme
+     * @param titre    donne un titre au diagramme
+     * @param legendes ajoute des légendes au diagramme
+     * @param zones    zones sélectionnées par l'utilisateur
+     * @param musees   tous les musées enregistrés
+     * @param options  options du diagramme
+     * 
+     * @return un diagramme correspondant aux recherches de l'utilisateur
+     */
     public static IDataVisualiseur construireDiagramme(
-        String type,
-        String titre,
-        List<String> legendes,
-        List<String> zones,  // Zones sélectionnées (régions/départements)
-        ensembleMusees musees, // Instance de musées
-        String... options
-    ) {
+            String type,
+            String titre,
+            List<String> legendes,
+            List<String> zones,
+            ensembleMusees musees,
+            String... options) {
         IDataVisualiseur diagramme;
 
-        System.out.println("type : "+type);
-        System.out.println("titre : "+titre);
+        System.out.println("type : " + type);
+        System.out.println("titre : " + titre);
         System.out.print("legende :");
-        for (String s :legendes){
-            System.out.print(s+", ");
+        for (String s : legendes) {
+            System.out.print(s + ", ");
         }
         System.out.println();
         System.out.print("zone :");
-        for (String s :zones){
-            System.out.print(s+", ");
+        for (String s : zones) {
+            System.out.print(s + ", ");
         }
-        System.out.println(); 
+        System.out.println();
         System.out.print("option :");
-        for (String s :options){
-            System.out.print(s+", ");
+        for (String s : options) {
+            System.out.print(s + ", ");
         }
         System.out.println();
 
@@ -77,16 +88,16 @@ public class generateurDiagramme {
             valeurs[i] = total;
         }
         System.out.println(" valeurs");
-        for(double t : valeurs){
+        for (double t : valeurs) {
             System.out.println(t);
         }
         double somme = 0;
-        for (double i : valeurs){
-            somme+=i;
+        for (double i : valeurs) {
+            somme += i;
         }
         String s = String.valueOf(somme);
         // Ajout d'une seule série au diagramme
-        diagramme.ajouterDonnees("sur "+s, valeurs);
+        diagramme.ajouterDonnees("sur " + s, valeurs);
 
         // Ajout des légendes
         if (legendes != null && !legendes.isEmpty()) {
@@ -104,8 +115,8 @@ public class generateurDiagramme {
         listeDeCouleur.add("yellow");
         listeDeCouleur.add("pink");
         String[] couleurAUtiliser = new String[legendes.size()];
-        for (int i = 0;i<legendes.size();i++){
-            couleurAUtiliser[i]=listeDeCouleur.get(i);
+        for (int i = 0; i < legendes.size(); i++) {
+            couleurAUtiliser[i] = listeDeCouleur.get(i);
         }
         diagramme.colorier(couleurAUtiliser);
         // Organisation visuelle
@@ -117,12 +128,11 @@ public class generateurDiagramme {
     // Méthode pour calculer le nombre de musées dans une zone pour un domaine donné
     private int calculerNombreMusees(String zone, String domaine) {
         return musees.getMusees().stream()
-            .filter(m -> m.getRegion().equals(zone)
-                && m.getDomaineThematique() != null
-                && m.getDomaineThematique().contains(domaine))
-            .collect(Collectors.toList())
-            .size();
+                .filter(m -> m.getRegion().equals(zone)
+                        && m.getDomaineThematique() != null
+                        && m.getDomaineThematique().contains(domaine))
+                .collect(Collectors.toList())
+                .size();
     }
 
-    
 }
