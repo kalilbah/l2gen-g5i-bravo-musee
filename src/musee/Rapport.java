@@ -26,11 +26,19 @@ public class Rapport {
             String nom = m.getNomOfficiel();
             String annee = m.getAnneeCreation();
     
-            if (annee != null && !annee.trim().isEmpty()) {
-                writer.write("<li><b>" + nom + "</b> : créé en " + annee + "</li>\n");
-            } else {
-                writer.write("<li><b>" + nom + "</b> : année de création inconnue</li>\n");
+            String url = m.getUrl();
+            if (url != null && !url.isEmpty() && !url.startsWith("http")) {
+                url = "http://" + url;
             }
+            String urlHtml = (url != null && !url.isEmpty()) ? " - <a href='" + url + "' target='_blank'>Visiter le site</a>" : "";
+            
+
+            if (annee != null && !annee.trim().isEmpty()) {
+                writer.write("<li><b>" + nom + "</b> : créé en " + annee + urlHtml + "</li>\n");
+            } else {
+                writer.write("<li><b>" + nom + "</b> : année de création inconnue" + urlHtml + "</li>\n");
+            }
+
         }
 
         writer.write("<h2>Statistiques sur l'âge des musées</h2>\n<ul>\n");
