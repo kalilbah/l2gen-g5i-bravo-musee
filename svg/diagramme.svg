@@ -1,14 +1,18 @@
 <svg xmlns="http://www.w3.org/2000/svg">
-<path d="M410.0 200.0 l0,-100.0 A 100.0 100.0 0 0 1 474.0 277.0 Z" fill="red" stroke="black"/>
+<path d="M410.0 200.0 l0,-100.0 A 100.0 100.0 0 0 1 500.0 243.0 Z" fill="red" stroke="black"/>
 
-<path d="M410.0 200.0 l0,-100.0 A 100.0 100.0 0 1 1 346.0 277.0 Z" fill="blue" stroke="black" transform="rotate(140.0 410.0 200.0)"/>
+<path d="M410.0 200.0 l0,-100.0 A 100.0 100.0 0 0 1 505.0 231.0 Z" fill="blue" stroke="black" transform="rotate(115.2 410.0 200.0)"/>
+
+<path d="M410.0 200.0 l0,-100.0 A 100.0 100.0 0 0 1 478.0 273.0 Z" fill="green" stroke="black" transform="rotate(223.2 410.0 200.0)"/>
 
 
-<text x="450.0" y="355.0" font-size="15.0" text-anchor="middle" fill="none" stroke="black">Technique et industrie</text>
-<text x="450.0" y="375.0" font-size="15.0" text-anchor="middle" fill="none" stroke="black">Arts décoratifs</text>
+<text x="450.0" y="355.0" font-size="15.0" text-anchor="middle" fill="none" stroke="black">Arts décoratifs</text>
+<text x="450.0" y="375.0" font-size="15.0" text-anchor="middle" fill="none" stroke="black">Art moderne et contemporain</text>
+<text x="450.0" y="395.0" font-size="15.0" text-anchor="middle" fill="none" stroke="black">Beaux-arts</text>
 <rect x="390.0" y="340.0" width="20.0" height="20.0" fill="red" stroke="black" />
 <rect x="390.0" y="360.0" width="20.0" height="20.0" fill="blue" stroke="black" />
-<text x="410.0" y="320.0" font-size="15.0" text-anchor="middle" fill="none" stroke="black">sur 72.0</text>
+<rect x="390.0" y="380.0" width="20.0" height="20.0" fill="green" stroke="black" />
+<text x="410.0" y="320.0" font-size="15.0" text-anchor="middle" fill="none" stroke="black">sur 50.0</text>
 <text x="210.0" y="70.0" font-size="30.0" text-anchor="middle" fill="none" stroke="black">Repartition du nombre des musées correspondant au domaine séléctionner par rapport a le Zone géographique choisi</text>
 
 </svg>

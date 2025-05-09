@@ -61,7 +61,6 @@ public class StatMuseeApp extends JFrame {
      * disponibles.
      */
     private List<JCheckBox> domaineCheckBoxes = new ArrayList<>();
-    private JPanel resultPanel;
 
     /**
      * Constructeur principal de l'interface graphique {@code StatMuseeApp}.
@@ -78,9 +77,6 @@ public class StatMuseeApp extends JFrame {
     public StatMuseeApp(String s, ensembleMusees musees) {
         this.musees = musees;
         this.checkBoxPanel = new JPanel();
-
-        resultPanel = createCriterPanel();
-        add(resultPanel, BorderLayout.CENTER);
 
         setTitle(
                 "Repartition du nombre des musées correspondant au domaine séléctionner par rapport a le Zone géographique choisi");
@@ -298,10 +294,9 @@ public class StatMuseeApp extends JFrame {
                     musees // Assurer que l'instance musees est bien transmise
             );
 
-            // Affichage dans le panneau de résultats
-            resultPanel = createSvgPanel(diagramme);
             // Remplacer le panneau de résultats
-            getContentPane().remove(resultPanel); // Supprimer l'ancien panneau de résultats
+            getContentPane().remove(3); // Supprimer l'ancien panneau de résultats
+            JPanel resultPanel = createSvgPanel(diagramme);
             add(resultPanel, BorderLayout.CENTER);
             revalidate();
             repaint();
