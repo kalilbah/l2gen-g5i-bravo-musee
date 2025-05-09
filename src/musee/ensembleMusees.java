@@ -221,9 +221,18 @@ public class ensembleMusees {
 
     public List<Musee> getMuseesParDomaines(List<String> domainesSelectionnes) {
         return musees.stream()
-            .filter(m -> domainesSelectionnes.contains(m.getDomaineThematique()))
+            .filter(m -> {
+                List<String> domainesMusee = m.getDomaineThematique();
+                if (domainesMusee == null) return false;
+                return domainesMusee.stream()
+                    .map(String::toLowerCase)
+                    .anyMatch(d -> domainesSelectionnes.stream()
+                        .map(String::toLowerCase)
+                        .anyMatch(d::contains));
+            })
             .collect(Collectors.toList());
     }
+    
     
 
     /**
