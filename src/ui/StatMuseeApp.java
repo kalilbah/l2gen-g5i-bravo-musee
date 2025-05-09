@@ -288,7 +288,7 @@ public class StatMuseeApp extends JFrame {
             // Génération du diagramme
             IDataVisualiseur diagramme = generateurDiagramme.construireDiagramme(
                     diagramType,
-                    "Repartition du nombre des musées correspondant au domaine séléctionner par rapport a le Zone géographique choisi",
+                    "Repartition correspondant au domaine séléctionner par rapport a le Zone géographique",
                     domaines,
                     zones,
                     musees // Assurer que l'instance musees est bien transmise
@@ -336,6 +336,13 @@ public class StatMuseeApp extends JFrame {
 
         // Ici, on suppose que diagramme générera le SVG sous forme de chaîne
         String svgContent = diagramme.enSVG();
+        App.svgView(svgContent, "diagramme");
+        
+        if(!svgContent.trim().startsWith("<svg")) {
+            svgContent = "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"800\" height=\"600\">" +
+                     svgContent +
+                     "</svg>";
+        }
 
         // Convertir le contenu SVG en image
         BufferedImage diagramImage = convertSvgToImage(svgContent);
@@ -350,7 +357,6 @@ public class StatMuseeApp extends JFrame {
             svgPanel.add(errorLabel, BorderLayout.CENTER);
         }
 
-        // App.svgView(svgContent, "quoiquoibeh");
 
         // // Crée un JLabel avec l'SVG et l'ajoute à un panneau
         // JLabel label = new JLabel("<html>" + svgContent + "</html>");
