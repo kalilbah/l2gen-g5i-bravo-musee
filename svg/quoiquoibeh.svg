@@ -1,26 +1,26 @@
 <svg xmlns="http://www.w3.org/2000/svg">
-<path d="M410.0 200.0 l0,-100.0 A 100.0 100.0 0 0 1 510.0 202.0 Z" fill="red" stroke="black"/>
+<path d="M410.0 200.0 l0,-100.0 A 100.0 100.0 0 0 1 487.0 263.0 Z" fill="red" stroke="black"/>
 
-<path d="M410.0 200.0 l0,-100.0 A 100.0 100.0 0 0 1 499.0 155.0 Z" fill="blue" stroke="black" transform="rotate(90.9278350515464 410.0 200.0)"/>
+<path d="M410.0 200.0 l0,-100.0 A 100.0 100.0 0 0 1 487.0 137.0 Z" fill="blue" stroke="black" transform="rotate(129.375 410.0 200.0)"/>
 
-<path d="M410.0 200.0 l0,-100.0 A 100.0 100.0 0 0 1 496.0 149.0 Z" fill="green" stroke="black" transform="rotate(154.02061855670104 410.0 200.0)"/>
+<path d="M410.0 200.0 l0,-100.0 A 100.0 100.0 0 0 1 493.0 144.0 Z" fill="green" stroke="black" transform="rotate(180.0 410.0 200.0)"/>
 
-<path d="M410.0 200.0 l0,-100.0 A 100.0 100.0 0 0 1 482.0 131.0 Z" fill="yellow" stroke="black" transform="rotate(213.40206185567013 410.0 200.0)"/>
+<path d="M410.0 200.0 l0,-100.0 A 100.0 100.0 0 0 1 510.0 200.0 Z" fill="yellow" stroke="black" transform="rotate(236.25 410.0 200.0)"/>
 
-<path d="M410.0 200.0 l0,-100.0 A 100.0 100.0 0 0 1 508.0 218.0 Z" fill="pink" stroke="black" transform="rotate(259.79381443298973 410.0 200.0)"/>
+<path d="M410.0 200.0 l0,-100.0 A 100.0 100.0 0 0 1 466.0 117.0 Z" fill="pink" stroke="black" transform="rotate(326.25 410.0 200.0)"/>
 
 
-<text x="400.0" y="400.0" font-size="15.0" text-anchor="middle" fill="none" stroke="black">Arts décoratifs</text>
-<text x="500.0" y="400.0" font-size="15.0" text-anchor="middle" fill="none" stroke="black">Archéologie</text>
-<text x="600.0" y="400.0" font-size="15.0" text-anchor="middle" fill="none" stroke="black">Art moderne et contemporain</text>
-<text x="700.0" y="400.0" font-size="15.0" text-anchor="middle" fill="none" stroke="black">Photographie</text>
-<text x="800.0" y="400.0" font-size="15.0" text-anchor="middle" fill="none" stroke="black">Beaux-arts</text>
-<rect x="340.0" y="390.0" width="20.0" height="10.0" fill="red" stroke="black" />
-<rect x="440.0" y="390.0" width="20.0" height="10.0" fill="blue" stroke="black" />
-<rect x="540.0" y="390.0" width="20.0" height="10.0" fill="green" stroke="black" />
-<rect x="640.0" y="390.0" width="20.0" height="10.0" fill="yellow" stroke="black" />
-<rect x="740.0" y="390.0" width="20.0" height="10.0" fill="pink" stroke="black" />
-<text x="410.0" y="320.0" font-size="15.0" text-anchor="middle" fill="none" stroke="black">sur 194.0</text>
+<text x="425.0" y="400.0" font-size="15.0" text-anchor="middle" fill="none" stroke="black">Histoire</text>
+<text x="525.0" y="400.0" font-size="15.0" text-anchor="middle" fill="none" stroke="black">Technique et industrie</text>
+<text x="625.0" y="400.0" font-size="15.0" text-anchor="middle" fill="none" stroke="black">Arts décoratifs</text>
+<text x="725.0" y="400.0" font-size="15.0" text-anchor="middle" fill="none" stroke="black">Archéologie</text>
+<text x="825.0" y="400.0" font-size="15.0" text-anchor="middle" fill="none" stroke="black">Art moderne et contemporain</text>
+<rect x="415.0" y="360.0" width="20.0" height="10.0" fill="red" stroke="black" />
+<rect x="515.0" y="360.0" width="20.0" height="10.0" fill="blue" stroke="black" />
+<rect x="615.0" y="360.0" width="20.0" height="10.0" fill="green" stroke="black" />
+<rect x="715.0" y="360.0" width="20.0" height="10.0" fill="yellow" stroke="black" />
+<rect x="815.0" y="360.0" width="20.0" height="10.0" fill="pink" stroke="black" />
+<text x="410.0" y="320.0" font-size="15.0" text-anchor="middle" fill="none" stroke="black">sur 64.0</text>
 <text x="410.0" y="70.0" font-size="30.0" text-anchor="middle" fill="none" stroke="black">Repartition du nombre des musées correspondant au domaine séléctionner par rapport a le Zone géographique choisi</text>
 
 </svg>
