@@ -43,7 +43,7 @@ public class Rapport {
 
         }
 
-        String svgPath = "svg/quoiquoibeh.svg";
+        String svgPath = "svg/diagramme.svg";
         if (Files.exists(Paths.get(svgPath))) {
             String svgContent = Files.readString(Paths.get(svgPath));
             writer.write("<h2>Diagramme SVG</h2>\n");

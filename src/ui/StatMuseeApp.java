@@ -325,7 +325,7 @@ public class StatMuseeApp extends JFrame {
 
         // Ici, on suppose que diagramme générera le SVG sous forme de chaîne
         String svgContent = diagramme.enSVG();
-        App.svgView(svgContent, "quoiquoibeh");
+        App.svgView(svgContent, "diagramme");
 
         // Crée un JLabel avec l'SVG et l'ajoute à un panneau
         JLabel label = new JLabel("<html>" + svgContent + "</html>");

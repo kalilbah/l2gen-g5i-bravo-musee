@@ -4119,3 +4119,94 @@ GRAVE: A severe compiler error occurred, full details of the error can be found 
 2025.05.09 10:50:19 INFO  no build target found for /private/student/t/rt/algilbert/L2/GEN/L2Gen/l2gen-g5i-bravo-musee/src/ui/generateurDiagramme.java. Using presentation compiler with project's scala-library version: 3.3.3
 mai 09, 2025 10:50:20 AM scala.meta.internal.pc.CompilerAccess handleError
 GRAVE: A severe compiler error occurred, full details of the error can be found in the error report /private/student/t/rt/algilbert/L2/GEN/L2Gen/l2gen-g5i-bravo-musee/.metals/.reports/metals-full/2025-05-09/r_compiler-error_10-50-20-012.md
+2025.05.09 11:15:40 INFO  no build target found for /private/student/t/rt/algilbert/L2/GEN/L2Gen/l2gen-g5i-bravo-musee/src/ui/StatMuseeApp.java. Using presentation compiler with project's scala-library version: 3.3.3
+mai 09, 2025 11:15:40 AM scala.meta.internal.pc.CompilerAccess handleError
+GRAVE: A severe compiler error occurred, full details of the error can be found in the error report /private/student/t/rt/algilbert/L2/GEN/L2Gen/l2gen-g5i-bravo-musee/.metals/.reports/metals-full/2025-05-09/r_compiler-error_11-15-40-711.md
+mai 09, 2025 11:15:43 AM org.eclipse.lsp4j.jsonrpc.RemoteEndpoint handleCancellation
+AVERTISSEMENT: Unmatched cancel notification for request id 6187
+2025.05.09 11:15:43 INFO  no build target found for /private/student/t/rt/algilbert/L2/GEN/L2Gen/l2gen-g5i-bravo-musee/src/ui/generateurDiagramme.java. Using presentation compiler with project's scala-library version: 3.3.3
+mai 09, 2025 11:15:43 AM scala.meta.internal.pc.CompilerAccess handleError
+GRAVE: A severe compiler error occurred, full details of the error can be found in the error report /private/student/t/rt/algilbert/L2/GEN/L2Gen/l2gen-g5i-bravo-musee/.metals/.reports/metals-full/2025-05-09/r_compiler-error_11-15-43-450.md
+2025.05.09 11:15:48 INFO  no build target found for /private/student/t/rt/algilbert/L2/GEN/L2Gen/l2gen-g5i-bravo-musee/src/musee/ensembleMusees.java. Using presentation compiler with project's scala-library version: 3.3.3
+mai 09, 2025 11:15:48 AM scala.meta.internal.pc.CompilerAccess handleError
+GRAVE: A severe compiler error occurred, full details of the error can be found in the error report /private/student/t/rt/algilbert/L2/GEN/L2Gen/l2gen-g5i-bravo-musee/.metals/.reports/metals-full/2025-05-09/r_compiler-error_11-15-48-963.md
+2025.05.09 11:15:54 INFO  no build target found for /private/student/t/rt/algilbert/L2/GEN/L2Gen/l2gen-g5i-bravo-musee/src/musee/ensembleMusees.java. Using presentation compiler with project's scala-library version: 3.3.3
+mai 09, 2025 11:15:54 AM scala.meta.internal.pc.CompilerAccess handleError
+GRAVE: A severe compiler error occurred, full details of the error can be found in the error report /private/student/t/rt/algilbert/L2/GEN/L2Gen/l2gen-g5i-bravo-musee/.metals/.reports/metals-full/2025-05-09/r_compiler-error_11-15-54-249.md
+2025.05.09 11:16:01 INFO  no build target found for /private/student/t/rt/algilbert/L2/GEN/L2Gen/l2gen-g5i-bravo-musee/src/musee/ensembleMusees.java. Using presentation compiler with project's scala-library version: 3.3.3
+2025.05.09 11:16:01 INFO  no build target found for /private/student/t/rt/algilbert/L2/GEN/L2Gen/l2gen-g5i-bravo-musee/src/musee/Musee.java. Using presentation compiler with project's scala-library version: 3.3.3
+mai 09, 2025 11:16:01 AM scala.meta.internal.pc.CompilerAccess handleError
+GRAVE: A severe compiler error occurred, full details of the error can be found in the error report /private/student/t/rt/algilbert/L2/GEN/L2Gen/l2gen-g5i-bravo-musee/.metals/.reports/metals-full/2025-05-09/r_compiler-error_11-16-01-663.md
+mai 09, 2025 11:16:03 AM org.eclipse.lsp4j.jsonrpc.RemoteEndpoint handleCancellation
+AVERTISSEMENT: Unmatched cancel notification for request id 6298
+2025.05.09 11:16:04 INFO  no build target found for /private/student/t/rt/algilbert/L2/GEN/L2Gen/l2gen-g5i-bravo-musee/src/ui/generateurDiagramme.java. Using presentation compiler with project's scala-library version: 3.3.3
+mai 09, 2025 11:16:04 AM scala.meta.internal.pc.CompilerAccess handleError
+GRAVE: A severe compiler error occurred, full details of the error can be found in the error report /private/student/t/rt/algilbert/L2/GEN/L2Gen/l2gen-g5i-bravo-musee/.metals/.reports/metals-full/2025-05-09/r_compiler-error_11-16-04-136.md
+2025.05.09 11:16:05 INFO  no build target found for /private/student/t/rt/algilbert/L2/GEN/L2Gen/l2gen-g5i-bravo-musee/src/ui/StatMuseeApp.java. Using presentation compiler with project's scala-library version: 3.3.3
+mai 09, 2025 11:16:05 AM scala.meta.internal.pc.CompilerAccess handleError
+GRAVE: A severe compiler error occurred, full details of the error can be found in the error report /private/student/t/rt/algilbert/L2/GEN/L2Gen/l2gen-g5i-bravo-musee/.metals/.reports/metals-full/2025-05-09/r_compiler-error_11-16-05-253.md
+2025.05.09 11:16:25 INFO  no build target found for /private/student/t/rt/algilbert/L2/GEN/L2Gen/l2gen-g5i-bravo-musee/src/ui/StatMuseeApp.java. Using presentation compiler with project's scala-library version: 3.3.3
+2025.05.09 11:16:25 INFO  no build target found for /private/student/t/rt/algilbert/L2/GEN/L2Gen/l2gen-g5i-bravo-musee/src/ui/StatMuseeApp.java. Using presentation compiler with project's scala-library version: 3.3.3
+mai 09, 2025 11:16:26 AM scala.meta.internal.pc.CompilerAccess handleError
+GRAVE: A severe compiler error occurred, full details of the error can be found in the error report /private/student/t/rt/algilbert/L2/GEN/L2Gen/l2gen-g5i-bravo-musee/.metals/.reports/metals-full/2025-05-09/r_compiler-error_11-16-25-988.md
+2025.05.09 11:16:25 INFO  no build target found for /private/student/t/rt/algilbert/L2/GEN/L2Gen/l2gen-g5i-bravo-musee/src/ui/StatMuseeApp.java. Using presentation compiler with project's scala-library version: 3.3.3
+2025.05.09 11:16:26 INFO  no build target found for /private/student/t/rt/algilbert/L2/GEN/L2Gen/l2gen-g5i-bravo-musee/src/ui/StatMuseeApp.java. Using presentation compiler with project's scala-library version: 3.3.3
+mai 09, 2025 11:16:26 AM scala.meta.internal.pc.CompilerAccess handleError
+GRAVE: A severe compiler error occurred, full details of the error can be found in the error report /private/student/t/rt/algilbert/L2/GEN/L2Gen/l2gen-g5i-bravo-musee/.metals/.reports/metals-full/2025-05-09/r_compiler-error_11-16-26-360.md
+2025.05.09 11:16:25 INFO  no build target found for /private/student/t/rt/algilbert/L2/GEN/L2Gen/l2gen-g5i-bravo-musee/src/ui/StatMuseeApp.java. Using presentation compiler with project's scala-library version: 3.3.3
+2025.05.09 11:16:26 INFO  no build target found for /private/student/t/rt/algilbert/L2/GEN/L2Gen/l2gen-g5i-bravo-musee/src/ui/StatMuseeApp.java. Using presentation compiler with project's scala-library version: 3.3.3
+mai 09, 2025 11:16:26 AM scala.meta.internal.pc.CompilerAccess handleError
+GRAVE: A severe compiler error occurred, full details of the error can be found in the error report /private/student/t/rt/algilbert/L2/GEN/L2Gen/l2gen-g5i-bravo-musee/.metals/.reports/metals-full/2025-05-09/r_compiler-error_11-16-26-677.md
+2025.05.09 11:16:27 INFO  no build target found for /private/student/t/rt/algilbert/L2/GEN/L2Gen/l2gen-g5i-bravo-musee/src/ui/StatMuseeApp.java. Using presentation compiler with project's scala-library version: 3.3.3
+2025.05.09 11:16:26 INFO  no build target found for /private/student/t/rt/algilbert/L2/GEN/L2Gen/l2gen-g5i-bravo-musee/src/ui/StatMuseeApp.java. Using presentation compiler with project's scala-library version: 3.3.3
+mai 09, 2025 11:16:27 AM scala.meta.internal.pc.CompilerAccess handleError
+GRAVE: A severe compiler error occurred, full details of the error can be found in the error report /private/student/t/rt/algilbert/L2/GEN/L2Gen/l2gen-g5i-bravo-musee/.metals/.reports/metals-full/2025-05-09/r_compiler-error_11-16-27-123.md
+2025.05.09 11:16:30 INFO  no build target found for /private/student/t/rt/algilbert/L2/GEN/L2Gen/l2gen-g5i-bravo-musee/src/musee/Musee.java. Using presentation compiler with project's scala-library version: 3.3.3
+2025.05.09 11:16:30 INFO  no build target found for /private/student/t/rt/algilbert/L2/GEN/L2Gen/l2gen-g5i-bravo-musee/src/musee/Rapport.java. Using presentation compiler with project's scala-library version: 3.3.3
+mai 09, 2025 11:16:30 AM scala.meta.internal.pc.CompilerAccess handleError
+GRAVE: A severe compiler error occurred, full details of the error can be found in the error report /private/student/t/rt/algilbert/L2/GEN/L2Gen/l2gen-g5i-bravo-musee/.metals/.reports/metals-full/2025-05-09/r_compiler-error_11-16-30-384.md
+2025.05.09 11:16:30 INFO  no build target found for /private/student/t/rt/algilbert/L2/GEN/L2Gen/l2gen-g5i-bravo-musee/src/musee/Rapport.java. Using presentation compiler with project's scala-library version: 3.3.3
+mai 09, 2025 11:16:30 AM scala.meta.internal.pc.CompilerAccess handleError
+GRAVE: A severe compiler error occurred, full details of the error can be found in the error report /private/student/t/rt/algilbert/L2/GEN/L2Gen/l2gen-g5i-bravo-musee/.metals/.reports/metals-full/2025-05-09/r_compiler-error_11-16-30-969.md
+2025.05.09 11:16:32 INFO  no build target found for /private/student/t/rt/algilbert/L2/GEN/L2Gen/l2gen-g5i-bravo-musee/src/musee/Rapport.java. Using presentation compiler with project's scala-library version: 3.3.3
+mai 09, 2025 11:16:32 AM scala.meta.internal.pc.CompilerAccess handleError
+GRAVE: A severe compiler error occurred, full details of the error can be found in the error report /private/student/t/rt/algilbert/L2/GEN/L2Gen/l2gen-g5i-bravo-musee/.metals/.reports/metals-full/2025-05-09/r_compiler-error_11-16-32-302.md
+2025.05.09 11:16:32 INFO  no build target found for /private/student/t/rt/algilbert/L2/GEN/L2Gen/l2gen-g5i-bravo-musee/src/musee/Rapport.java. Using presentation compiler with project's scala-library version: 3.3.3
+mai 09, 2025 11:16:32 AM scala.meta.internal.pc.CompilerAccess handleError
+GRAVE: A severe compiler error occurred, full details of the error can be found in the error report /private/student/t/rt/algilbert/L2/GEN/L2Gen/l2gen-g5i-bravo-musee/.metals/.reports/metals-full/2025-05-09/r_compiler-error_11-16-32-963.md
+2025.05.09 11:16:32 INFO  no build target found for /private/student/t/rt/algilbert/L2/GEN/L2Gen/l2gen-g5i-bravo-musee/src/musee/Rapport.java. Using presentation compiler with project's scala-library version: 3.3.3
+mai 09, 2025 11:16:33 AM scala.meta.internal.pc.CompilerAccess handleError
+GRAVE: A severe compiler error occurred, full details of the error can be found in the error report /private/student/t/rt/algilbert/L2/GEN/L2Gen/l2gen-g5i-bravo-musee/.metals/.reports/metals-full/2025-05-09/r_compiler-error_11-16-33-245.md
+2025.05.09 11:16:36 INFO  no build target found for /private/student/t/rt/algilbert/L2/GEN/L2Gen/l2gen-g5i-bravo-musee/src/musee/Rapport.java. Using presentation compiler with project's scala-library version: 3.3.3
+2025.05.09 11:16:36 INFO  no build target found for /private/student/t/rt/algilbert/L2/GEN/L2Gen/l2gen-g5i-bravo-musee/src/musee/Rapport.java. Using presentation compiler with project's scala-library version: 3.3.3
+mai 09, 2025 11:16:36 AM scala.meta.internal.pc.CompilerAccess handleError
+GRAVE: A severe compiler error occurred, full details of the error can be found in the error report /private/student/t/rt/algilbert/L2/GEN/L2Gen/l2gen-g5i-bravo-musee/.metals/.reports/metals-full/2025-05-09/r_compiler-error_11-16-36-244.md
+2025.05.09 11:16:36 INFO  no build target found for /private/student/t/rt/algilbert/L2/GEN/L2Gen/l2gen-g5i-bravo-musee/src/musee/Rapport.java. Using presentation compiler with project's scala-library version: 3.3.3
+2025.05.09 11:16:37 INFO  no build target found for /private/student/t/rt/algilbert/L2/GEN/L2Gen/l2gen-g5i-bravo-musee/src/musee/Rapport.java. Using presentation compiler with project's scala-library version: 3.3.3
+mai 09, 2025 11:16:37 AM scala.meta.internal.pc.CompilerAccess handleError
+GRAVE: A severe compiler error occurred, full details of the error can be found in the error report /private/student/t/rt/algilbert/L2/GEN/L2Gen/l2gen-g5i-bravo-musee/.metals/.reports/metals-full/2025-05-09/r_compiler-error_11-16-37-220.md
+2025.05.09 11:16:37 INFO  no build target found for /private/student/t/rt/algilbert/L2/GEN/L2Gen/l2gen-g5i-bravo-musee/src/musee/Rapport.java. Using presentation compiler with project's scala-library version: 3.3.3
+2025.05.09 11:16:37 INFO  no build target found for /private/student/t/rt/algilbert/L2/GEN/L2Gen/l2gen-g5i-bravo-musee/src/musee/Rapport.java. Using presentation compiler with project's scala-library version: 3.3.3
+mai 09, 2025 11:16:37 AM scala.meta.internal.pc.CompilerAccess handleError
+GRAVE: A severe compiler error occurred, full details of the error can be found in the error report /private/student/t/rt/algilbert/L2/GEN/L2Gen/l2gen-g5i-bravo-musee/.metals/.reports/metals-full/2025-05-09/r_compiler-error_11-16-37-525.md
+2025.05.09 11:16:37 INFO  no build target found for /private/student/t/rt/algilbert/L2/GEN/L2Gen/l2gen-g5i-bravo-musee/src/musee/Rapport.java. Using presentation compiler with project's scala-library version: 3.3.3
+2025.05.09 11:16:37 INFO  no build target found for /private/student/t/rt/algilbert/L2/GEN/L2Gen/l2gen-g5i-bravo-musee/src/musee/Rapport.java. Using presentation compiler with project's scala-library version: 3.3.3
+mai 09, 2025 11:16:37 AM scala.meta.internal.pc.CompilerAccess handleError
+GRAVE: A severe compiler error occurred, full details of the error can be found in the error report /private/student/t/rt/algilbert/L2/GEN/L2Gen/l2gen-g5i-bravo-musee/.metals/.reports/metals-full/2025-05-09/r_compiler-error_11-16-37-915.md
+2025.05.09 11:16:41 INFO  no build target found for /private/student/t/rt/algilbert/L2/GEN/L2Gen/l2gen-g5i-bravo-musee/src/musee/Rapport.java. Using presentation compiler with project's scala-library version: 3.3.3
+2025.05.09 11:16:41 WARN  no build target for: /private/student/t/rt/algilbert/L2/GEN/L2Gen/l2gen-g5i-bravo-musee/src/musee/Rapport.java
+2025.05.09 11:16:41 INFO  no build target found for /private/student/t/rt/algilbert/L2/GEN/L2Gen/l2gen-g5i-bravo-musee/src/musee/Rapport.java. Using presentation compiler with project's scala-library version: 3.3.3
+mai 09, 2025 11:16:41 AM scala.meta.internal.pc.CompilerAccess handleError
+GRAVE: A severe compiler error occurred, full details of the error can be found in the error report /private/student/t/rt/algilbert/L2/GEN/L2Gen/l2gen-g5i-bravo-musee/.metals/.reports/metals-full/2025-05-09/r_compiler-error_11-16-41-778.md
+mai 09, 2025 11:16:41 AM scala.meta.internal.pc.CompilerAccess handleError
+GRAVE: A severe compiler error occurred, full details of the error can be found in the error report /private/student/t/rt/algilbert/L2/GEN/L2Gen/l2gen-g5i-bravo-musee/.metals/.reports/metals-full/2025-05-09/r_compiler-error_11-16-41-813.md
+2025.05.09 11:16:42 INFO  no build target found for /private/student/t/rt/algilbert/L2/GEN/L2Gen/l2gen-g5i-bravo-musee/src/ui/StatMuseeApp.java. Using presentation compiler with project's scala-library version: 3.3.3
+mai 09, 2025 11:16:42 AM scala.meta.internal.pc.CompilerAccess handleError
+GRAVE: A severe compiler error occurred, full details of the error can be found in the error report /private/student/t/rt/algilbert/L2/GEN/L2Gen/l2gen-g5i-bravo-musee/.metals/.reports/metals-full/2025-05-09/r_compiler-error_11-16-42-747.md
+2025.05.09 11:16:42 WARN  no build target for: /private/student/t/rt/algilbert/L2/GEN/L2Gen/l2gen-g5i-bravo-musee/src/ui/StatMuseeApp.java
+2025.05.09 11:16:42 INFO  no build target found for /private/student/t/rt/algilbert/L2/GEN/L2Gen/l2gen-g5i-bravo-musee/src/ui/StatMuseeApp.java. Using presentation compiler with project's scala-library version: 3.3.3
+mai 09, 2025 11:16:43 AM scala.meta.internal.pc.CompilerAccess handleError
+GRAVE: A severe compiler error occurred, full details of the error can be found in the error report /private/student/t/rt/algilbert/L2/GEN/L2Gen/l2gen-g5i-bravo-musee/.metals/.reports/metals-full/2025-05-09/r_compiler-error_11-16-43-044.md
+2025.05.09 11:17:18 INFO  no build target found for /private/student/t/rt/algilbert/L2/GEN/L2Gen/l2gen-g5i-bravo-musee/src/ui/StatMuseeApp.java. Using presentation compiler with project's scala-library version: 3.3.3
+mai 09, 2025 11:17:18 AM scala.meta.internal.pc.CompilerAccess handleError
+GRAVE: A severe compiler error occurred, full details of the error can be found in the error report /private/student/t/rt/algilbert/L2/GEN/L2Gen/l2gen-g5i-bravo-musee/.metals/.reports/metals-full/2025-05-09/r_compiler-error_11-17-18-197.md
