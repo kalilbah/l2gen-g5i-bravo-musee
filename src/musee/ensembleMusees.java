@@ -218,6 +218,31 @@ public class ensembleMusees {
             this.map.put(nom, autresAttributs);
         }
     }
+
+    public List<Musee> getMuseesParDomaines(List<String> domainesSelectionnes, List<String> zonesSelectionnees) {
+        return musees.stream()
+            .filter(m -> {
+                List<String> domainesMusee = m.getDomaineThematique();
+                String region = m.getRegion();
+                String departement = m.getDepartement();
+    
+                boolean correspondZone = zonesSelectionnees.contains(region) || zonesSelectionnees.contains(departement);
+                if (!correspondZone) return false;
+    
+                if (domainesMusee == null) return false;
+    
+                return domainesMusee.stream()
+                    .map(String::toLowerCase)
+                    .anyMatch(d -> domainesSelectionnes.stream()
+                        .map(String::toLowerCase)
+                        .anyMatch(d::contains));
+            })
+            .collect(Collectors.toList());
+    }
+    
+    
+    
+
     /**
     public Integer filtreTestExample(){
         return getMusees().stream()

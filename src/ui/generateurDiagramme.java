@@ -38,18 +38,16 @@ public class generateurDiagramme {
     }
 
     /**
-     * Méthode statique principale qui construit un diagramme en fonction des
-     * paramètres spécifiés.
-     *
-     * @param type     le type de diagramme souhaité (camembert, colonnes, barres)
-     * @param titre    le titre du diagramme
-     * @param legendes la liste des domaines thématiques à représenter
-     * @param zones    la liste des zones (régions ou départements) à prendre en
-     *                 compte
-     * @param musees   l’instance contenant les musées
-     * @param options  les options supplémentaires de configuration du diagramme
-     * @return l’instance du diagramme généré implémentant {@code IDataVisualiseur}
-     * @throws IllegalArgumentException si le type de diagramme est inconnu
+     * Génère un diagramme en fonction du type sélectionné
+     * 
+     * @param type     type du diagramme
+     * @param titre    donne un titre au diagramme
+     * @param legendes ajoute des légendes au diagramme
+     * @param zones    zones sélectionnées par l'utilisateur
+     * @param musees   tous les musées enregistrés
+     * @param options  options du diagramme
+     * 
+     * @return un diagramme correspondant aux recherches de l'utilisateur
      */
     public static IDataVisualiseur construireDiagramme(
             String type,
@@ -112,6 +110,8 @@ public class generateurDiagramme {
             somme += i;
         }
         String s = String.valueOf(somme);
+        // Ajout d'une seule série au diagramme
+        diagramme.ajouterDonnees("sur " + s, valeurs);
 
         diagramme.ajouterDonnees("sur " + s, valeurs);
 
@@ -155,4 +155,5 @@ public class generateurDiagramme {
                 .collect(Collectors.toList())
                 .size();
     }
+
 }

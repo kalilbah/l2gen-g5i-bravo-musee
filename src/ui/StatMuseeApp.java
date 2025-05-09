@@ -9,6 +9,7 @@ import java.util.List;
 import java.util.ArrayList;
 
 import musee.Musee;
+import musee.Rapport;
 import musee.ensembleMusees;
 
 /**
@@ -392,6 +393,7 @@ public class StatMuseeApp extends JFrame {
 
         buttonPanel.add(buttonRapport);
         buttonPanel.add(buttonResultat);
+        buttonRapport.addActionListener(e -> genererRapport());
 
         return buttonPanel;
     }
@@ -432,4 +434,41 @@ public class StatMuseeApp extends JFrame {
         JOptionPane.showMessageDialog(this, "Sélections réinitialisées.", "Réinitialisation",
                 JOptionPane.INFORMATION_MESSAGE);
     }
+
+    private void genererRapport() {
+    try {
+        List<String> domaines = getSelectedDomaines();
+        if (domaines.isEmpty()) {
+            JOptionPane.showMessageDialog(this,
+                    "Veuillez sélectionner au moins un domaine thématique.",
+                    "Erreur", JOptionPane.WARNING_MESSAGE);
+            return;
+        }
+
+        // Filtrage des musées
+        List<String> zones = getSelectedItems();
+        List<Musee> museesFiltres = musees.getMuseesParDomaines(domaines, zones);
+
+
+        // Création d'une nouvelle instance ensembleMusees à partir des musées filtrés
+        ensembleMusees museesPourRapport = new ensembleMusees(museesFiltres);
+
+        // Chemin de sortie du rapport
+        String chemin = "rapport_musees.html";
+
+        // Génération du rapport
+        Rapport.rapportAge(museesPourRapport, chemin);
+
+        JOptionPane.showMessageDialog(this,
+                "Rapport généré avec succès : " + chemin,
+                "Succès", JOptionPane.INFORMATION_MESSAGE);
+
+    } catch (Exception ex) {
+        JOptionPane.showMessageDialog(this,
+                "Erreur lors de la génération du rapport : " + ex.getMessage(),
+                "Erreur", JOptionPane.ERROR_MESSAGE);
+        ex.printStackTrace();
+    }
+}
+
 }
