@@ -295,7 +295,9 @@ public class StatMuseeApp extends JFrame {
         }
 
         // Filtrage des musées
-        List<Musee> museesFiltres = musees.getMuseesParDomaines(domaines);
+        List<String> zones = getSelectedItems();
+        List<Musee> museesFiltres = musees.getMuseesParDomaines(domaines, zones);
+
 
         // Création d'une nouvelle instance ensembleMusees à partir des musées filtrés
         ensembleMusees museesPourRapport = new ensembleMusees(museesFiltres);

@@ -219,11 +219,18 @@ public class ensembleMusees {
         }
     }
 
-    public List<Musee> getMuseesParDomaines(List<String> domainesSelectionnes) {
+    public List<Musee> getMuseesParDomaines(List<String> domainesSelectionnes, List<String> zonesSelectionnees) {
         return musees.stream()
             .filter(m -> {
                 List<String> domainesMusee = m.getDomaineThematique();
+                String region = m.getRegion();
+                String departement = m.getDepartement();
+    
+                boolean correspondZone = zonesSelectionnees.contains(region) || zonesSelectionnees.contains(departement);
+                if (!correspondZone) return false;
+    
                 if (domainesMusee == null) return false;
+    
                 return domainesMusee.stream()
                     .map(String::toLowerCase)
                     .anyMatch(d -> domainesSelectionnes.stream()
@@ -232,6 +239,7 @@ public class ensembleMusees {
             })
             .collect(Collectors.toList());
     }
+    
     
     
 
