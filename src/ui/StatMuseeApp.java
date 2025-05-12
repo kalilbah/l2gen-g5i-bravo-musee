@@ -288,7 +288,7 @@ public class StatMuseeApp extends JFrame {
             // Génération du diagramme
             IDataVisualiseur diagramme = generateurDiagramme.construireDiagramme(
                     diagramType,
-                    "Repartition correspondant au domaine séléctionner par rapport a le Zone géographique",
+                    "Domaine Séléctionner par zone",
                     domaines,
                     zones,
                     musees // Assurer que l'instance musees est bien transmise
