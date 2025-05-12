@@ -61,6 +61,8 @@ public class StatMuseeApp extends JFrame {
      * disponibles.
      */
     private List<JCheckBox> domaineCheckBoxes = new ArrayList<>();
+    
+    private JPanel resultPanel;
 
     /**
      * Constructeur principal de l'interface graphique {@code StatMuseeApp}.
@@ -89,6 +91,10 @@ public class StatMuseeApp extends JFrame {
         add(createCriterPanel(), BorderLayout.WEST);
         add(createStatsPanel(), BorderLayout.EAST);
         add(createResultPanel(), BorderLayout.CENTER);
+
+        // Panneau de résultats
+        resultPanel = createResultPanel();
+        add(resultPanel, BorderLayout.CENTER);
 
         // Panneau reinitialisation
         JPanel southPanel = new JPanel(new BorderLayout());
@@ -295,11 +301,11 @@ public class StatMuseeApp extends JFrame {
             );
 
             // Remplacer le panneau de résultats
-            getContentPane().remove(3); // Supprimer l'ancien panneau de résultats
-            JPanel resultPanel = createSvgPanel(diagramme);
-            add(resultPanel, BorderLayout.CENTER);
-            revalidate();
-            repaint();
+            resultPanel.removeAll();
+            JPanel diagramJPanel = createSvgPanel(diagramme);
+            resultPanel.add(diagramJPanel, BorderLayout.CENTER);
+            resultPanel.revalidate();
+            resultPanel.repaint();
         } catch (Exception e) {
             JOptionPane.showMessageDialog(this,
                     "Une erreur est survenue lors de la génération du diagramme : " + e.getMessage(),
@@ -336,7 +342,7 @@ public class StatMuseeApp extends JFrame {
 
         // Ici, on suppose que diagramme générera le SVG sous forme de chaîne
         String svgContent = diagramme.enSVG();
-        App.svgView(svgContent, "diagramme");
+        //App.svgView(svgContent, "diagramme");
         
         if(!svgContent.trim().startsWith("<svg")) {
             svgContent = "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"800\" height=\"600\">" +
@@ -458,10 +464,18 @@ public class StatMuseeApp extends JFrame {
             checkBox.setSelected(false);
         }
         regionOrDeptComboBox.setSelectedIndex(0);
+
+        // Réinitialise le panneau de zones
         checkBoxPanel.removeAll();
         checkBoxScrollPane.setVisible(false);
         checkBoxPanel.revalidate();
         checkBoxPanel.repaint();
+
+        // Réinitialise le panneau de résultats
+        resultPanel.removeAll();
+        resultPanel.revalidate();
+        resultPanel.repaint();
+
         JOptionPane.showMessageDialog(this, "Sélections réinitialisées.", "Réinitialisation",
                 JOptionPane.INFORMATION_MESSAGE);
     }

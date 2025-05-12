@@ -33,6 +33,6 @@ public class App {
         ensembleMusees musees = new ensembleMusees("src/ressources/json/musees-de-france-base-museofile.json");
 
         // Lance l'interface graphique sur le thread de l'interface Swing
-        SwingUtilities.invokeLater(() -> new StatMuseeApp("Repartition du nombre des musées correspondant au domaine séléctionner par rapport a le Zone géographique choisi", musees));
+        SwingUtilities.invokeLater(() -> new StatMuseeApp("Repartition du nombre des musées correspondant au domaine séléctionner par rapport a la Zone géographique choisi", musees));
     }
 }
