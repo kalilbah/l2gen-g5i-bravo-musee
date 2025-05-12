@@ -1,24 +1,14 @@
 package ui;
 
-import java.util.HashMap;
 import java.util.List;
-import java.io.ByteArrayInputStream;
-import java.io.ByteArrayOutputStream;
 import java.util.ArrayList;
-import java.util.Map;
-import fr.univrennes.istic.l2gen.geometrie.*;
 import fr.univrennes.istic.l2gen.visustats.IDataVisualiseur;
 import fr.univrennes.istic.l2gen.visustats.DiagCamemberts;
 import fr.univrennes.istic.l2gen.visustats.DiagColonnes;
 import fr.univrennes.istic.l2gen.visustats.DiagBarres;
 import musee.Musee;
 import musee.ensembleMusees;
-import java.util.stream.Collectors;
 import java.util.stream.Stream;
-import java.awt.image.BufferedImage;
-import org.apache.batik.transcoder.TranscoderInput;
-import org.apache.batik.transcoder.TranscoderOutput;
-import org.apache.batik.transcoder.image.PNGTranscoder;
 
 /**
  * La classe {@code generateurDiagramme} permet de construire différents types
@@ -143,13 +133,19 @@ public class generateurDiagramme {
     private int calculerNombreMusees(String zone, String domaine) {
         boolean estDepartement = musees.getDepartements().contains(zone);
         Stream<Musee> fluxMusees = musees.getMusees().stream();
-    
-        if (estDepartement) {
+        if (zone=="France"){ // on renvoie tout les musée trier par domaine thématique
+            return (int) fluxMusees
+                .filter(m -> m.getDomaineThematique() != null &&
+                             m.getDomaineThematique().contains(domaine))
+                .count();
+        }
+        if (estDepartement) { // On trie par département
             fluxMusees = fluxMusees.filter(m -> m.getDepartement().equals(zone));
-        } else {
+        }
+        else { // On trie par région
             fluxMusees = fluxMusees.filter(m -> m.getRegion().equals(zone));
         }
-        return (int) fluxMusees
+        return (int) fluxMusees // On renvoie le nombre de musée
                 .filter(m -> m.getDomaineThematique() != null &&
                              m.getDomaineThematique().contains(domaine))
                 .count();
