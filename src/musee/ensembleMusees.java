@@ -143,8 +143,7 @@ public class ensembleMusees {
      * @return un objet {@code Musees} avec le musée correspondant
      */
     public Musee getMuseesById(String id) {
-        Musee musee = new Musee();
-        return new Musee(); // À compléter
+        return new Musee();
     }
 
     /**
@@ -219,6 +218,18 @@ public class ensembleMusees {
         }
     }
 
+    /**
+     * Retourne la liste des musées dont les domaines thématiques et la zone (région ou département)
+     * correspondent à ceux sélectionnés par l'utilisateur.
+     *
+     * Un musée est retenu s'il appartient à l'une des zones sélectionnées (région ou département),
+     * et si au moins un de ses domaines thématiques contient un des domaines sélectionnés
+     * (la comparaison se fait en ignorant la casse).
+     *
+     * @param domainesSelectionnes la liste des domaines thématiques sélectionnés (ex. : "Art", "Histoire")
+     * @param zonesSelectionnees la liste des zones sélectionnées (régions ou départements)
+     * @return la liste des musées correspondant aux critères
+     */
     public List<Musee> getMuseesParDomaines(List<String> domainesSelectionnes, List<String> zonesSelectionnees) {
         return musees.stream()
             .filter(m -> {
@@ -239,20 +250,4 @@ public class ensembleMusees {
             })
             .collect(Collectors.toList());
     }
-    
-    
-    
-
-    /**
-    public Integer filtreTestExample(){
-        return getMusees().stream()
-                .filter(muse -> muse.getDepartement()=="quelquechose  " || muse.getDepartement()=="jsp") // les conditions
-                .collect(Collectors.toList()).size();// compter le nombre d'occurence
-
-    }
-
-    public Object getIdentifiant() {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'getIdentifiant'");
-    }*/
 }

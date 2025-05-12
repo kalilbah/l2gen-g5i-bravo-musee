@@ -241,24 +241,36 @@ public class StatMuseeApp extends JFrame {
      * associé.
      */
     private void updateCheckBoxPanel() {
-        checkBoxPanel.removeAll();
+        checkBoxPanel.removeAll();  // Vide le panneau
+    
         String selectedOption = (String) regionOrDeptComboBox.getSelectedItem();
-        List<String> items = switch (selectedOption) {
-            case "Région" -> musees.getRegions();
-            case "Département" -> musees.getDepartements();
-            default -> null;
-        };
-
-        if (items != null) {
-            for (String item : items) {
-                JCheckBox checkBox = new JCheckBox(item);
+    
+        switch (selectedOption) {
+            case "Région" -> {
+                List<String> regions = musees.getRegions();
+                for (String region : regions) {
+                    JCheckBox checkBox = new JCheckBox(region);
+                    checkBoxPanel.add(checkBox);
+                }
+            }
+            case "Département" -> {
+                List<String> departements = musees.getDepartements();
+                for (String dept : departements) {
+                    JCheckBox checkBox = new JCheckBox(dept);
+                    checkBoxPanel.add(checkBox);
+                }
+            }
+            case "France" -> {
+                JCheckBox checkBox = new JCheckBox("France");;
+                
                 checkBoxPanel.add(checkBox);
             }
-            checkBoxScrollPane.setVisible(true);
-        } else {
-            checkBoxScrollPane.setVisible(false);
+            default -> {
+                // Rien à faire
+            }
         }
-
+    
+        checkBoxScrollPane.setVisible(true);
         checkBoxPanel.revalidate();
         checkBoxPanel.repaint();
     }
@@ -317,20 +329,6 @@ public class StatMuseeApp extends JFrame {
      * @return un {@code JPanel} affichant visuellement le SVG dans l'interface
      *         graphique
      */
-    // private JPanel createSvgPanel(IDataVisualiseur diagramme) {
-    //     JPanel svgPanel = new JPanel();
-
-    //     // Ici, on suppose que diagramme générera le SVG sous forme de chaîne
-    //     String svgContent = diagramme.enSVG();
-    //     App.svgView(svgContent, "quoiquoibeh");
-
-    //     // Crée un JLabel avec l'SVG et l'ajoute à un panneau
-    //     JLabel label = new JLabel("<html>" + svgContent + "</html>");
-    //     svgPanel.add(label);
-
-    //     return svgPanel;
-    // }
-
     private JPanel createSvgPanel(IDataVisualiseur diagramme) {
         JPanel svgPanel = new JPanel(new BorderLayout());
 
@@ -356,12 +354,6 @@ public class StatMuseeApp extends JFrame {
             JLabel errorLabel = new JLabel("Erreur lors de la conversion du diagramme en image.");
             svgPanel.add(errorLabel, BorderLayout.CENTER);
         }
-
-
-        // // Crée un JLabel avec l'SVG et l'ajoute à un panneau
-        // JLabel label = new JLabel("<html>" + svgContent + "</html>");
-        // svgPanel.add(label);
-
         return svgPanel;
     }
 
@@ -502,7 +494,14 @@ public class StatMuseeApp extends JFrame {
     }
 }
 
-
+/**
+ * Convertit un contenu SVG sous forme de chaîne de caractères en une image PNG.
+ * Cette méthode utilise un transcodeur pour convertir le contenu SVG en un flux binaire
+ * et le retourne sous forme d'objet `BufferedImage`.
+ *
+ * @param contenuSvg le contenu SVG sous forme de chaîne de caractères
+ * @return une image `BufferedImage` correspondant au contenu SVG, ou `null` en cas d'erreur
+ */
 public static BufferedImage convertSvgToImage(String contenuSvg) {
         try {
             ByteArrayInputStream svgInputStream = new ByteArrayInputStream(contenuSvg.getBytes());
