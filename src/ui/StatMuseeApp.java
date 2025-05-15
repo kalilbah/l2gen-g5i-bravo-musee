@@ -420,11 +420,11 @@ public class StatMuseeApp extends JFrame {
     // 🔹 Panneau pour la génération du rapport
     private JPanel createReportPanel() {
         JPanel buttonPanel = new JPanel(new FlowLayout(FlowLayout.CENTER));
-        JButton buttonResultat = new JButton("Générer diagramme");
+        
         JButton buttonRapport = new JButton("Générer rapport");
 
         buttonPanel.add(buttonRapport);
-        buttonPanel.add(buttonResultat);
+        
         buttonRapport.addActionListener(e -> genererRapport());
 
         return buttonPanel;
