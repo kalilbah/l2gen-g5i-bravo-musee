@@ -6,7 +6,6 @@ import org.apache.batik.transcoder.TranscoderInput;
 import org.apache.batik.transcoder.TranscoderOutput;
 import org.apache.batik.transcoder.image.PNGTranscoder;
 
-import fr.univrennes.istic.l2gen.geometrie.App;
 import fr.univrennes.istic.l2gen.visustats.IDataVisualiseur;
 
 import java.awt.*;
@@ -309,7 +308,7 @@ public class StatMuseeApp extends JFrame {
                     "Domaine Séléctionner par zone",
                     domaines,
                     zones,
-                    musees // Assurer que l'instance musees est bien transmise
+                    musees
             );
 
             // Remplacer le panneau de résultats
@@ -326,14 +325,18 @@ public class StatMuseeApp extends JFrame {
         }
     }
 
+    
     /**
-     * Crée un panneau Swing contenant le diagramme généré, affiché en HTML
-     * à partir du contenu SVG retourné par l'objet {@code IDataVisualiseur}.
+     * Crée un panneau contenant une représentation visuelle d'un diagramme SVG.
      *
-     * @param diagramme instance d'un visualiseur de données (camembert, colonnes,
-     *                  barres...)
-     * @return un {@code JPanel} affichant visuellement le SVG dans l'interface
-     *         graphique
+     * @param diagramme Une instance de {@link IDataVisualiseur} qui génère le contenu SVG du diagramme.
+     * @return Un {@link JPanel} contenant soit une image générée à partir du SVG, soit un message d'erreur
+     *         si la conversion en image échoue.
+     *
+     * <p>Le contenu SVG est d'abord récupéré via la méthode {@code enSVG()} de l'objet {@code diagramme}.
+     * Si le contenu ne commence pas par une balise <svg>, une balise SVG de base est ajoutée autour du contenu.
+     * Ensuite, le SVG est converti en une image {@link BufferedImage} pour être affiché dans un {@link JLabel}.
+     * En cas d'échec de la conversion, un message d'erreur est affiché à la place.</p>
      */
     private JPanel createSvgPanel(IDataVisualiseur diagramme) {
         JPanel svgPanel = new JPanel(new BorderLayout());
@@ -352,11 +355,11 @@ public class StatMuseeApp extends JFrame {
         BufferedImage diagramImage = convertSvgToImage(svgContent);
 
         if (diagramImage != null) {
-            // Créer un JLabel avec l'image et l'ajouter au panneau
+            // Crée un JLabel avec l'image et l'ajoute au panneau
             JLabel imageLabel = new JLabel(new ImageIcon(diagramImage));
             svgPanel.add(imageLabel, BorderLayout.CENTER);
         } else {
-            // Afficher un message d'erreur si la conversion échoue
+            // Affiche un message d'erreur si la conversion échoue
             JLabel errorLabel = new JLabel("Erreur lors de la conversion du diagramme en image.");
             svgPanel.add(errorLabel, BorderLayout.CENTER);
         }
