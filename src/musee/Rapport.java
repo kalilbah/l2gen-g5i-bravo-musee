@@ -67,9 +67,9 @@ public class Rapport {
  
          for (Musee m : musees.getMusees()) {
              String annee = m.getAnneeCreation();
-             if ( annee == null || !annee.matches("\\d{1,4}")){
-                annee = null;   
-               }
+                         if ( annee == null || !annee.matches("\\d{1,4}")){
+             annee = null;   
+            }
  
              if (annee != null) {
                  int anneeCreation = Integer.parseInt(annee);
