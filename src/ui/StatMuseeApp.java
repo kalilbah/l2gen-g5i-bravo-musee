@@ -12,6 +12,7 @@ import java.awt.*;
 import java.awt.image.BufferedImage;
 import java.io.ByteArrayInputStream;
 import java.io.ByteArrayOutputStream;
+import java.io.File;
 import java.util.List;
 import java.util.ArrayList;
 
@@ -498,6 +499,16 @@ public class StatMuseeApp extends JFrame {
 
         // Génération du rapport
         Rapport.rapportAge(museesPourRapport, chemin);
+
+        // Ouvre le rapport dans le navigateur par défaut
+        File htmlFile = new File(chemin);
+        if (Desktop.isDesktopSupported()) {
+            Desktop.getDesktop().browse(htmlFile.toURI());
+        } else {
+            JOptionPane.showMessageDialog(this,
+                    "Rapport généré, mais impossible d'ouvrir le navigateur automatiquement.",
+                    "Info", JOptionPane.INFORMATION_MESSAGE);
+        }
 
         JOptionPane.showMessageDialog(this,
                 "Rapport généré avec succès : " + chemin,
