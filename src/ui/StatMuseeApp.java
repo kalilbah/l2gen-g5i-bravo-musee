@@ -13,6 +13,9 @@ import java.awt.image.BufferedImage;
 import java.io.ByteArrayInputStream;
 import java.io.ByteArrayOutputStream;
 import java.io.File;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.nio.file.Paths;
 import java.util.List;
 import java.util.ArrayList;
 
@@ -496,7 +499,30 @@ public class StatMuseeApp extends JFrame {
 
         // Chemin de sortie du rapport
         String chemin = "rapport_musees.html";
+        // Générer le diagramme SVG
+        IDataVisualiseur diagramme = generateurDiagramme.construireDiagramme(
+            "Camembert", // ou "Barres", "Colonnes", selon votre choix
+            "Diagramme pour le rapport",
+            domaines,
+            zones,
+            museesPourRapport
+        );
+        // Convertir le diagramme en SVG
+        String svgContent = diagramme.enSVG();
+        if(!svgContent.trim().startsWith("<svg")) {
+            svgContent = "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"800\" height=\"600\">" +
+                     svgContent +
+                     "</svg>";
+        }
 
+        // S'assurer que le dossier svg/ existe
+        Path svgDir = Paths.get("svg");
+        if (!Files.exists(svgDir)) {
+            Files.createDirectories(svgDir);
+        }
+
+        // Sauvegarder le SVG dans le fichier attendu par le rapport
+        Files.writeString(Paths.get("svg/diagramme.svg"), svgContent);
         // Génération du rapport
         Rapport.rapportAge(museesPourRapport, chemin);
 
