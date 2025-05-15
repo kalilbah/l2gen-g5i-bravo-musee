@@ -23,6 +23,7 @@ Ce projet a pour objectif de développer des fonctionnalitées permettant de pr�
 
 ## Exécuter le projet
 Pour exécuter le projet, il faut exécuter le fichier App.java : /src/app/App.java
+Ou encore vous pouvez exécuter le fichier l2gen-g5i-bravo-musee.jar
 
 ## Add your files
 
