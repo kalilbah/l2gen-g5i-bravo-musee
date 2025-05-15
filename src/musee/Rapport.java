@@ -48,11 +48,8 @@ public class Rapport {
 
         String svgPath = "svg/diagramme.svg";
         if (Files.exists(Paths.get(svgPath))) {
-            String svgContent = Files.readString(Paths.get(svgPath))
-            .replace("<svg xmlns=\"http://www.w3.org/2000/svg\">",
-                     "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"600\" height=\"400\" style=\"border:1px solid #ccc;\">");
-                    writer.write("<h2>Diagramme SVG</h2>\n");
-            
+            String svgContent = Files.readString(Paths.get(svgPath));
+            writer.write("<h2>Diagramme SVG</h2>\n");
             writer.write(svgContent);
         } else {
             writer.write("<p><i>Diagramme non trouvé (" + svgPath + ")</i></p>\n");
@@ -70,9 +67,9 @@ public class Rapport {
  
          for (Musee m : musees.getMusees()) {
              String annee = m.getAnneeCreation();
-             if ( annee == null || !annee.matches("\\d{1,4}")){
-                annee = null;   
-               }
+                         if ( annee == null || !annee.matches("\\d{1,4}")){
+             annee = null;   
+            }
  
              if (annee != null) {
                  int anneeCreation = Integer.parseInt(annee);

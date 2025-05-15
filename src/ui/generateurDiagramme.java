@@ -133,7 +133,7 @@ public class generateurDiagramme {
     private int calculerNombreMusees(String zone, String domaine) {
         boolean estDepartement = musees.getDepartements().contains(zone);
         Stream<Musee> fluxMusees = musees.getMusees().stream();
-        if (zone=="France"){ // on renvoie tout les musée trier par domaine thématique
+        if (zone.equals("France")){ // on renvoie tout les musée trier par domaine thématique
             return (int) fluxMusees
                 .filter(m -> m.getDomaineThematique() != null &&
                              m.getDomaineThematique().contains(domaine))
