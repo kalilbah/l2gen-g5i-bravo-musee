@@ -27,6 +27,9 @@ public class Rapport {
         for (Musee m : musees.getMusees()) {
             String nom = m.getNomOfficiel();
             String annee = m.getAnneeCreation();
+            if ( annee == null || !annee.matches("\\d{1,4}")){
+                annee = null;   
+               }
     
             String url = m.getUrl();
             if (url != null && !url.isEmpty() && !url.startsWith("http")) {
@@ -64,6 +67,9 @@ public class Rapport {
  
          for (Musee m : musees.getMusees()) {
              String annee = m.getAnneeCreation();
+             if ( annee == null || !annee.matches("\\d{1,4}")){
+                annee = null;   
+               }
  
              if (annee != null) {
                  int anneeCreation = Integer.parseInt(annee);
