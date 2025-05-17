@@ -35,6 +35,10 @@ import musee.ensembleMusees;
  *
  */
 public class StatMuseeApp extends JFrame {
+    /**
+     * Contient le type du dernier diagramme ayant été généré depuis l'interface
+     */
+    private String diagrammeTypeEnCache;
 
     /**
      * Contient l'ensemble des musées chargés depuis un fichier JSON.
@@ -315,6 +319,8 @@ public class StatMuseeApp extends JFrame {
                     musees
             );
 
+            diagrammeTypeEnCache = diagramType;
+
             // Remplacer le panneau de résultats
             resultPanel.removeAll();
             JPanel diagramJPanel = createSvgPanel(diagramme);
@@ -501,7 +507,7 @@ public class StatMuseeApp extends JFrame {
         String chemin = "rapport_musees.html";
         // Générer le diagramme SVG
         IDataVisualiseur diagramme = generateurDiagramme.construireDiagramme(
-            "Camembert", // ou "Barres", "Colonnes", selon votre choix
+               diagrammeTypeEnCache != null ? diagrammeTypeEnCache :  "Camembert", // ou "Barres", "Colonnes", selon votre choix
             "Diagramme pour le rapport",
             domaines,
             zones,
